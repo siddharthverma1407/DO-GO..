@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DO&GO — Your Everything App for rides, food, shopping and trips.">
+<title>GO Eat | DO&GO</title><link rel="icon" type="image/png" href="Icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="DO&GO home">
+    <img src="Icon.png" alt="DO&GO symbol">
+    <strong>DO&GO</strong>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="ride.html">GO Ride</a>
+    <a href="eat.html">GO Eat</a><a href="shop.html">GO Shop</a>
+    <a href="trip.html">GO Trip</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main>
+<section class="hero"><h1>GO Eat</h1><p>Discover meal ideas. Search the sample recipe catalogue.</p></section>
+<div class="panel"><form id="foodForm"><label for="foodSearch">Search food or recipe</label><input id="foodSearch" placeholder="Try pizza, pasta, biryani…"><button>Search Recipes</button></form>
+<p class="status">Recipe data is provided by DummyJSON for demonstration; it does not place restaurant orders.</p></div>
+<div id="foodStatus" class="status">Loading popular recipes…</div><div id="recipes" class="product-grid"></div>
+</main>
+<footer><h2>DO&GO</h2><p>YOUR EVERYTHING APP</p>
+<p><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · Privacy · Terms</p>
+<p>© 2026 DO&GO. All rights reserved.</p></footer>
+<script src="common.js"></script><script>
+const recipeBox=document.getElementById('recipes'), foodStatus=document.getElementById('foodStatus');
+async function loadRecipes(q=''){
+ foodStatus.textContent='Loading recipes…'; recipeBox.innerHTML='';
+ try{
+  const endpoint=q?'https://dummyjson.com/recipes/search?q='+encodeURIComponent(q):'https://dummyjson.com/recipes?limit=12';
+  const data=await fetch(endpoint).then(r=>{if(!r.ok)throw Error('Could not load recipes');return r.json()});
+  foodStatus.textContent=data.recipes.length?`${data.recipes.length} recipe ideas found.`:'No recipes found. Try another search.';
+  data.recipes.forEach(r=>{
+   const el=document.createElement('article');el.className='product';
+   const img=document.createElement('img');img.src=r.image;img.alt=r.name;img.loading='lazy';
+   const h=document.createElement('h3');h.textContent=r.name;
+   const p=document.createElement('p');p.textContent=`${r.cuisine||'Recipe'} · ${r.difficulty||'Easy'} · ${r.prepTimeMinutes||0} min prep`;
+   el.append(img,h,p);recipeBox.append(el);
+  });
+ }catch(e){foodStatus.textContent=e.message+' Check your internet connection.'}
+}
+document.getElementById('foodForm').addEventListener('submit',e=>{e.preventDefault();loadRecipes(document.getElementById('foodSearch').value.trim())});
+loadRecipes();
+</script></body></html>

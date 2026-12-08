@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DO&GO — Your Everything App for rides, food, shopping and trips.">
+<title>GO Ride | DO&GO</title><link rel="icon" type="image/png" href="Icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="DO&GO home">
+    <img src="Icon.png" alt="DO&GO symbol">
+    <strong>DO&GO</strong>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="ride.html">GO Ride</a>
+    <a href="eat.html">GO Eat</a><a href="shop.html">GO Shop</a>
+    <a href="trip.html">GO Trip</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main>
+<section class="hero"><h1>GO Ride</h1><p>Plan a route by entering a pickup and destination. This demo can look up locations and estimate a driving route.</p></section>
+<div class="panel"><h2>Find a route</h2>
+<form id="rideForm"><div><label for="pickup">Pickup location</label><input id="pickup" required placeholder="e.g. Chitkara University, Rajpura"></div>
+<div><label for="drop">Destination</label><input id="drop" required placeholder="e.g. Chandigarh Railway Station"></div>
+<button type="submit">Find Route</button></form><div id="rideResult" class="result" hidden></div>
+<p class="status">Route preview uses Open-Meteo Geocoding and the OSRM demo routing service. It is not a ride booking or fare quote.</p></div>
+</main>
+<footer><h2>DO&GO</h2><p>YOUR EVERYTHING APP</p>
+<p><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · Privacy · Terms</p>
+<p>© 2026 DO&GO. All rights reserved.</p></footer>
+<script src="common.js"></script><script>
+document.getElementById('rideForm').addEventListener('submit', async e=>{
+ e.preventDefault(); const box=document.getElementById('rideResult'); box.hidden=false; box.textContent='Finding locations…';
+ try{
+  async function geo(q){
+   const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=en&format=json';
+   const d=await fetch(u).then(r=>{if(!r.ok)throw Error('Location lookup failed');return r.json()});
+   if(!d.results?.length)throw Error('Could not find: '+q);
+   return d.results[0];
+  }
+  const [a,b]=await Promise.all([geo(document.getElementById('pickup').value),geo(document.getElementById('drop').value)]);
+  const url=`https://router.project-osrm.org/route/v1/driving/${a.longitude},${a.latitude};${b.longitude},${b.latitude}?overview=false`;
+  const data=await fetch(url).then(r=>{if(!r.ok)throw Error('Route service unavailable');return r.json()});
+  if(data.code!=='Ok'||!data.routes?.length)throw Error('No route found for these locations.');
+  const route=data.routes[0], km=(route.distance/1000).toFixed(1), mins=Math.round(route.duration/60);
+  box.innerHTML=`<strong>Route preview found</strong><br>${a.name} → ${b.name}<br>Approx. distance: ${km} km<br>Estimated driving time: ${mins} minutes<br><span class="status">This is an estimate, not a confirmed ride.</span>`;
+ }catch(err){box.textContent=err.message+' Please try a nearby well-known place.'}
+});
+</script></body></html>

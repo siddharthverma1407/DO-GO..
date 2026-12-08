@@ -1,0 +1,231 @@
+
+:root{--ink:#10131a;--gold:#ffc21a;--red:#8d160e;--paper:#f7f6f2;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:#fff;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 2px 12px #0000000d;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:68px;height:54px;object-fit:contain}
+.brand strong{font-size:27px;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:10px 12px;border-radius:20px}
+nav a:hover,nav a.active{background:#fff2c6}
+main{max-width:1160px;margin:auto;padding:24px}
+.hero{background:var(--ink);color:white;text-align:center;padding:58px 24px;border-radius:24px;margin:12px 0 28px}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:0 0 12px;color:var(--gold)}
+.hero p{color:#e3e3e3;font-size:18px;line-height:1.6;max-width:720px;margin:12px auto 24px}
+h1,h2,h3{line-height:1.2}
+.section-title{text-align:center;margin:36px 0 8px}
+.muted{color:#666;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:22px 0}
+.card,.panel{background:#fff;border:1px solid #e7e3d9;border-radius:18px;padding:22px;box-shadow:0 5px 18px #00000008}
+.card{display:flex;flex-direction:column;gap:8px}
+.card .emoji{font-size:34px}
+.card p{color:#555;line-height:1.5;flex:1}
+.btn,button{display:inline-block;border:0;border-radius:24px;background:var(--gold);color:var(--ink);padding:12px 20px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover,button:hover{background:#e9ad00}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid #ddd}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+form{display:grid;gap:12px}
+label{font-weight:700;font-size:14px}
+input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;font:inherit;background:#fff}
+.result{margin-top:14px;padding:14px;border-radius:12px;background:#fff7dc;line-height:1.55}
+.status{font-size:14px;color:#666;margin-top:10px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.product{background:white;border:1px solid #e8e4dc;border-radius:16px;padding:14px;display:flex;flex-direction:column}
+.product img{width:100%;height:150px;object-fit:contain;background:#fafafa;border-radius:10px}
+.product h3{font-size:16px}
+.product p{color:#555;font-size:14px}
+.product button{margin-top:auto}
+footer{background:var(--ink);color:#fff;text-align:center;padding:30px 18px;margin-top:35px}
+footer p{color:#ddd}
+footer a{color:#ffd75c;text-decoration:none;margin:0 8px}
+.badge {display: inline-block;background-color: #ffc21a;color: #10131a;padding: 8px 16px;border-radius: 20px;font-size: 13px;font-weight: bold;letter-spacing: 1px;}
+
+
+@media(max-width:680px){header{flex-direction:column;padding:10px}nav{justify-content:center}nav a{padding:8px}.brand img{width:58px;height:46px}.brand strong{font-size:24px}main{padding:14px}.hero{padding:40px 18px}}
+/* =================================
+   DO&GO SIGNUP PAGE
+================================= */
+
+.signup-section {
+    min-height: 85vh;
+    padding: 45px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--paper);
+}
+
+.signup-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e7e3d9;
+    box-shadow: 0 8px 30px #00000012;
+}
+
+/* LEFT SIDE */
+
+.signup-info {
+    width: 40%;
+    padding: 45px 35px;
+    background: var(--ink);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.signup-info h2 {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.signup-info p {
+    color: #e0e0e0;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.signup-info ul {
+    padding-left: 20px;
+}
+
+.signup-info li {
+    margin-bottom: 18px;
+    line-height: 1.5;
+    color: #f5f5f5;
+}
+
+/* RIGHT SIDE */
+
+.signup-form {
+    width: 60%;
+    padding: 40px 45px;
+    background: var(--white);
+}
+
+.signup-form h2 {
+    font-size: 30px;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* FORM INPUTS */
+
+.signup-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.signup-form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--ink);
+}
+
+.signup-form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.signup-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 5px #ffc21a66;
+}
+
+/* TERMS AND CONDITIONS */
+
+.signup-form .terms {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.signup-form .terms input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--gold);
+}
+
+/* SIGNUP BUTTON */
+
+.signup-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    background: #e9ad00;
+    transform: translateY(-2px);
+}
+
+/* LOGIN LINK */
+
+.login-text {
+    text-align: center;
+    margin-top: 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.login-text a {
+    color: var(--red);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    .signup-container {
+        flex-direction: column;
+    }
+
+    .signup-info,
+    .signup-form {
+        width: 100%;
+        padding: 30px 25px;
+    }
+
+    .signup-info h2 {
+        font-size: 27px;
+    }
+
+    .signup-form h2 {
+        font-size: 26px;
+    }
+
+}

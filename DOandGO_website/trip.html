@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DO&GO — Your Everything App for rides, food, shopping and trips.">
+<title>GO Trip | DO&GO</title><link rel="icon" type="image/png" href="Icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="DO&GO home">
+    <img src="Icon.png" alt="DO&GO symbol">
+    <strong>DO&GO</strong>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="ride.html">GO Ride</a>
+    <a href="eat.html">GO Eat</a><a href="shop.html">GO Shop</a>
+    <a href="trip.html">GO Trip</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main>
+<section class="hero"><h1>GO Trip</h1><p>Plan a destination and check a sample weather forecast before you travel.</p></section>
+<div class="panel"><form id="weatherForm"><label for="city">Destination city</label><input id="city" required placeholder="e.g. Jaipur, Shimla, Delhi"><button>Check Destination Weather</button></form>
+<div id="weatherResult" class="result" hidden></div>
+<p class="status">Weather information is provided by Open-Meteo. Forecasts are estimates and may change.</p></div>
+</main>
+<footer><h2>DO&GO</h2><p>YOUR EVERYTHING APP</p>
+<p><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · Privacy · Terms</p>
+<p>© 2026 DO&GO. All rights reserved.</p></footer>
+<script src="common.js"></script><script>
+document.getElementById('weatherForm').addEventListener('submit',async e=>{
+ e.preventDefault();const box=document.getElementById('weatherResult');box.hidden=false;box.textContent='Checking destination…';
+ try{
+  const city=document.getElementById('city').value.trim();
+  const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=en&format=json').then(r=>r.json());
+  if(!g.results?.length)throw Error('Destination not found. Try another city name.');
+  const place=g.results[0];
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto`;
+  const w=await fetch(u).then(r=>r.json()), c=w.current;
+  const codes={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Depositing rime fog',51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Rain showers',81:'Rain showers',82:'Heavy rain showers',95:'Thunderstorm'};
+  box.innerHTML=`<strong>${place.name}${place.country?`, ${place.country}`:''}</strong><br>${codes[c.weather_code]||'Current conditions'}<br>Temperature: ${c.temperature_2m}°C (feels like ${c.apparent_temperature}°C)<br>Humidity: ${c.relative_humidity_2m}%<br>Wind: ${c.wind_speed_10m} km/h<br><span class="status">Updated: ${c.time}</span>`;
+ }catch(err){box.textContent=err.message||'Weather service unavailable. Try again.'}
+});
+</script></body></html>

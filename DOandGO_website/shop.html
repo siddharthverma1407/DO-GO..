@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DO&GO — Your Everything App for rides, food, shopping and trips.">
+<title>GO Shop | DO&GO</title><link rel="icon" type="image/png" href="Icon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="DO&GO home">
+    <img src="Icon.png" alt="DO&GO symbol">
+    <strong>DO&GO</strong>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="ride.html">GO Ride</a>
+    <a href="eat.html">GO Eat</a><a href="shop.html">GO Shop</a>
+    <a href="trip.html">GO Trip</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main>
+<section class="hero"><h1>GO Shop</h1><p>Explore a sample catalogue and search for products.</p></section>
+<div class="panel"><form id="shopForm"><label for="shopSearch">Search products</label><input id="shopSearch" placeholder="Try phone, laptop, shoes…"><button>Search Products</button></form>
+<p class="status">Sample catalogue data comes from DummyJSON. Checkout and payment are not enabled.</p></div>
+<div id="shopStatus" class="status">Loading products…</div><div id="products" class="product-grid"></div>
+</main>
+<footer><h2>DO&GO</h2><p>YOUR EVERYTHING APP</p>
+<p><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · Privacy · Terms</p>
+<p>© 2026 DO&GO. All rights reserved.</p></footer>
+<script src="common.js"></script><script>
+const productBox=document.getElementById('products'), shopStatus=document.getElementById('shopStatus');
+async function loadProducts(q=''){
+ shopStatus.textContent='Loading products…';productBox.innerHTML='';
+ try{
+  const endpoint=q?'https://dummyjson.com/products/search?q='+encodeURIComponent(q):'https://dummyjson.com/products?limit=12';
+  const data=await fetch(endpoint).then(r=>{if(!r.ok)throw Error('Could not load products');return r.json()});
+  shopStatus.textContent=data.products.length?`${data.products.length} sample products found.`:'No products found. Try another search.';
+  data.products.forEach(p=>{
+   const el=document.createElement('article');el.className='product';
+   const img=document.createElement('img');img.src=p.thumbnail;img.alt=p.title;img.loading='lazy';
+   const h=document.createElement('h3');h.textContent=p.title;
+   const desc=document.createElement('p');desc.textContent=p.description;
+   const price=document.createElement('strong');price.textContent=`$${p.price}`;
+   el.append(img,h,desc,price);productBox.append(el);
+  });
+ }catch(e){shopStatus.textContent=e.message+' Check your internet connection.'}
+}
+document.getElementById('shopForm').addEventListener('submit',e=>{e.preventDefault();loadProducts(document.getElementById('shopSearch').value.trim())});
+loadProducts();
+</script></body></html>

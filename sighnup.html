@@ -1,79 +1,386 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>DO&GO - Create Account</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DO&GO - Account</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .signup-section {
+            padding: 50px 20px;
+        }
+
+        .signup-container {
+            max-width: 950px;
+            margin: auto;
+            display: flex;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px #0002;
+        }
+
+        .signup-info {
+            flex: 1;
+            background: #101116;
+            color: white;
+            padding: 45px 35px;
+        }
+
+        .signup-info h2 {
+            color: #ffbf18;
+            font-size: 30px;
+        }
+
+        .signup-info li {
+            margin: 18px 0;
+        }
+
+        .signup-form {
+            flex: 1;
+            padding: 40px 35px;
+        }
+
+        .signup-form h2 {
+            text-align: center;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: #777;
+        }
+
+        .account-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .account-tabs button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #eee;
+            font-weight: bold;
+        }
+
+        .account-tabs button.active {
+            background: #ffbf18;
+        }
+
+        .signup-form label {
+            display: block;
+            margin-top: 13px;
+            font-weight: 600;
+        }
+
+        .signup-form input:not([type="checkbox"]) {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .signup-form .terms {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #ffbf18;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .signup-btn:hover {
+            background: #111;
+            color: white;
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-text a {
+            color: #d99b00;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            .signup-container {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>DO&GO</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="ride.html">Ride</a>
-            <a href="eat.html">Eat</a>
-            <a href="shop.html">Shop</a>
-            <a href="trip.html">Trip</a>
-        </nav>
-    </header>
+<header>
+    <h1>DO&GO</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="ride.html">Ride</a>
+        <a href="eat.html">Eat</a>
+        <a href="shop.html">Shop</a>
+        <a href="trip.html">Trip</a>
+    </nav>
+</header>
 
-    <section class="signup-section">
-        <div class="signup-container">
+<section class="signup-section">
 
-            <div class="signup-info">
-                <h2>Join DO&GO</h2>
-                <p>Create your account and explore your everything app.</p>
+    <div class="signup-container">
 
-                <ul>
-                    <li>Book rides easily</li>
-                    <li>Order your favourite food</li>
-                    <li>Shop your favourite products</li>
-                    <li>Explore new destinations</li>
-                </ul>
+        <div class="signup-info">
+            <h2>Join DO&GO</h2>
+
+            <p>Create your account and explore your everything app.</p>
+
+            <ul>
+                <li>Book rides easily</li>
+                <li>Order your favourite food</li>
+                <li>Shop your favourite products</li>
+                <li>Explore new destinations</li>
+            </ul>
+        </div>
+
+        <div class="signup-form">
+
+            <h2 id="formTitle">Create Account</h2>
+
+            <p class="form-subtitle" id="formSubtitle">
+                Fill in your details to get started.
+            </p>
+
+            <div class="account-tabs">
+
+                <button type="button" id="signupTab"
+                    class="active" onclick="showForm('signup')">
+                    Create Account
+                </button>
+
+                <button type="button" id="loginTab"
+                    onclick="showForm('login')">
+                    Login
+                </button>
+
             </div>
 
-            <div class="signup-form">
-                <h2>Create Account</h2>
-                <p class="form-subtitle">Fill in your details to get started.</p>
+            <!-- CREATE ACCOUNT -->
 
-                <form action="#" method="post">
+            <form id="signupForm">
 
-                    <label>Full Name</label>
-                    <input type="text" placeholder="Enter your full name" required>
+                <label>Full Name</label>
+                <input type="text" id="fullName"
+                    placeholder="Enter your full name" required>
 
-                    <label>Email Address</label>
-                    <input type="email" placeholder="Enter your email" required>
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
 
-                    <label>Mobile Number</label>
-                    <input type="tel" placeholder="Enter 10-digit mobile number"
-                           pattern="[0-9]{10}" maxlength="10" required>
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required>
 
-                    <label>Password</label>
-                    <input type="password" placeholder="Create password" required>
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Create password" minlength="6" required>
 
-                    <label>Confirm Password</label>
-                    <input type="password" placeholder="Confirm password" required>
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm password" minlength="6" required>
 
-                    <label class="terms">
-                        <input type="checkbox" required>
-                        I agree to the Terms and Conditions.
-                    </label>
+                <label class="terms">
+                    <input type="checkbox" id="terms" required>
+                    I agree to the Terms and Conditions.
+                </label>
 
-                    <button type="submit" class="signup-btn">
+                <button type="submit" class="signup-btn">
+                    Create Account
+                </button>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a onclick="showForm('login')">Login</a>
+                </p>
+
+            </form>
+
+            <!-- LOGIN -->
+
+            <form id="loginForm" style="display:none">
+
+                <label>Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter your password" required>
+
+                <button type="submit" class="signup-btn">
+                    Login
+                </button>
+
+                <p class="login-text">
+                    New to DO&GO?
+                    <a onclick="showForm('signup')">
                         Create Account
-                    </button>
+                    </a>
+                </p>
 
-                    <p class="login-text">
-                        Already have an account?
-                        <a href="#">Login</a>
-                    </p>
+            </form>
 
-                </form>
-            </div>
+            <p id="message"></p>
 
         </div>
-    </section>
+    </div>
+
+</section>
+
+<script>
+
+// SWITCH BETWEEN SIGNUP AND LOGIN
+
+function showForm(type) {
+
+    const signup = type === "signup";
+
+    document.getElementById("signupForm").style.display =
+        signup ? "block" : "none";
+
+    document.getElementById("loginForm").style.display =
+        signup ? "none" : "block";
+
+    document.getElementById("signupTab").classList.toggle(
+        "active", signup
+    );
+
+    document.getElementById("loginTab").classList.toggle(
+        "active", !signup
+    );
+
+    document.getElementById("formTitle").textContent =
+        signup ? "Create Account" : "Welcome Back";
+
+    document.getElementById("formSubtitle").textContent =
+        signup
+        ? "Fill in your details to get started."
+        : "Login to continue with DO&GO.";
+
+    document.getElementById("message").textContent = "";
+}
+
+
+// CREATE ACCOUNT
+
+document.getElementById("signupForm").addEventListener(
+    "submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const mobile = document.getElementById("mobile").value;
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    const message = document.getElementById("message");
+
+    if (password !== confirm) {
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+        return;
+    }
+
+    if (localStorage.getItem("user_" + email)) {
+        message.style.color = "red";
+        message.textContent = "Account already exists! Please login.";
+        return;
+    }
+
+    const user = {
+        name: name,
+        email: email,
+        mobile: mobile,
+        password: password
+    };
+
+    localStorage.setItem("user_" + email, JSON.stringify(user));
+
+    message.style.color = "green";
+    message.textContent = "Account created successfully! Please login.";
+
+    this.reset();
+
+    showForm("login");
+});
+
+
+// LOGIN ACCOUNT
+
+document.getElementById("loginForm").addEventListener(
+    "submit", function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
+    const password = document.getElementById("loginPassword").value;
+
+    const message = document.getElementById("message");
+
+    const savedUser = localStorage.getItem("user_" + email);
+
+    if (!savedUser) {
+        message.style.color = "red";
+        message.textContent = "Account not found! Please create an account.";
+        return;
+    }
+
+    const user = JSON.parse(savedUser);
+
+    if (user.password === password) {
+
+        sessionStorage.setItem("loggedInUser", user.name);
+
+        message.style.color = "green";
+        message.textContent = "Login successful! Welcome " + user.name;
+
+        setTimeout(function() {
+            window.location.href = "index.html";
+        }, 1200);
+
+    } else {
+        message.style.color = "red";
+        message.textContent = "Incorrect password!";
+    }
+});
+
+</script>
 
 </body>
 </html>

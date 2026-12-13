@@ -1,40 +1,638 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DO&GO — Your Everything App for rides, food, shopping and trips.">
-<title>GO Trip | DO&GO</title><link rel="icon" type="image/png" href="Icon.png"><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GO Trip | DO&GO</title>
+<link rel="icon" type="image/png" href="Icon.png">
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+.trip-hero {
+    background:#10131b;
+    color:white;
+    padding:55px 25px;
+    border-radius:25px;
+    text-align:center;
+    margin-bottom:30px;
+}
+.trip-hero h1 {
+    color:#ffbf18;
+    font-size:45px;
+    margin:10px;
+}
+.trip-hero p {font-size:17px;color:#eee;}
+
+.trip-section {
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    margin:22px 0;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+.trip-section h2 {margin-top:0;}
+
+.trip-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+.trip-field label {
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+.trip-field input,.trip-field select {
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+.trip-btn {
+    background:#ffbf18;
+    color:#111;
+    border:0;
+    padding:14px 24px;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:18px;
+}
+.trip-btn:hover {background:#e9a900;}
+
+#tripMap {
+    height:350px;
+    border-radius:15px;
+    z-index:1;
+}
+.weather-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:14px;
+}
+.weather-card {
+    background:#f6f5f1;
+    padding:18px;
+    border-radius:14px;
+}
+.weather-card strong {
+    display:block;
+    font-size:23px;
+    margin-top:8px;
+}
+.trip-stats {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:15px;
+}
+.trip-stat {
+    background:#f8f7f3;
+    padding:18px;
+    border-radius:14px;
+}
+.trip-stat strong {
+    display:block;
+    font-size:22px;
+    margin-top:8px;
+}
+.budget-row {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:13px 0;
+    border-bottom:1px solid #eee;
+}
+#tripResult {line-height:1.8;}
+#tripStatus {margin-top:15px;color:#666;}
+.checklist label {
+    display:block;
+    padding:10px 0;
+}
+@media(max-width:650px) {
+    .trip-grid {grid-template-columns:1fr;}
+    .trip-hero h1 {font-size:34px;}
+    .trip-section {padding:18px;}
+}
+</style>
+</head>
+
 <body>
+
 <header>
-  <a class="brand" href="index.html" aria-label="DO&GO home">
-    <img src="Icon.png" alt="DO&GO symbol">
-    <strong>DO&GO</strong>
-  </a>
-  <nav aria-label="Main navigation">
-    <a href="index.html">Home</a><a href="ride.html">GO Ride</a>
-    <a href="eat.html">GO Eat</a><a href="shop.html">GO Shop</a>
-    <a href="trip.html">GO Trip</a><a href="about.html">About</a>
-  </nav>
+<a class="brand" href="index.html">
+<img src="Icon.png" alt="DO&GO">
+<strong>DO&GO</strong>
+</a>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="ride.html">GO Ride</a>
+<a href="eat.html">GO Eat</a>
+<a href="shop.html">GO Shop</a>
+<a href="trip.html">GO Trip</a>
+<a href="about.html">About</a>
+</nav>
 </header>
+
 <main>
-<section class="hero"><h1>GO Trip</h1><p>Plan a destination and check a sample weather forecast before you travel.</p></section>
-<div class="panel"><form id="weatherForm"><label for="city">Destination city</label><input id="city" required placeholder="e.g. Jaipur, Shimla, Delhi"><button>Check Destination Weather</button></form>
-<div id="weatherResult" class="result" hidden></div>
-<p class="status">Weather information is provided by Open-Meteo. Forecasts are estimates and may change.</p></div>
+
+<section class="trip-hero">
+<span class="badge">EXPLORE. DISCOVER. TRAVEL.</span>
+<h1>GO Trip ✈️</h1>
+<p>Your personal travel planner. Discover destinations,
+check weather, explore maps and calculate your trip budget.</p>
+</section>
+
+<!-- DESTINATION SEARCH -->
+
+<section class="trip-section">
+<h2>🌍 Plan Your Journey</h2>
+
+<form id="tripForm">
+
+<div class="trip-grid">
+
+<div class="trip-field">
+<label for="destination">Destination City</label>
+<input id="destination" required
+placeholder="e.g. Manali, Goa, Paris">
+</div>
+
+<div class="trip-field">
+<label for="travelers">Number of Travellers</label>
+<input id="travelers" type="number"
+min="1" max="50" value="2" required>
+</div>
+
+<div class="trip-field">
+<label for="startDate">Departure Date</label>
+<input id="startDate" type="date" required>
+</div>
+
+<div class="trip-field">
+<label for="endDate">Return Date</label>
+<input id="endDate" type="date" required>
+</div>
+
+<div class="trip-field">
+<label for="tripType">Travel Style</label>
+<select id="tripType">
+<option>Adventure</option>
+<option>Family Vacation</option>
+<option>Romantic Trip</option>
+<option>Solo Travel</option>
+<option>Business Trip</option>
+<option>Relaxation</option>
+</select>
+</div>
+
+<div class="trip-field">
+<label for="budget">Budget Per Person (₹)</label>
+<input id="budget" type="number"
+min="1" value="10000" required>
+</div>
+
+</div>
+
+<button class="trip-btn" type="submit">
+Explore Destination →
+</button>
+
+</form>
+
+<p id="tripStatus" role="status">
+Enter your destination details to start planning.
+</p>
+</section>
+
+<!-- MAP -->
+
+<section class="trip-section">
+<h2>📍 Explore Destination Map</h2>
+<p class="status">Your selected destination will appear here.</p>
+<div id="tripMap"></div>
+</section>
+
+<!-- WEATHER -->
+
+<section class="trip-section">
+<h2>🌤️ Destination Weather</h2>
+<div id="weatherResult">
+<p class="muted">Search a destination to see its weather.</p>
+</div>
+</section>
+
+<!-- TRIP SUMMARY -->
+
+<section class="trip-section">
+<h2>🧳 Your Trip Overview</h2>
+<div id="tripResult">
+<p class="muted">Your trip summary will appear here.</p>
+</div>
+</section>
+
+<!-- BUDGET -->
+
+<section class="trip-section">
+<h2>💰 Estimated Trip Budget</h2>
+<div class="trip-grid">
+
+<div class="trip-field">
+<label for="hotelCost">Hotel Cost Per Night (₹)</label>
+<input id="hotelCost" type="number" min="0" value="2000">
+</div>
+
+<div class="trip-field">
+<label for="foodCost">Food Per Person / Day (₹)</label>
+<input id="foodCost" type="number" min="0" value="500">
+</div>
+
+<div class="trip-field">
+<label for="transportCost">Transport (₹)</label>
+<input id="transportCost" type="number" min="0" value="1500">
+</div>
+
+<div class="trip-field">
+<label for="activityCost">Activities & Shopping (₹)</label>
+<input id="activityCost" type="number" min="0" value="1000">
+</div>
+
+</div>
+
+<button class="trip-btn" onclick="calculateBudget()">
+Calculate Trip Cost
+</button>
+
+<div id="budgetResult" style="margin-top:20px">
+<p class="muted">Enter your expenses to calculate your budget.</p>
+</div>
+</section>
+
+<!-- CHECKLIST -->
+
+<section class="trip-section">
+<h2>🎒 Travel Checklist</h2>
+<div class="checklist">
+<label><input type="checkbox"> Valid ID / Passport</label>
+<label><input type="checkbox"> Hotel Reservations</label>
+<label><input type="checkbox"> Travel Tickets</label>
+<label><input type="checkbox"> Clothes & Essentials</label>
+<label><input type="checkbox"> Phone Charger</label>
+<label><input type="checkbox"> Medicines & First Aid</label>
+<label><input type="checkbox"> Cash & Bank Cards</label>
+</div>
+</section>
+
 </main>
-<footer><h2>DO&GO</h2><p>YOUR EVERYTHING APP</p>
-<p><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · Privacy · Terms</p>
-<p>© 2026 DO&GO. All rights reserved.</p></footer>
-<script src="common.js"></script><script>
-document.getElementById('weatherForm').addEventListener('submit',async e=>{
- e.preventDefault();const box=document.getElementById('weatherResult');box.hidden=false;box.textContent='Checking destination…';
- try{
-  const city=document.getElementById('city').value.trim();
-  const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language=en&format=json').then(r=>r.json());
-  if(!g.results?.length)throw Error('Destination not found. Try another city name.');
-  const place=g.results[0];
-  const u=`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto`;
-  const w=await fetch(u).then(r=>r.json()), c=w.current;
-  const codes={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Depositing rime fog',51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Rain showers',81:'Rain showers',82:'Heavy rain showers',95:'Thunderstorm'};
-  box.innerHTML=`<strong>${place.name}${place.country?`, ${place.country}`:''}</strong><br>${codes[c.weather_code]||'Current conditions'}<br>Temperature: ${c.temperature_2m}°C (feels like ${c.apparent_temperature}°C)<br>Humidity: ${c.relative_humidity_2m}%<br>Wind: ${c.wind_speed_10m} km/h<br><span class="status">Updated: ${c.time}</span>`;
- }catch(err){box.textContent=err.message||'Weather service unavailable. Try again.'}
+
+<footer>
+<h2>DO&GO</h2>
+<p>YOUR EVERYTHING APP</p>
+<p>
+<a href="about.html">About</a> ·
+<a href="about.html#contact">Contact</a> ·
+Privacy · Terms
+</p>
+<p>© 2026 DO&GO. All rights reserved.</p>
+</footer>
+
+<script src="common.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// MAP INITIALIZATION
+
+const map = L.map('tripMap').setView([22.5,78.9],5);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+let destinationMarker = null;
+let tripDays = 1;
+
+// SET MINIMUM DATE
+
+const today = new Date().toISOString().split('T')[0];
+
+document.getElementById('startDate').min = today;
+document.getElementById('endDate').min = today;
+
+document.getElementById('startDate').addEventListener('change',()=>{
+    document.getElementById('endDate').min =
+    document.getElementById('startDate').value;
 });
-</script></body></html>
+
+// WEATHER CODES
+
+const weatherCodes = {
+0:'Clear Sky ☀️',
+1:'Mainly Clear 🌤️',
+2:'Partly Cloudy ⛅',
+3:'Overcast ☁️',
+45:'Fog 🌫️',
+48:'Fog 🌫️',
+51:'Light Drizzle 🌦️',
+53:'Drizzle 🌦️',
+55:'Heavy Drizzle 🌧️',
+61:'Light Rain 🌧️',
+63:'Rain 🌧️',
+65:'Heavy Rain 🌧️',
+71:'Light Snow ❄️',
+73:'Snow ❄️',
+75:'Heavy Snow ❄️',
+80:'Rain Showers 🌦️',
+81:'Rain Showers 🌧️',
+82:'Heavy Rain 🌧️',
+95:'Thunderstorm ⛈️',
+};
+
+// DESTINATION SEARCH
+
+document.getElementById('tripForm').addEventListener('submit',
+async function(e){
+
+e.preventDefault();
+
+const destination =
+document.getElementById('destination').value.trim();
+
+const start =
+document.getElementById('startDate').value;
+
+const end =
+document.getElementById('endDate').value;
+
+const travelers =
+Number(document.getElementById('travelers').value);
+
+const status = document.getElementById('tripStatus');
+
+if(new Date(end+'T00:00:00') <= new Date(start+'T00:00:00')){
+status.textContent = 'Return date must be after departure date.';
+return;
+}
+
+status.textContent = 'Searching destination and weather...';
+
+try{
+
+const geoURL =
+'https://geocoding-api.open-meteo.com/v1/search?name='+
+encodeURIComponent(destination)+
+'&count=1&language=en&format=json';
+
+const geoResponse = await fetch(geoURL);
+
+if(!geoResponse.ok) throw Error('Location service unavailable.');
+
+const geo = await geoResponse.json();
+
+if(!geo.results || !geo.results.length){
+throw Error('Destination not found. Try another city.');
+}
+
+const place = geo.results[0];
+
+const lat = place.latitude;
+const lon = place.longitude;
+
+const weatherURL =
+'https://api.open-meteo.com/v1/forecast?latitude='+
+lat+'&longitude='+lon+
+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m'+
+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max'+
+'&forecast_days=7&timezone=auto';
+
+const weatherResponse = await fetch(weatherURL);
+
+if(!weatherResponse.ok) throw Error('Weather service unavailable.');
+
+const weather = await weatherResponse.json();
+const current = weather.current;
+
+tripDays = Math.round(
+(new Date(end+'T00:00:00')-new Date(start+'T00:00:00'))/86400000
+);
+
+if(tripDays < 1) throw Error('Please select valid travel dates.');
+
+const locationName = place.name +
+(place.admin1 ? ', '+place.admin1 : '')+
+(place.country ? ', '+place.country : '');
+
+status.textContent = 'Destination found successfully!';
+
+if(destinationMarker) map.removeLayer(destinationMarker);
+
+map.setView([lat,lon],11);
+
+destinationMarker = L.marker([lat,lon]).addTo(map);
+destinationMarker.bindPopup(locationName).openPopup();
+
+// WEATHER DISPLAY
+
+const weatherBox = document.getElementById('weatherResult');
+
+weatherBox.innerHTML = '';
+
+const cards = [
+['Current Temperature',current.temperature_2m+'°C'],
+['Feels Like',current.apparent_temperature+'°C'],
+['Humidity',current.relative_humidity_2m+'%'],
+['Wind Speed',current.wind_speed_10m+' km/h'],
+['Weather',weatherCodes[current.weather_code]||'Conditions unavailable']
+];
+
+const weatherGrid = document.createElement('div');
+weatherGrid.className = 'weather-grid';
+
+cards.forEach(item=>{
+const card = document.createElement('div');
+card.className = 'weather-card';
+const label = document.createElement('span');
+label.textContent = item[0];
+const value = document.createElement('strong');
+value.textContent = item[1];
+card.append(label,value);
+weatherGrid.append(card);
+});
+
+weatherBox.append(weatherGrid);
+
+const forecastTitle = document.createElement('h3');
+forecastTitle.textContent = '7-Day Weather Forecast';
+weatherBox.append(forecastTitle);
+
+const forecastGrid = document.createElement('div');
+forecastGrid.className = 'weather-grid';
+
+weather.daily.time.forEach((day,i)=>{
+const card = document.createElement('div');
+card.className = 'weather-card';
+
+const date = document.createElement('b');
+date.textContent = new Date(day+'T00:00:00').toLocaleDateString(
+'en-IN',{day:'numeric',month:'short'}
+);
+
+const temp = document.createElement('p');
+temp.textContent =
+'Max '+weather.daily.temperature_2m_max[i]+'°C';
+
+const min = document.createElement('p');
+min.textContent =
+'Min '+weather.daily.temperature_2m_min[i]+'°C';
+
+const rain = document.createElement('p');
+rain.textContent =
+'Rain chance: '+weather.daily.precipitation_probability_max[i]+'%';
+
+card.append(date,temp,min,rain);
+forecastGrid.append(card);
+});
+
+weatherBox.append(forecastGrid);
+
+// TRIP SUMMARY
+
+const result = document.getElementById('tripResult');
+result.innerHTML = '';
+
+const summary = document.createElement('div');
+summary.className = 'trip-stats';
+
+const stats = [
+['Destination',locationName],
+['Travellers',travelers],
+['Departure',start],
+['Return',end],
+['Duration',tripDays+' Nights'],
+['Travel Style',document.getElementById('tripType').value]
+];
+
+stats.forEach(item=>{
+const div = document.createElement('div');
+div.className = 'trip-stat';
+
+const label = document.createElement('span');
+label.textContent = item[0];
+
+const value = document.createElement('strong');
+value.textContent = item[1];
+
+div.append(label,value);
+summary.append(div);
+});
+
+result.append(summary);
+
+calculateBudget();
+
+}catch(error){
+
+status.textContent =
+error.message || 'Something went wrong. Please try again.';
+
+}
+
+});
+
+// BUDGET CALCULATOR
+
+function calculateBudget(){
+
+const travelers =
+Number(document.getElementById('travelers').value);
+
+const hotel =
+Number(document.getElementById('hotelCost').value);
+
+const food =
+Number(document.getElementById('foodCost').value);
+
+const transport =
+Number(document.getElementById('transportCost').value);
+
+const activities =
+Number(document.getElementById('activityCost').value);
+
+if([travelers,hotel,food,transport,activities].some(
+v=>!Number.isFinite(v)||v<0
+)||travelers<1){
+document.getElementById('budgetResult').textContent =
+'Please enter valid non-negative amounts and traveller count.';
+return;
+}
+
+const nights = tripDays;
+
+const hotelTotal = hotel*nights;
+const foodTotal = food*travelers*(nights+1);
+const transportTotal = transport;
+const activityTotal = activities*travelers;
+
+const total =
+hotelTotal+foodTotal+transportTotal+activityTotal;
+
+const budget =
+Number(document.getElementById('budget').value)||0;
+
+const perPerson = total/travelers;
+
+const box = document.getElementById('budgetResult');
+box.innerHTML = '';
+
+const rows = [
+['Hotel',hotelTotal],
+['Food',foodTotal],
+['Transport',transportTotal],
+['Activities & Shopping',activityTotal]
+];
+
+rows.forEach(item=>{
+const row = document.createElement('div');
+row.className = 'budget-row';
+
+const label = document.createElement('span');
+label.textContent = item[0];
+
+const value = document.createElement('strong');
+value.textContent = '₹'+item[1].toLocaleString('en-IN');
+
+row.append(label,value);
+box.append(row);
+});
+
+const totalLine = document.createElement('h2');
+totalLine.textContent = 'Total Estimated Cost: ₹'+
+total.toLocaleString('en-IN');
+
+box.append(totalLine);
+
+const perLine = document.createElement('p');
+perLine.textContent = 'Per person: ₹'+
+perPerson.toLocaleString('en-IN',{maximumFractionDigits:0});
+
+box.append(perLine);
+
+const budgetLine = document.createElement('p');
+
+budgetLine.textContent = perPerson<=budget
+?'✅ Your estimated cost is within your per-person budget.'
+:'⚠️ Your estimated cost is above your per-person budget.';
+
+box.append(budgetLine);
+
+}
+
+</script>
+</body>
+</html>

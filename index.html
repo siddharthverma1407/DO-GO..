@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -14,6 +15,9 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
+
+/* ACCOUNT BUTTON */
+
 .account-link {
     background: #ffbf18;
     color: #111 !important;
@@ -21,6 +25,8 @@
     border-radius: 25px;
     font-weight: bold;
     text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
 }
 
 .account-link:hover {
@@ -28,258 +34,374 @@
     color: #ffbf18 !important;
 }
 
+/* USER DETAILS */
+
 .user-info {
     font-weight: bold;
     color: #111;
+    padding: 8px;
 }
 
 .logout-btn {
     border: none;
     background: #111;
     color: white;
-    padding: 9px 15px;
+    padding: 10px 17px;
     border-radius: 20px;
     cursor: pointer;
     font-weight: bold;
 }
 
-@media(max-width: 750px) {
-    header {
-        flex-wrap: wrap;
-    }
+.logout-btn:hover {
+    background: #444;
+}
 
-    nav {
+/* MOBILE NAVIGATION */
+
+@media(max-width: 750px) {
+
+    header {
         flex-wrap: wrap;
         gap: 12px;
     }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
 }
+
 </style>
 
 </head>
 
+
 <body>
+
+
+<!-- HEADER -->
 
 <header>
 
-  <a class="brand" href="index.html" aria-label="DO&GO home">
+    <a class="brand" href="index.html" aria-label="DO&GO home">
 
-    <img src="Icon.png" alt="DO&GO symbol">
+        <img src="Icon.png" alt="DO&GO symbol">
 
-    <strong>DO&GO</strong>
+        <strong>DO&GO</strong>
 
-  </a>
-
-  <nav aria-label="Main navigation">
-
-    <a href="signup.html" class="account-link" id="accountLink">
-        Create Account
     </a>
 
-    <span id="userInfo" class="user-info" style="display:none"></span>
 
-    <button id="logoutBtn" class="logout-btn"
-        style="display:none" onclick="logout()">
-        Logout
-    </button>
+    <nav aria-label="Main navigation">
 
-    <a href="index.html">Home</a>
+        <!-- ACCOUNT BUTTON -->
 
-    <a href="ride.html">GO Ride</a>
+        <a href="signup.html"
+           class="account-link"
+           id="accountLink">
 
-    <a href="eat.html">GO Eat</a>
+            Create Account
 
-    <a href="shop.html">GO Shop</a>
+        </a>
 
-    <a href="trip.html">GO Trip</a>
 
-    <a href="about.html">About</a>
+        <!-- USER NAME -->
 
-  </nav>
+        <span id="userInfo"
+              class="user-info"
+              style="display:none">
+
+        </span>
+
+
+        <!-- LOGOUT -->
+
+        <button id="logoutBtn"
+                class="logout-btn"
+                style="display:none"
+                type="button">
+
+            Logout
+
+        </button>
+
+
+        <a href="index.html">Home</a>
+
+        <a href="ride.html">GO Ride</a>
+
+        <a href="eat.html">GO Eat</a>
+
+        <a href="shop.html">GO Shop</a>
+
+        <a href="trip.html">GO Trip</a>
+
+        <a href="about.html">About</a>
+
+    </nav>
 
 </header>
 
 
+
+<!-- MAIN CONTENT -->
+
 <main>
+
+
+<!-- HERO SECTION -->
 
 <section class="hero">
 
-<span class="badge">
-ACTIVE. PROGRESS. RESULTS.
-</span>
+    <span class="badge">
 
-<h1>YOUR EVERYTHING APP</h1>
+        ACTIVE. PROGRESS. RESULTS.
 
-<p>
-One simple place to book a ride, discover food,
-shop essentials and plan your next trip.
-</p>
+    </span>
 
-<div class="actions">
 
-<a class="btn" href="ride.html">
-Book a Ride
-</a>
+    <h1>YOUR EVERYTHING APP</h1>
 
-<a class="btn secondary" href="#services">
-Explore Services
-</a>
 
-</div>
+    <p>
+        One simple place to book a ride, discover food,
+        shop essentials and plan your next trip.
+    </p>
+
+
+    <div class="actions">
+
+        <a class="btn" href="ride.html">
+
+            Book a Ride
+
+        </a>
+
+
+        <a class="btn secondary" href="#services">
+
+            Explore Services
+
+        </a>
+
+    </div>
 
 </section>
 
 
+
+<!-- SERVICES -->
+
 <h2 class="section-title" id="services">
-Everything you need, one app
+
+    Everything you need, one app
+
 </h2>
 
+
 <p class="muted" style="text-align:center">
-Choose a service to open its own page.
+
+    Choose a service to open its own page.
+
 </p>
+
 
 
 <div class="grid">
 
- <article class="card">
 
-    <div class="emoji">🚗</div>
+    <!-- GO RIDE -->
 
-    <h2>GO Ride</h2>
+    <article class="card">
 
-    <p>
-    Enter pickup and destination details and preview a route.
-    </p>
+        <div class="emoji">🚗</div>
 
-    <a class="btn" href="ride.html">
-    Open GO Ride →
-    </a>
+        <h2>GO Ride</h2>
 
- </article>
+        <p>
+            Enter pickup and destination details
+            and preview your route.
+        </p>
 
+        <a class="btn" href="ride.html">
 
- <article class="card">
+            Open GO Ride →
 
-    <div class="emoji">🍽️</div>
+        </a>
 
-    <h2>GO Eat</h2>
-
-    <p>
-    Explore food ideas and search sample recipes.
-    </p>
-
-    <a class="btn" href="eat.html">
-    Open GO Eat →
-    </a>
-
- </article>
+    </article>
 
 
- <article class="card">
 
-    <div class="emoji">🛍️</div>
+    <!-- GO EAT -->
 
-    <h2>GO Shop</h2>
+    <article class="card">
 
-    <p>
-    Browse sample products and search the catalogue.
-    </p>
+        <div class="emoji">🍽️</div>
 
-    <a class="btn" href="shop.html">
-    Open GO Shop →
-    </a>
+        <h2>GO Eat</h2>
 
- </article>
+        <p>
+            Explore food ideas and search
+            sample recipes.
+        </p>
+
+        <a class="btn" href="eat.html">
+
+            Open GO Eat →
+
+        </a>
+
+    </article>
 
 
- <article class="card">
 
-    <div class="emoji">✈️</div>
+    <!-- GO SHOP -->
 
-    <h2>GO Trip</h2>
+    <article class="card">
 
-    <p>
-    Check destination weather while planning your trip.
-    </p>
+        <div class="emoji">🛍️</div>
 
-    <a class="btn" href="trip.html">
-    Open GO Trip →
-    </a>
+        <h2>GO Shop</h2>
 
- </article>
+        <p>
+            Browse sample products and
+            search the catalogue.
+        </p>
+
+        <a class="btn" href="shop.html">
+
+            Open GO Shop →
+
+        </a>
+
+    </article>
+
+
+
+    <!-- GO TRIP -->
+
+    <article class="card">
+
+        <div class="emoji">✈️</div>
+
+        <h2>GO Trip</h2>
+
+        <p>
+            Check destination weather
+            while planning your trip.
+        </p>
+
+        <a class="btn" href="trip.html">
+
+            Open GO Trip →
+
+        </a>
+
+    </article>
+
 
 </div>
 
+
+
+<!-- WHY DO&GO -->
 
 <section class="panel">
 
-<h2>Why DO&GO?</h2>
-
-<div class="grid">
-
-<div>
-
-<h3>One Account</h3>
-
-<p class="muted">
-A single concept connecting multiple everyday services.
-</p>
-
-</div>
+    <h2>Why DO&GO?</h2>
 
 
-<div>
-
-<h3>Simple Experience</h3>
-
-<p class="muted">
-Dedicated pages keep each service easy to explore.
-</p>
-
-</div>
+    <div class="grid">
 
 
-<div>
+        <div>
 
-<h3>Helpful Information</h3>
+            <h3>One Account</h3>
 
-<p class="muted">
-Live demo data from public APIs where available.
-</p>
+            <p class="muted">
+                A single account concept connecting
+                multiple everyday services.
+            </p>
 
-</div>
+        </div>
 
-</div>
+
+        <div>
+
+            <h3>Simple Experience</h3>
+
+            <p class="muted">
+                Dedicated pages keep each service
+                easy to explore.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Helpful Information</h3>
+
+            <p class="muted">
+                Useful information and demo data
+                from public APIs.
+            </p>
+
+        </div>
+
+
+    </div>
 
 </section>
+
 
 </main>
 
 
+
+<!-- FOOTER -->
+
 <footer>
 
-<h2>DO&GO</h2>
+    <h2>DO&GO</h2>
 
-<p>YOUR EVERYTHING APP</p>
+    <p>YOUR EVERYTHING APP</p>
 
-<p>
-<a href="about.html">About</a> ·
-<a href="about.html#contact">Contact</a> ·
-Privacy · Terms
-</p>
+    <p>
 
-<p>© 2026 DO&GO. All rights reserved.</p>
+        <a href="about.html">About</a> ·
+
+        <a href="about.html#contact">Contact</a> ·
+
+        Privacy · Terms
+
+    </p>
+
+    <p>
+
+        © 2026 DO&GO. All rights reserved.
+
+    </p>
 
 </footer>
 
 
+
+<!-- COMMON JS -->
+
 <script src="common.js"></script>
 
 
+
+<!-- ACCOUNT SYSTEM -->
+
 <script>
 
-// CHECK LOGIN STATUS
-
-const loggedInUser = sessionStorage.getItem("loggedInUser");
+// GET ACCOUNT ELEMENTS
 
 const accountLink = document.getElementById("accountLink");
 
@@ -288,30 +410,80 @@ const userInfo = document.getElementById("userInfo");
 const logoutBtn = document.getElementById("logoutBtn");
 
 
-if (loggedInUser) {
+// CHECK LOGIN STATUS
 
-    accountLink.style.display = "none";
+function checkLoginStatus() {
 
-    userInfo.style.display = "inline";
+    const loggedInUser =
+        sessionStorage.getItem("loggedInUser");
 
-    userInfo.textContent = "Welcome, " + loggedInUser;
 
-    logoutBtn.style.display = "inline-block";
+    if (loggedInUser) {
+
+        // HIDE CREATE ACCOUNT
+
+        accountLink.style.display = "none";
+
+
+        // SHOW USER NAME
+
+        userInfo.style.display = "inline";
+
+        userInfo.textContent = "Welcome, " + loggedInUser;
+
+
+        // SHOW LOGOUT
+
+        logoutBtn.style.display = "inline-block";
+
+    }
+
+    else {
+
+        // SHOW CREATE ACCOUNT
+
+        accountLink.style.display = "inline-block";
+
+
+        // HIDE USER DETAILS
+
+        userInfo.style.display = "none";
+
+        logoutBtn.style.display = "none";
+
+    }
 
 }
 
 
 // LOGOUT FUNCTION
 
-function logout() {
+logoutBtn.addEventListener("click", function() {
 
-    sessionStorage.removeItem("loggedInUser");
+    const confirmLogout = confirm(
+        "Are you sure you want to logout?"
+    );
 
-    window.location.reload();
+    if (confirmLogout) {
 
-}
+        sessionStorage.removeItem("loggedInUser");
+
+        checkLoginStatus();
+
+        window.location.href = "index.html";
+
+    }
+
+});
+
+
+// RUN ON PAGE LOAD
+
+checkLoginStatus();
 
 </script>
 
+
 </body>
+
 </html>

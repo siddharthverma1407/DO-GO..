@@ -1,46 +1,958 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DO&GO — Your Everything App for rides, food, shopping and trips.">
-<title>GO Ride | DO&GO</title><link rel="icon" type="image/png" href="Icon.png"><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Book your ride with DO&GO. Find routes and calculate cab fares.">
+
+<title>GO Ride | DO&GO</title>
+
+<link rel="icon" type="image/png" href="Icon.png">
+<link rel="stylesheet" href="style.css">
+
+<!-- Leaflet Map CSS -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+
+.ride-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.ride-heading {
+    margin-bottom: 25px;
+}
+
+.ride-heading h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.ride-heading p {
+    color: #777;
+}
+
+.ride-layout {
+    display: grid;
+    grid-template-columns: 390px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.ride-panel, .map-box {
+    background: white;
+    border: 1px solid #e8e3d9;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.ride-panel h2 {
+    margin-top: 0;
+}
+
+.location-input {
+    margin-bottom: 17px;
+}
+
+.location-input label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.location-input input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.location-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+.location-btn:hover {
+    background: #fff8e5;
+}
+
+.search-btn, .book-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-btn {
+    background: #ffbf18;
+    color: #111;
+}
+
+.book-btn {
+    background: #11131a;
+    color: white;
+    margin-top: 15px;
+}
+
+.search-btn:hover {
+    background: #e9a900;
+}
+
+.book-btn:hover {
+    background: #333;
+}
+
+#map {
+    width: 100%;
+    height: 490px;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.map-note {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 0;
+}
+
+.ride-results {
+    display: none;
+    margin-top: 25px;
+}
+
+.route-summary {
+    background: #fff8e5;
+    padding: 15px;
+    border-radius: 12px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.cab-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin: 12px 0;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.cab-option:hover {
+    border-color: #ffc21a;
+}
+
+.cab-option.selected {
+    border-color: #ffbf18;
+    background: #fffaf0;
+}
+
+.cab-icon {
+    font-size: 32px;
+}
+
+.cab-details {
+    flex: 1;
+}
+
+.cab-details h3 {
+    margin: 0 0 5px;
+}
+
+.cab-details p {
+    margin: 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.cab-price {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+#rideMessage {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.ride-disclaimer {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+@media(max-width: 850px) {
+
+    .ride-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 350px;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    .ride-page {
+        padding: 18px 10px;
+    }
+
+    .ride-panel, .map-box {
+        padding: 15px;
+    }
+
+    .ride-heading h1 {
+        font-size: 27px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
 <body>
+
+<!-- HEADER -->
+
 <header>
-  <a class="brand" href="index.html" aria-label="DO&GO home">
-    <img src="Icon.png" alt="DO&GO symbol">
-    <strong>DO&GO</strong>
-  </a>
-  <nav aria-label="Main navigation">
-    <a href="index.html">Home</a><a href="ride.html">GO Ride</a>
-    <a href="eat.html">GO Eat</a><a href="shop.html">GO Shop</a>
-    <a href="trip.html">GO Trip</a><a href="about.html">About</a>
-  </nav>
+
+    <a class="brand" href="index.html" aria-label="DO&GO home">
+
+        <img src="Icon.png" alt="DO&GO symbol">
+
+        <strong>DO&GO</strong>
+
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="ride.html">GO Ride</a>
+
+        <a href="eat.html">GO Eat</a>
+
+        <a href="shop.html">GO Shop</a>
+
+        <a href="trip.html">GO Trip</a>
+
+        <a href="about.html">About</a>
+
+    </nav>
+
 </header>
-<main>
-<section class="hero"><h1>GO Ride</h1><p>Plan a route by entering a pickup and destination. This demo can look up locations and estimate a driving route.</p></section>
-<div class="panel"><h2>Find a route</h2>
-<form id="rideForm"><div><label for="pickup">Pickup location</label><input id="pickup" required placeholder="e.g. Chitkara University, Rajpura"></div>
-<div><label for="drop">Destination</label><input id="drop" required placeholder="e.g. Chandigarh Railway Station"></div>
-<button type="submit">Find Route</button></form><div id="rideResult" class="result" hidden></div>
-<p class="status">Route preview uses Open-Meteo Geocoding and the OSRM demo routing service. It is not a ride booking or fare quote.</p></div>
+
+
+<main class="ride-page">
+
+    <section class="ride-heading">
+
+        <h1>🚗 GO Ride</h1>
+
+        <p>
+            Your journey, your choice. Book your ride with DO&GO.
+        </p>
+
+    </section>
+
+
+    <div class="ride-layout">
+
+
+        <!-- BOOKING PANEL -->
+
+        <section class="ride-panel">
+
+            <h2>Book Your Ride</h2>
+
+            <form id="rideForm">
+
+                <div class="location-input">
+
+                    <label for="pickup">
+                        📍 Pickup Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pickup"
+                        placeholder="Enter pickup location"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="location-btn"
+                    id="locationBtn"
+                >
+                    ◎ Use My Current Location
+                </button>
+
+
+                <div class="location-input">
+
+                    <label for="drop">
+                        🏁 Destination
+                    </label>
+
+                    <input
+                        type="text"
+                        id="drop"
+                        placeholder="Enter destination"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="search-btn">
+                    Find Available Rides
+                </button>
+
+            </form>
+
+
+            <!-- RIDE RESULTS -->
+
+            <div id="rideResults" class="ride-results">
+
+                <h2>Choose Your Ride</h2>
+
+                <div id="routeSummary" class="route-summary">
+                </div>
+
+
+                <!-- BIKE -->
+
+                <div class="cab-option selected"
+                    data-cab="Bike"
+                    data-rate="8">
+
+                    <span class="cab-icon">🏍️</span>
+
+                    <div class="cab-details">
+
+                        <h3>GO Bike</h3>
+
+                        <p>1 Passenger · Quick ride</p>
+
+                    </div>
+
+                    <span class="cab-price">₹--</span>
+
+                </div>
+
+
+                <!-- MINI -->
+
+                <div class="cab-option"
+                    data-cab="Mini"
+                    data-rate="12">
+
+                    <span class="cab-icon">🚗</span>
+
+                    <div class="cab-details">
+
+                        <h3>GO Mini</h3>
+
+                        <p>4 Passengers · Affordable</p>
+
+                    </div>
+
+                    <span class="cab-price">₹--</span>
+
+                </div>
+
+
+                <!-- SEDAN -->
+
+                <div class="cab-option"
+                    data-cab="Sedan"
+                    data-rate="16">
+
+                    <span class="cab-icon">🚘</span>
+
+                    <div class="cab-details">
+
+                        <h3>GO Sedan</h3>
+
+                        <p>4 Passengers · Comfortable</p>
+
+                    </div>
+
+                    <span class="cab-price">₹--</span>
+
+                </div>
+
+
+                <!-- SUV -->
+
+                <div class="cab-option"
+                    data-cab="SUV"
+                    data-rate="22">
+
+                    <span class="cab-icon">🚙</span>
+
+                    <div class="cab-details">
+
+                        <h3>GO SUV</h3>
+
+                        <p>6 Passengers · Spacious</p>
+
+                    </div>
+
+                    <span class="cab-price">₹--</span>
+
+                </div>
+
+
+                <button type="button" class="book-btn" id="bookBtn">
+                    Book Your Ride
+                </button>
+
+                <div id="rideMessage"></div>
+
+            </div>
+
+
+            <p class="ride-disclaimer">
+                * Fares are sample estimates for demonstration.
+                Actual fares may differ. No driver is dispatched
+                by this demo.
+            </p>
+
+        </section>
+
+
+        <!-- MAP -->
+
+        <section class="map-box">
+
+            <div id="map"></div>
+
+            <p class="map-note">
+                Map data © OpenStreetMap contributors.
+            </p>
+
+        </section>
+
+
+    </div>
+
 </main>
-<footer><h2>DO&GO</h2><p>YOUR EVERYTHING APP</p>
-<p><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · Privacy · Terms</p>
-<p>© 2026 DO&GO. All rights reserved.</p></footer>
-<script src="common.js"></script><script>
-document.getElementById('rideForm').addEventListener('submit', async e=>{
- e.preventDefault(); const box=document.getElementById('rideResult'); box.hidden=false; box.textContent='Finding locations…';
- try{
-  async function geo(q){
-   const u='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=en&format=json';
-   const d=await fetch(u).then(r=>{if(!r.ok)throw Error('Location lookup failed');return r.json()});
-   if(!d.results?.length)throw Error('Could not find: '+q);
-   return d.results[0];
-  }
-  const [a,b]=await Promise.all([geo(document.getElementById('pickup').value),geo(document.getElementById('drop').value)]);
-  const url=`https://router.project-osrm.org/route/v1/driving/${a.longitude},${a.latitude};${b.longitude},${b.latitude}?overview=false`;
-  const data=await fetch(url).then(r=>{if(!r.ok)throw Error('Route service unavailable');return r.json()});
-  if(data.code!=='Ok'||!data.routes?.length)throw Error('No route found for these locations.');
-  const route=data.routes[0], km=(route.distance/1000).toFixed(1), mins=Math.round(route.duration/60);
-  box.innerHTML=`<strong>Route preview found</strong><br>${a.name} → ${b.name}<br>Approx. distance: ${km} km<br>Estimated driving time: ${mins} minutes<br><span class="status">This is an estimate, not a confirmed ride.</span>`;
- }catch(err){box.textContent=err.message+' Please try a nearby well-known place.'}
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>DO&GO</h2>
+
+    <p>YOUR EVERYTHING APP</p>
+
+    <p>
+        <a href="about.html">About</a> ·
+        <a href="about.html#contact">Contact</a> ·
+        Privacy · Terms
+    </p>
+
+    <p>© 2026 DO&GO. All rights reserved.</p>
+
+</footer>
+
+
+<script src="common.js"></script>
+
+<!-- LEAFLET MAP SCRIPT -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<script>
+
+// =====================================
+// 1. INITIALIZE MAP
+// =====================================
+
+const map = L.map("map").setView(
+    [22.9734, 78.6569], 5
+);
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        attribution: "&copy; OpenStreetMap contributors"
+    }
+).addTo(map);
+
+
+let pickupMarker = null;
+let dropMarker = null;
+let routeLine = null;
+
+let pickupCoords = null;
+let dropCoords = null;
+
+let distanceKm = 0;
+let selectedCab = "Bike";
+let selectedFare = 0;
+
+
+// =====================================
+// 2. MAP MARKERS
+// =====================================
+
+function updateMarker(coords, type) {
+
+    const point = [coords.latitude, coords.longitude];
+
+    if (type === "pickup") {
+
+        if (pickupMarker) {
+            map.removeLayer(pickupMarker);
+        }
+
+        pickupMarker = L.marker(point)
+            .addTo(map)
+            .bindPopup("Pickup Location");
+
+    } else {
+
+        if (dropMarker) {
+            map.removeLayer(dropMarker);
+        }
+
+        dropMarker = L.marker(point)
+            .addTo(map)
+            .bindPopup("Destination");
+
+    }
+
+}
+
+
+// =====================================
+// 3. LOCATION SEARCH
+// =====================================
+
+async function findLocation(query) {
+
+    const url =
+        "https://geocoding-api.open-meteo.com/v1/search?name=" +
+        encodeURIComponent(query) +
+        "&count=5&language=en&format=json";
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Location service unavailable.");
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+        throw new Error("Location not found: " + query);
+    }
+
+    return data.results[0];
+
+}
+
+
+// =====================================
+// 4. CURRENT LOCATION
+// =====================================
+
+document.getElementById("locationBtn")
+.addEventListener("click", function() {
+
+    const message = document.getElementById("rideMessage");
+
+    if (!navigator.geolocation) {
+
+        message.textContent =
+            "Location is not supported by your browser.";
+
+        return;
+
+    }
+
+    message.textContent = "Detecting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            pickupCoords = {
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude
+            };
+
+            document.getElementById("pickup").value =
+                "My Current Location";
+
+            updateMarker(pickupCoords, "pickup");
+
+            map.setView(
+                [
+                    pickupCoords.latitude,
+                    pickupCoords.longitude
+                ],
+                14
+            );
+
+            message.style.color = "green";
+
+            message.textContent =
+                "Current location detected successfully.";
+
+        },
+
+        function() {
+
+            message.style.color = "red";
+
+            message.textContent =
+                "Location permission denied. Enter pickup manually.";
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 10000
+        }
+
+    );
+
 });
-</script></body></html>
+
+
+// Clear old coordinates if user edits input
+
+document.getElementById("pickup")
+.addEventListener("input", function() {
+    pickupCoords = null;
+});
+
+document.getElementById("drop")
+.addEventListener("input", function() {
+    dropCoords = null;
+});
+
+
+// =====================================
+// 5. FIND ROUTE
+// =====================================
+
+document.getElementById("rideForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const pickupText =
+        document.getElementById("pickup").value.trim();
+
+    const dropText =
+        document.getElementById("drop").value.trim();
+
+    const results =
+        document.getElementById("rideResults");
+
+    const summary =
+        document.getElementById("routeSummary");
+
+    const message =
+        document.getElementById("rideMessage");
+
+    results.style.display = "block";
+
+    summary.textContent = "Finding route...";
+
+    message.textContent = "";
+
+    distanceKm = 0;
+    selectedFare = 0;
+
+    try {
+
+        let a, b;
+
+        // Pickup location
+
+        if (pickupCoords) {
+
+            a = {
+                latitude: pickupCoords.latitude,
+                longitude: pickupCoords.longitude,
+                name: "Current Location"
+            };
+
+        } else {
+
+            a = await findLocation(pickupText);
+
+        }
+
+        // Destination
+
+        b = await findLocation(dropText);
+
+        pickupCoords = {
+            latitude: a.latitude,
+            longitude: a.longitude
+        };
+
+        dropCoords = {
+            latitude: b.latitude,
+            longitude: b.longitude
+        };
+
+        // Update markers
+
+        updateMarker(pickupCoords, "pickup");
+
+        updateMarker(dropCoords, "drop");
+
+
+        // ROUTE API
+
+        const routeURL =
+            `https://router.project-osrm.org/route/v1/driving/` +
+            `${a.longitude},${a.latitude};${b.longitude},${b.latitude}` +
+            `?overview=full&geometries=geojson`;
+
+        const response = await fetch(routeURL);
+
+        if (!response.ok) {
+            throw new Error("Route service unavailable.");
+        }
+
+        const data = await response.json();
+
+        if (data.code !== "Ok" || !data.routes.length) {
+            throw new Error("No driving route found.");
+        }
+
+        const route = data.routes[0];
+
+        distanceKm = route.distance / 1000;
+
+        const minutes = Math.round(route.duration / 60);
+
+
+        // DRAW ROUTE ON MAP
+
+        if (routeLine) {
+            map.removeLayer(routeLine);
+        }
+
+        routeLine = L.geoJSON(route.geometry, {
+
+            style: {
+                color: "#e8a900",
+                weight: 6,
+                opacity: 0.9
+            }
+
+        }).addTo(map);
+
+
+        map.fitBounds(routeLine.getBounds(), {
+            padding: [35, 35]
+        });
+
+
+        // ROUTE INFORMATION
+
+        summary.replaceChildren();
+
+        const routeTitle = document.createElement("strong");
+
+        routeTitle.textContent =
+            "📍 " + a.name + " → 🏁 " + b.name;
+
+        const routeDetails = document.createElement("div");
+
+        routeDetails.textContent =
+            "Distance: " + distanceKm.toFixed(1) +
+            " km | Estimated time: " + minutes + " minutes";
+
+        summary.append(routeTitle, routeDetails);
+
+
+        // =====================================
+        // 6. CALCULATE FARES
+        // =====================================
+
+        document.querySelectorAll(".cab-option")
+        .forEach(option => {
+
+            const rate = Number(option.dataset.rate);
+
+            const fare = Math.max(
+                50,
+                Math.round(25 + distanceKm * rate)
+            );
+
+            option.dataset.fare = fare;
+
+            option.querySelector(".cab-price").textContent =
+                "₹" + fare;
+
+        });
+
+
+        // Default cab selection
+
+        const firstCab =
+            document.querySelector('.cab-option[data-cab="Bike"]');
+
+        selectCab(firstCab);
+
+        message.style.color = "green";
+
+        message.textContent =
+            "Route found! Select your preferred ride.";
+
+    }
+
+    catch(error) {
+
+        summary.textContent = error.message;
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Please check your locations and try again.";
+
+    }
+
+});
+
+
+// =====================================
+// 7. SELECT CAB
+// =====================================
+
+function selectCab(option) {
+
+    if (!option || !distanceKm) return;
+
+    document.querySelectorAll(".cab-option")
+    .forEach(item => {
+        item.classList.remove("selected");
+    });
+
+    option.classList.add("selected");
+
+    selectedCab = option.dataset.cab;
+
+    selectedFare = Number(option.dataset.fare);
+
+}
+
+
+document.querySelectorAll(".cab-option")
+.forEach(option => {
+
+    option.addEventListener("click", function() {
+
+        selectCab(this);
+
+    });
+
+});
+
+
+// =====================================
+// 8. BOOK RIDE - DEMO
+// =====================================
+
+document.getElementById("bookBtn")
+.addEventListener("click", function() {
+
+    const message =
+        document.getElementById("rideMessage");
+
+    if (!distanceKm || !selectedFare) {
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Please find a route and select a cab first.";
+
+        return;
+
+    }
+
+
+    const booking = {
+
+        rideId: "DG" + Date.now(),
+
+        cab: selectedCab,
+
+        pickup: document.getElementById("pickup").value,
+
+        destination: document.getElementById("drop").value,
+
+        distance: distanceKm.toFixed(1),
+
+        fare: selectedFare,
+
+        status: "Demo booking request"
+
+    };
+
+
+    localStorage.setItem(
+        "demoRide",
+        JSON.stringify(booking)
+    );
+
+
+    message.style.color = "green";
+
+    message.textContent =
+        "Ride request created successfully! " +
+        "Cab: " + selectedCab +
+        " | Estimated fare: ₹" + selectedFare +
+        " | Booking ID: " + booking.rideId +
+        ". Demo only; no driver assigned.";
+
+
+});
+
+</script>
+
+</body>
+</html>

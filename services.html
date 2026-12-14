@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore all four DO&GO services - Ride, Eat, Shop and Trip.">
+
+    <title>DO&GO | Explore Services</title>
+
+    <link rel="icon" type="image/png" href="Icon.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        header {
+            background: white;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 2px 12px #0000000d;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand img {
+            width: 68px;
+            height: 54px;
+            object-fit: contain;
+        }
+
+        .brand strong {
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 12px;
+            border-radius: 20px;
+        }
+
+        nav a:hover {
+            background: #fff2c6;
+        }
+
+        .account-link {
+            background: var(--gold);
+            border-radius: 25px;
+        }
+
+        .account-link:hover {
+            background: #e9ad00;
+        }
+
+        .user-info {
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        .logout-btn {
+            background: var(--ink);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 17px;
+            cursor: pointer;
+        }
+
+        /* SERVICES SECTION */
+
+        .services-section {
+            min-height: 75vh;
+            padding: 45px 7% 70px;
+            text-align: center;
+            background: var(--paper);
+        }
+
+        .services-heading {
+            font-size: clamp(32px, 4vw, 48px);
+            margin: 0 0 18px;
+            color: var(--ink);
+        }
+
+        .services-description {
+            font-size: 17px;
+            color: #777;
+            margin-bottom: 55px;
+            line-height: 1.6;
+        }
+
+        /* FOUR SERVICE CARDS */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e7e3d9;
+            border-radius: 22px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 480px;
+            transition: 0.35s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px #00000012;
+        }
+
+        .service-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            background: #fff2c6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 25px;
+            transition: 0.35s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-6deg);
+        }
+
+        .service-card h2 {
+            font-size: 25px;
+            margin: 18px 0 28px;
+            color: var(--ink);
+        }
+
+        .service-card p {
+            font-size: 17px;
+            color: #666;
+            line-height: 1.7;
+            margin: 0 0 25px;
+            flex: 1;
+        }
+
+        .service-card .btn {
+            display: block;
+            width: 100%;
+            padding: 14px 12px;
+            border-radius: 30px;
+            background: var(--gold);
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .service-card .btn:hover {
+            background: #e9ad00;
+            transform: scale(1.03);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--ink);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer p {
+            color: #ddd;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1050px) {
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 680px) {
+
+            header {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            nav a {
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            .brand img {
+                width: 58px;
+                height: 46px;
+            }
+
+            .brand strong {
+                font-size: 24px;
+            }
+
+            .services-section {
+                padding: 40px 18px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: 430px;
+            }
+
+            .services-description {
+                margin-bottom: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a class="brand" href="index.html">
+
+            <img src="Icon.png" alt="DO&GO Logo">
+
+            <strong>DO&GO</strong>
+
+        </a>
+
+
+        <nav>
+
+            <a href="signup.html"
+               class="account-link"
+               id="accountLink">
+
+                Create Account
+
+            </a>
+
+            <span id="userInfo"
+                  class="user-info"
+                  style="display:none">
+            </span>
+
+            <button id="logoutBtn"
+                    class="logout-btn"
+                    style="display:none"
+                    type="button">
+
+                Logout
+
+            </button>
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ALL SERVICES -->
+
+    <main>
+
+        <section class="services-section">
+
+            <h1 class="services-heading">
+
+                EVERYTHING YOU NEED.
+
+            </h1>
+
+            <p class="services-description">
+
+                Four services. One platform.
+                Discover a simpler way to explore everyday life.
+
+            </p>
+
+
+            <div class="service-grid">
+
+
+                <!-- GO RIDE -->
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        🚗
+                    </div>
+
+                    <h2>GO Ride</h2>
+
+                    <p>
+
+                        Every journey starts somewhere.
+                        Enter your pickup and destination
+                        and explore your route.
+
+                    </p>
+
+                    <a href="ride.html" class="btn">
+
+                        Explore GO Ride →
+
+                    </a>
+
+                </article>
+
+
+
+                <!-- GO EAT -->
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        🍔
+                    </div>
+
+                    <h2>GO Eat</h2>
+
+                    <p>
+
+                        Discover food ideas, explore recipes
+                        and find inspiration for your next meal.
+
+                    </p>
+
+                    <a href="eat.html" class="btn">
+
+                        Explore GO Eat →
+
+                    </a>
+
+                </article>
+
+
+
+                <!-- GO SHOP -->
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        🛍️
+                    </div>
+
+                    <h2>GO Shop</h2>
+
+                    <p>
+
+                        Explore products, discover essentials
+                        and browse your shopping catalogue.
+
+                    </p>
+
+                    <a href="shop.html" class="btn">
+
+                        Explore GO Shop →
+
+                    </a>
+
+                </article>
+
+
+
+                <!-- GO TRIP -->
+
+                <article class="service-card">
+
+                    <div class="service-icon">
+                        ✈️
+                    </div>
+
+                    <h2>GO Trip</h2>
+
+                    <p>
+
+                        Discover destinations, explore travel
+                        information and plan your next adventure.
+
+                    </p>
+
+                    <a href="trip.html" class="btn">
+
+                        Explore GO Trip →
+
+                    </a>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>DO&GO</h2>
+
+        <p>
+            Your World. Your Way.
+            Everything you need, all in one place.
+        </p>
+
+        <div>
+
+            <a href="index.html">Home</a>
+
+            <a href="services.html">Services</a>
+
+            <a href="about.html">About</a>
+
+        </div>
+
+        <p>
+            © 2026 DO&GO. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="common.js"></script>
+
+</body>
+
+</html>

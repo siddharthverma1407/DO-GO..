@@ -1,48 +1,85 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="DO&GO - Your Everything App for rides, food, shopping and trips.">
+    <meta name="description"
+        content="DO&GO - Your Everything App for rides, food, shopping and trips.">
 
     <title>DO&GO | Your Everything App</title>
 
     <link rel="icon" type="image/png" href="Icon.png">
+
     <link rel="stylesheet" href="style.css">
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            margin: 0;
             font-family: Arial, sans-serif;
-            background: var(--paper);
-            color: var(--ink);
+            background: #08080b;
+            color: #fff;
+            overflow-x: hidden;
         }
 
+        /* BACKGROUND TEXTURE */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+
+            background: repeating-linear-gradient(
+                to bottom,
+                #08080b 0px,
+                #08080b 5px,
+                #111115 6px,
+                #08080b 9px
+            );
+        }
+
+        /* HEADER */
+
         header {
-            background: white;
+            width: 100%;
+            min-height: 85px;
             padding: 12px 5%;
+
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            box-shadow: 0 2px 12px #0000000d;
+
+            background: rgba(8,8,11,0.95);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(217,167,121,0.25);
+
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 100;
         }
 
         .brand {
             display: flex;
             align-items: center;
             gap: 10px;
+
             text-decoration: none;
-            color: var(--ink);
+            color: white;
         }
 
         .brand img {
@@ -54,130 +91,284 @@
         .brand strong {
             font-size: 27px;
             letter-spacing: 1px;
+            color: white;
         }
 
         nav {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
         }
 
         nav a {
-            color: var(--ink);
+            color: white;
             text-decoration: none;
             font-weight: bold;
-            padding: 10px 12px;
-            border-radius: 20px;
+            padding: 11px 16px;
+            border-radius: 25px;
+            transition: 0.3s;
         }
 
         nav a:hover {
-            background: #fff2c6;
+            color: #e4bd99;
+            background: rgba(217,167,121,0.12);
         }
 
         .account-link {
-            background: var(--gold);
-            border-radius: 25px;
+            background: linear-gradient(
+                135deg,
+                #f5dfbd,
+                #d9a779
+            );
+
+            color: #111 !important;
         }
 
         .account-link:hover {
-            background: #e9ad00;
+            background: #f5dfbd;
         }
 
         .user-info {
+            color: #e4bd99;
             font-weight: bold;
             padding: 10px;
         }
 
         .logout-btn {
-            background: var(--ink);
+            background: transparent;
             color: white;
-            border-radius: 20px;
-            padding: 10px 17px;
-            border: none;
+            border: 1px solid #d9a779;
+            border-radius: 25px;
+            padding: 10px 18px;
             cursor: pointer;
         }
 
+        .logout-btn:hover {
+            background: #d9a779;
+            color: #08080b;
+        }
+
+        /* HERO SECTION */
+
         .home-hero {
-            min-height: 700px;
-            background: var(--ink);
-            color: white;
+            min-height: 760px;
+
             display: flex;
             align-items: center;
             justify-content: space-between;
+
             padding: 80px 9%;
-            gap: 40px;
+            gap: 50px;
+
             position: relative;
+            isolation: isolate;
             overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    transparent 0 68%,
+                    rgba(0,0,0,.6) 68.2% 77%,
+                    transparent 77.2%
+                ),
+                repeating-linear-gradient(
+                    to bottom,
+                    #08080b 0px,
+                    #08080b 5px,
+                    #111115 6px,
+                    #08080b 9px
+                );
+        }
+
+        /* UPPER GOLDEN CURVE */
+
+        .home-hero::before {
+            content: "";
+            position: absolute;
+
+            width: 150%;
+            height: 145%;
+
+            left: -28%;
+            top: -116%;
+
+            border: 6px solid transparent;
+            border-bottom: 6px solid #d9a779;
+
+            border-radius: 50%;
+
+            transform: rotate(-17deg);
+
+            filter: drop-shadow(
+                0 0 5px rgba(217,167,121,.3)
+            );
+
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* LOWER GOLDEN CURVE */
+
+        .home-hero::after {
+            content: "";
+            position: absolute;
+
+            width: 150%;
+            height: 145%;
+
+            right: -42%;
+            bottom: -116%;
+
+            border: 6px solid transparent;
+            border-top: 6px solid #d9a779;
+
+            border-radius: 50%;
+
+            transform: rotate(-17deg);
+
+            filter: drop-shadow(
+                0 0 5px rgba(217,167,121,.3)
+            );
+
+            pointer-events: none;
+            z-index: 0;
         }
 
         .hero-content {
             max-width: 700px;
+            position: relative;
+            z-index: 2;
         }
 
         .hero-label {
             display: inline-block;
-            color: var(--gold);
-            border: 1px solid var(--gold);
+
+            color: #e4bd99;
+            border: 1px solid #d9a779;
+
             padding: 11px 20px;
             border-radius: 25px;
+
             font-size: 13px;
             letter-spacing: 2px;
+
             margin-bottom: 25px;
         }
 
         .home-hero h1 {
             font-size: clamp(48px, 7vw, 88px);
             line-height: 1.08;
-            margin: 0 0 25px;
+
+            margin-bottom: 25px;
             color: white;
+            font-weight: 800;
         }
 
         .gold-text {
-            color: var(--gold);
+            color: #d9a779;
         }
 
         .home-hero p {
-            color: #ccc;
+            color: #d0caca;
+
             font-size: 19px;
             line-height: 1.8;
+
             max-width: 570px;
         }
+
+        /* HERO BUTTONS */
 
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 18px;
             margin-top: 35px;
         }
 
-        .hero-buttons .btn {
-            padding: 16px 28px;
-            border-radius: 30px;
+        .btn {
+            display: inline-block;
+
+            padding: 16px 30px;
+            border-radius: 35px;
+
+            background: linear-gradient(
+                120deg,
+                #f5e5c7,
+                #d9a779,
+                #b77c4c
+            );
+
+            color: #111;
+            text-decoration: none;
+
             font-size: 16px;
+            font-weight: bold;
+
+            border: 1px solid #f0d4ad;
+
+            box-shadow:
+                0 5px 0 #75401e,
+                0 10px 25px rgba(217,167,121,.18);
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+
+            background: linear-gradient(
+                120deg,
+                #fff0d1,
+                #e6bd8e
+            );
+
+            box-shadow:
+                0 8px 0 #75401e,
+                0 14px 28px rgba(217,167,121,.25);
         }
 
         .btn.secondary {
-            background: white;
-            color: var(--ink);
+            background: transparent;
+            color: white;
+
+            border: 1px solid #d9a779;
+            box-shadow: none;
         }
 
         .btn.secondary:hover {
-            background: var(--gold);
+            background: #d9a779;
+            color: #08080b;
         }
+
+        /* HERO CIRCLE */
 
         .hero-circle {
             width: 350px;
             height: 350px;
             min-width: 350px;
+
             border-radius: 50%;
-            background: var(--gold);
+
+            background: linear-gradient(
+                135deg,
+                #f5dfb5,
+                #d9a779
+            );
+
             display: flex;
             justify-content: center;
             align-items: center;
+
             font-size: 170px;
-            box-shadow: 0 0 100px #ffc21a33;
+
+            box-shadow: 0 0 90px rgba(217,167,121,.2);
+
             animation: heroFloat 4s ease-in-out infinite;
+
+            position: relative;
+            z-index: 2;
         }
 
         @keyframes heroFloat {
@@ -190,18 +381,25 @@
             }
         }
 
+        /* MOVING TEXT */
+
         .home-marquee {
-            background: var(--gold);
+            background: #d9a779;
+            color: #111;
+
             overflow: hidden;
             white-space: nowrap;
+
             padding: 19px 0;
         }
 
         .marquee-track {
             display: inline-block;
+
             font-size: 19px;
             font-weight: bold;
             letter-spacing: 3px;
+
             animation: marqueeMove 25s linear infinite;
         }
 
@@ -215,88 +413,128 @@
             }
         }
 
+        /* INTRO SECTION */
+
         .home-intro {
-            background: white;
             text-align: center;
-            padding: 85px 8%;
-        }
+            padding: 100px 8%;
 
-        .home-intro h2 {
-            max-width: 850px;
-            margin: 25px auto;
-            font-size: clamp(32px, 5vw, 55px);
-            line-height: 1.3;
-        }
-
-        .home-intro p {
-            max-width: 720px;
-            margin: 25px auto 0;
-            color: #777;
-            line-height: 1.9;
-            font-size: 17px;
+            background: repeating-linear-gradient(
+                to bottom,
+                #0b0b0f 0px,
+                #0b0b0f 5px,
+                #121216 6px,
+                #0b0b0f 9px
+            );
         }
 
         .badge {
             display: inline-block;
-            background: var(--gold);
-            color: var(--ink);
+
+            color: #e4bd99;
+            border: 1px solid #d9a779;
+
             padding: 10px 18px;
-            border-radius: 20px;
+            border-radius: 25px;
+
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 1px;
         }
 
+        .home-intro h2 {
+            max-width: 850px;
+            margin: 30px auto;
+
+            font-size: clamp(32px, 5vw, 55px);
+            line-height: 1.3;
+            color: white;
+        }
+
+        .home-intro h2 span {
+            color: #d9a779 !important;
+        }
+
+        .home-intro p {
+            max-width: 720px;
+            margin: 25px auto 0;
+
+            color: #c8c3bf;
+
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        /* FINAL BANNER */
+
         .home-banner {
-            background: var(--gold);
             text-align: center;
-            padding: 75px 20px;
+
+            padding: 85px 20px;
+
+            background: #111115;
+            border-top: 1px solid rgba(217,167,121,.3);
+            border-bottom: 1px solid rgba(217,167,121,.3);
         }
 
         .home-banner h2 {
-            font-size: clamp(35px, 5vw, 55px);
-            margin: 0 0 20px;
+            font-size: clamp(32px, 5vw, 55px);
+            color: white;
+
+            margin-bottom: 20px;
+        }
+
+        .home-banner h2 span {
+            color: #d9a779;
         }
 
         .home-banner p {
+            color: #ccc;
             font-size: 18px;
             line-height: 1.7;
         }
 
         .home-banner .btn {
-            display: inline-block;
-            background: var(--ink);
-            color: white;
-            padding: 15px 28px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 15px;
+            margin-top: 25px;
         }
 
-        .home-banner .btn:hover {
-            background: white;
-            color: var(--ink);
-        }
+        /* FOOTER */
 
         footer {
-            background: var(--ink);
+            background: #050507;
             color: white;
+
             text-align: center;
-            padding: 35px 20px;
+            padding: 40px 20px;
+
+            border-top: 1px solid rgba(217,167,121,.35);
+        }
+
+        footer h2 {
+            color: #d9a779;
+            margin-bottom: 12px;
         }
 
         footer p {
-            color: #ddd;
+            color: #ccc;
+            line-height: 1.8;
+            margin: 12px 0;
         }
 
         footer a {
-            color: var(--gold);
+            color: #e4bd99;
             text-decoration: none;
-            margin: 0 8px;
+            margin: 0 10px;
         }
 
+        footer a:hover {
+            color: white;
+        }
+
+        /* TABLET RESPONSIVE */
+
         @media(max-width: 900px) {
+
             .home-hero {
                 flex-direction: column;
                 text-align: center;
@@ -318,16 +556,30 @@
                 margin-left: auto;
                 margin-right: auto;
             }
+
+            .home-hero::before {
+                width: 180%;
+                left: -45%;
+            }
+
+            .home-hero::after {
+                width: 180%;
+                right: -65%;
+            }
         }
 
+        /* MOBILE RESPONSIVE */
+
         @media(max-width: 680px) {
+
             header {
                 flex-direction: column;
-                padding: 10px;
+                padding: 12px;
             }
 
             nav {
                 justify-content: center;
+                gap: 5px;
             }
 
             nav a {
@@ -345,12 +597,16 @@
             }
 
             .home-hero {
-                min-height: auto;
+                min-height: 680px;
                 padding: 65px 20px;
             }
 
             .home-hero h1 {
                 font-size: 45px;
+            }
+
+            .home-hero p {
+                font-size: 16px;
             }
 
             .hero-circle {
@@ -360,10 +616,37 @@
                 font-size: 100px;
             }
 
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .home-hero::before {
+                top: -120%;
+                left: -65%;
+                width: 220%;
+            }
+
+            .home-hero::after {
+                bottom: -120%;
+                right: -80%;
+                width: 220%;
+            }
+
             .home-intro {
-                padding: 60px 20px;
+                padding: 65px 20px;
+            }
+
+            .home-banner {
+                padding: 65px 20px;
             }
         }
+
     </style>
 </head>
 
@@ -372,33 +655,46 @@
     <!-- HEADER -->
 
     <header>
+
         <a class="brand" href="index.html">
+
             <img src="Icon.png" alt="DO&GO Logo">
+
             <strong>DO&GO</strong>
+
         </a>
 
         <nav>
+
             <a href="signup.html"
                class="account-link"
                id="accountLink">
+
                 Create Account
+
             </a>
 
             <span id="userInfo"
                   class="user-info"
                   style="display:none">
+
             </span>
 
             <button id="logoutBtn"
                     class="logout-btn"
                     style="display:none"
                     type="button">
+
                 Logout
+
             </button>
 
             <a href="index.html">Home</a>
+
             <a href="about.html">About</a>
+
         </nav>
+
     </header>
 
 
@@ -411,37 +707,57 @@
             <div class="hero-content">
 
                 <span class="hero-label">
+
                     ONE APP. ENDLESS POSSIBILITIES.
+
                 </span>
 
                 <h1>
+
                     YOUR WORLD.<br>
+
                     YOUR WAY.<br>
+
                     <span class="gold-text">DO&GO.</span>
+
                 </h1>
 
                 <p>
+
                     From everyday rides to delicious food,
                     shopping essentials and unforgettable trips.
+
                     Everything you need, all in one place.
+
                 </p>
 
                 <div class="hero-buttons">
 
+                    <!-- EXPLORE BUTTON OPENS SERVICES PAGE -->
+
                     <a href="services.html" class="btn">
+
                         Explore DO&GO →
+
                     </a>
 
+                    <!-- DISCOVER BUTTON ALSO OPENS SERVICES PAGE -->
+
                     <a href="services.html" class="btn secondary">
+
                         Discover Services
+
                     </a>
 
                 </div>
 
             </div>
 
+
             <div class="hero-circle">
+
                 🌎
+
             </div>
 
         </section>
@@ -450,13 +766,17 @@
         <!-- MOVING TEXT -->
 
         <div class="home-marquee">
+
             <div class="marquee-track">
+
                 DO RIDE ✦ DO EAT ✦ DO SHOP ✦ DO TRIP ✦
                 YOUR WORLD YOUR WAY ✦ DO&GO ✦
 
                 DO RIDE ✦ DO EAT ✦ DO SHOP ✦ DO TRIP ✦
                 YOUR WORLD YOUR WAY ✦ DO&GO ✦
+
             </div>
+
         </div>
 
 
@@ -465,24 +785,34 @@
         <section class="home-intro">
 
             <span class="badge">
+
                 WELCOME TO DO&GO
+
             </span>
 
             <h2>
+
                 LIFE IS COMPLICATED.<br>
-                <span style="color:#c18b00">
+
+                <span>
+
                     YOUR APP SHOULDN'T BE.
+
                 </span>
+
             </h2>
 
             <p>
+
                 Imagine a world where your everyday needs
                 come together in one simple destination.
 
                 Whether you're travelling somewhere,
                 looking for food, shopping for essentials
                 or planning your next adventure,
+
                 DO&GO brings these experiences together.
+
             </p>
 
         </section>
@@ -493,16 +823,23 @@
         <section class="home-banner">
 
             <h2>
-                EVERYTHING YOU NEED. ONE PLACE.
+
+                EVERYTHING YOU NEED.<br>
+                <span>ONE PLACE.</span>
+
             </h2>
 
             <p>
+
                 Four services. One platform.
                 Discover a simpler way to explore everyday life.
+
             </p>
 
             <a href="services.html" class="btn">
+
                 Explore All Services →
+
             </a>
 
         </section>
@@ -513,25 +850,39 @@
     <!-- FOOTER -->
 
     <footer>
+
         <h2>DO&GO</h2>
 
         <p>
+
             Your World. Your Way.
             Everything you need, all in one place.
+
         </p>
 
         <div>
+
             <a href="index.html">Home</a>
+
             <a href="services.html">Services</a>
+
             <a href="about.html">About</a>
+
         </div>
 
         <p>
+
             © 2026 DO&GO. All Rights Reserved.
+
         </p>
+
     </footer>
+
+
+    <!-- EXISTING JAVASCRIPT -->
 
     <script src="common.js"></script>
 
 </body>
 </html>
+```

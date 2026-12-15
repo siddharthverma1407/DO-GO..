@@ -1,888 +1,1181 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-        content="DO&GO - Your Everything App for rides, food, shopping and trips.">
-
-    <title>DO&GO | Your Everything App</title>
-
-    <link rel="icon" type="image/png" href="Icon.png">
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #08080b;
-            color: #fff;
-            overflow-x: hidden;
-        }
-
-        /* BACKGROUND TEXTURE */
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-
-            background: repeating-linear-gradient(
-                to bottom,
-                #08080b 0px,
-                #08080b 5px,
-                #111115 6px,
-                #08080b 9px
-            );
-        }
-
-        /* HEADER */
-
-        header {
-            width: 100%;
-            min-height: 85px;
-            padding: 12px 5%;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-
-            background: rgba(8,8,11,0.95);
-            backdrop-filter: blur(15px);
-
-            border-bottom: 1px solid rgba(217,167,121,0.25);
-
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            text-decoration: none;
-            color: white;
-        }
-
-        .brand img {
-            width: 68px;
-            height: 54px;
-            object-fit: contain;
-        }
-
-        .brand strong {
-            font-size: 27px;
-            letter-spacing: 1px;
-            color: white;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            padding: 11px 16px;
-            border-radius: 25px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #e4bd99;
-            background: rgba(217,167,121,0.12);
-        }
-
-        .account-link {
-            background: linear-gradient(
-                135deg,
-                #f5dfbd,
-                #d9a779
-            );
-
-            color: #111 !important;
-        }
-
-        .account-link:hover {
-            background: #f5dfbd;
-        }
-
-        .user-info {
-            color: #e4bd99;
-            font-weight: bold;
-            padding: 10px;
-        }
-
-        .logout-btn {
-            background: transparent;
-            color: white;
-            border: 1px solid #d9a779;
-            border-radius: 25px;
-            padding: 10px 18px;
-            cursor: pointer;
-        }
-
-        .logout-btn:hover {
-            background: #d9a779;
-            color: #08080b;
-        }
-
-        /* HERO SECTION */
-
-        .home-hero {
-            min-height: 760px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding: 80px 9%;
-            gap: 50px;
-
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    transparent 0 68%,
-                    rgba(0,0,0,.6) 68.2% 77%,
-                    transparent 77.2%
-                ),
-                repeating-linear-gradient(
-                    to bottom,
-                    #08080b 0px,
-                    #08080b 5px,
-                    #111115 6px,
-                    #08080b 9px
-                );
-        }
-
-        /* UPPER GOLDEN CURVE */
-
-        .home-hero::before {
-            content: "";
-            position: absolute;
-
-            width: 150%;
-            height: 145%;
-
-            left: -28%;
-            top: -116%;
-
-            border: 6px solid transparent;
-            border-bottom: 6px solid #d9a779;
-
-            border-radius: 50%;
-
-            transform: rotate(-17deg);
-
-            filter: drop-shadow(
-                0 0 5px rgba(217,167,121,.3)
-            );
-
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* LOWER GOLDEN CURVE */
-
-        .home-hero::after {
-            content: "";
-            position: absolute;
-
-            width: 150%;
-            height: 145%;
-
-            right: -42%;
-            bottom: -116%;
-
-            border: 6px solid transparent;
-            border-top: 6px solid #d9a779;
-
-            border-radius: 50%;
-
-            transform: rotate(-17deg);
-
-            filter: drop-shadow(
-                0 0 5px rgba(217,167,121,.3)
-            );
-
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .hero-content {
-            max-width: 700px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-label {
-            display: inline-block;
-
-            color: #e4bd99;
-            border: 1px solid #d9a779;
-
-            padding: 11px 20px;
-            border-radius: 25px;
-
-            font-size: 13px;
-            letter-spacing: 2px;
-
-            margin-bottom: 25px;
-        }
-
-        .home-hero h1 {
-            font-size: clamp(48px, 7vw, 88px);
-            line-height: 1.08;
-
-            margin-bottom: 25px;
-            color: white;
-            font-weight: 800;
-        }
-
-        .gold-text {
-            color: #d9a779;
-        }
-
-        .home-hero p {
-            color: #d0caca;
-
-            font-size: 19px;
-            line-height: 1.8;
-
-            max-width: 570px;
-        }
-
-        /* HERO BUTTONS */
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-            margin-top: 35px;
-        }
-
-        .btn {
-            display: inline-block;
-
-            padding: 16px 30px;
-            border-radius: 35px;
-
-            background: linear-gradient(
-                120deg,
-                #f5e5c7,
-                #d9a779,
-                #b77c4c
-            );
-
-            color: #111;
-            text-decoration: none;
-
-            font-size: 16px;
-            font-weight: bold;
-
-            border: 1px solid #f0d4ad;
-
-            box-shadow:
-                0 5px 0 #75401e,
-                0 10px 25px rgba(217,167,121,.18);
-
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-4px);
-
-            background: linear-gradient(
-                120deg,
-                #fff0d1,
-                #e6bd8e
-            );
-
-            box-shadow:
-                0 8px 0 #75401e,
-                0 14px 28px rgba(217,167,121,.25);
-        }
-
-        .btn.secondary {
-            background: transparent;
-            color: white;
-
-            border: 1px solid #d9a779;
-            box-shadow: none;
-        }
-
-        .btn.secondary:hover {
-            background: #d9a779;
-            color: #08080b;
-        }
-
-        /* HERO CIRCLE */
-
-        .hero-circle {
-            width: 350px;
-            height: 350px;
-            min-width: 350px;
-
-            border-radius: 50%;
-
-            background: linear-gradient(
-                135deg,
-                #f5dfb5,
-                #d9a779
-            );
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            font-size: 170px;
-
-            box-shadow: 0 0 90px rgba(217,167,121,.2);
-
-            animation: heroFloat 4s ease-in-out infinite;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        @keyframes heroFloat {
-            0%, 100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-18px);
-            }
-        }
-
-        /* MOVING TEXT */
-
-        .home-marquee {
-            background: #d9a779;
-            color: #111;
-
-            overflow: hidden;
-            white-space: nowrap;
-
-            padding: 19px 0;
-        }
-
-        .marquee-track {
-            display: inline-block;
-
-            font-size: 19px;
-            font-weight: bold;
-            letter-spacing: 3px;
-
-            animation: marqueeMove 25s linear infinite;
-        }
-
-        @keyframes marqueeMove {
-            from {
-                transform: translateX(0);
-            }
-
-            to {
-                transform: translateX(-50%);
-            }
-        }
-
-        /* INTRO SECTION */
-
-        .home-intro {
-            text-align: center;
-            padding: 100px 8%;
-
-            background: repeating-linear-gradient(
-                to bottom,
-                #0b0b0f 0px,
-                #0b0b0f 5px,
-                #121216 6px,
-                #0b0b0f 9px
-            );
-        }
-
-        .badge {
-            display: inline-block;
-
-            color: #e4bd99;
-            border: 1px solid #d9a779;
-
-            padding: 10px 18px;
-            border-radius: 25px;
-
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .home-intro h2 {
-            max-width: 850px;
-            margin: 30px auto;
-
-            font-size: clamp(32px, 5vw, 55px);
-            line-height: 1.3;
-            color: white;
-        }
-
-        .home-intro h2 span {
-            color: #d9a779 !important;
-        }
-
-        .home-intro p {
-            max-width: 720px;
-            margin: 25px auto 0;
-
-            color: #c8c3bf;
-
-            line-height: 1.9;
-            font-size: 17px;
-        }
-
-        /* FINAL BANNER */
-
-        .home-banner {
-            text-align: center;
-
-            padding: 85px 20px;
-
-            background: #111115;
-            border-top: 1px solid rgba(217,167,121,.3);
-            border-bottom: 1px solid rgba(217,167,121,.3);
-        }
-
-        .home-banner h2 {
-            font-size: clamp(32px, 5vw, 55px);
-            color: white;
-
-            margin-bottom: 20px;
-        }
-
-        .home-banner h2 span {
-            color: #d9a779;
-        }
-
-        .home-banner p {
-            color: #ccc;
-            font-size: 18px;
-            line-height: 1.7;
-        }
-
-        .home-banner .btn {
-            margin-top: 25px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #050507;
-            color: white;
-
-            text-align: center;
-            padding: 40px 20px;
-
-            border-top: 1px solid rgba(217,167,121,.35);
-        }
-
-        footer h2 {
-            color: #d9a779;
-            margin-bottom: 12px;
-        }
-
-        footer p {
-            color: #ccc;
-            line-height: 1.8;
-            margin: 12px 0;
-        }
-
-        footer a {
-            color: #e4bd99;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        footer a:hover {
-            color: white;
-        }
-
-        /* TABLET RESPONSIVE */
-
-        @media(max-width: 900px) {
-
-            .home-hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 75px 6%;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-circle {
-                width: 250px;
-                height: 250px;
-                min-width: 250px;
-                font-size: 120px;
-            }
-
-            .home-hero p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .home-hero::before {
-                width: 180%;
-                left: -45%;
-            }
-
-            .home-hero::after {
-                width: 180%;
-                right: -65%;
-            }
-        }
-
-        /* MOBILE RESPONSIVE */
-
-        @media(max-width: 680px) {
-
-            header {
-                flex-direction: column;
-                padding: 12px;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 5px;
-            }
-
-            nav a {
-                padding: 8px;
-                font-size: 13px;
-            }
-
-            .brand img {
-                width: 58px;
-                height: 46px;
-            }
-
-            .brand strong {
-                font-size: 24px;
-            }
-
-            .home-hero {
-                min-height: 680px;
-                padding: 65px 20px;
-            }
-
-            .home-hero h1 {
-                font-size: 45px;
-            }
-
-            .home-hero p {
-                font-size: 16px;
-            }
-
-            .hero-circle {
-                width: 210px;
-                height: 210px;
-                min-width: 210px;
-                font-size: 100px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-                max-width: 280px;
-            }
-
-            .home-hero::before {
-                top: -120%;
-                left: -65%;
-                width: 220%;
-            }
-
-            .home-hero::after {
-                bottom: -120%;
-                right: -80%;
-                width: 220%;
-            }
-
-            .home-intro {
-                padding: 65px 20px;
-            }
-
-            .home-banner {
-                padding: 65px 20px;
-            }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DO&GO - Discover a world of rides, food, shopping and travel.">
+<title>DO&GO | Discover Your World</title>
+<link rel="icon" type="image/png" href="Icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #123b2c;
+    --deep: #091b15;
+    --gold: #c6a66b;
+    --cream: #f4f1e9;
+    --white: #ffffff;
+    --text: #252a26;
+    --muted: #777d76;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+/* PRELOADER */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--deep);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity .7s ease, visibility .7s ease;
+}
+
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-logo {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 38px;
+    letter-spacing: 8px;
+}
+
+.loader-line {
+    width: 120px;
+    height: 2px;
+    background: rgba(255,255,255,.15);
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.loader-line::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 45%;
+    background: var(--gold);
+    animation: loading 1.2s infinite ease-in-out;
+}
+
+@keyframes loading {
+    from { transform: translateX(-120%); }
+    to { transform: translateX(280%); }
+}
+
+/* HEADER */
+
+header {
+    height: 86px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    background: rgba(9,27,21,.94);
+    border-bottom: 1px solid rgba(198,166,107,.18);
+    transition: .35s ease;
+}
+
+header.scrolled {
+    height: 70px;
+    background: rgba(9,27,21,.98);
+    box-shadow: 0 8px 30px rgba(0,0,0,.16);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+}
+
+.brand img {
+    width: 47px;
+    height: 47px;
+    object-fit: contain;
+}
+
+.brand strong {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,.85);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.account-link {
+    border: 1px solid var(--gold);
+    padding: 12px 20px;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.account-link:hover {
+    background: var(--gold);
+    color: var(--deep);
+}
+
+.user-info {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    height: 100vh;
+    min-height: 680px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    background:
+        linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,.65)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90") center/cover no-repeat;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.2), transparent, rgba(0,0,0,.2));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+    padding: 30px;
+    animation: heroEnter 1.5s ease both;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: block;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(55px, 8vw, 110px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #e4d3b2;
+    font-style: italic;
+}
+
+.hero p {
+    max-width: 550px;
+    margin: 28px auto;
+    color: rgba(255,255,255,.85);
+    font-size: 15px;
+    line-height: 2;
+    letter-spacing: .4px;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 18px;
+    padding: 17px 30px;
+    border: 1px solid var(--gold);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .4s;
+}
+
+.hero-button:hover {
+    background: var(--gold);
+    color: var(--deep);
+}
+
+.hero-button span {
+    font-size: 18px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 3;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,.7);
+}
+
+.scroll-line {
+    width: 1px;
+    height: 35px;
+    background: var(--gold);
+    margin: 12px auto 0;
+    animation: scrollPulse 1.5s infinite;
+}
+
+@keyframes scrollPulse {
+    0%,100% { transform: scaleY(.5); }
+    50% { transform: scaleY(1); }
+}
+
+/* INTRO */
+
+.intro {
+    background: var(--cream);
+    padding: 125px 8%;
+    text-align: center;
+}
+
+.section-label {
+    color: #967747;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.intro h2 {
+    max-width: 900px;
+    margin: auto;
+    font-family: var(--serif);
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.25;
+    font-weight: 400;
+    color: var(--green);
+}
+
+.intro p {
+    max-width: 680px;
+    margin: 28px auto 0;
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--muted);
+}
+
+/* SERVICES */
+
+.services {
+    background: #e9e7df;
+    padding: 105px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 400;
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.service-card {
+    min-height: 430px;
+    position: relative;
+    overflow: hidden;
+    background: var(--deep);
+    color: white;
+    display: flex;
+    align-items: flex-end;
+}
+
+.service-card img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+.service-card:hover img {
+    transform: scale(1.08);
+}
+
+.service-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.05) 75%);
+}
+
+.service-content {
+    position: relative;
+    z-index: 2;
+    padding: 38px;
+    width: 100%;
+}
+
+.service-number {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.service-content h3 {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 400;
+    margin: 13px 0;
+}
+
+.service-content p {
+    color: rgba(255,255,255,.8);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.service-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+}
+
+/* FEATURE STORY */
+
+.story {
+    background: var(--deep);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 650px;
+}
+
+.story-image {
+    min-height: 550px;
+    overflow: hidden;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s;
+}
+
+.story:hover .story-image img {
+    transform: scale(1.04);
+}
+
+.story-content {
+    padding: 90px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.story-content .section-label {
+    color: var(--gold);
+}
+
+.story-content h2 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.story-content p {
+    color: rgba(255,255,255,.68);
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.story-content a {
+    color: var(--gold);
+    margin-top: 32px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    width: fit-content;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 8px;
+}
+
+/* EXPERIENCE */
+
+.experience {
+    text-align: center;
+    padding: 120px 7%;
+    background: var(--cream);
+}
+
+.experience h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 400;
+    color: var(--green);
+}
+
+.experience p {
+    max-width: 580px;
+    margin: 22px auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.experience .hero-button {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.experience .hero-button:hover {
+    color: white;
+    background: var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    background: #07140f;
+    color: white;
+    padding: 75px 7% 30px;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 55px;
+}
+
+.footer-brand h2 {
+    font-family: var(--serif);
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 30px;
+}
+
+.footer-brand p {
+    color: rgba(255,255,255,.55);
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-links h4 {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.footer-links a {
+    display: block;
+    color: rgba(255,255,255,.65);
+    font-size: 12px;
+    margin: 13px 0;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: rgba(255,255,255,.4);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    header {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .story-content {
+        padding: 65px 9%;
+    }
+}
+
+@media(max-width: 760px) {
+    header {
+        height: 72px;
+        padding: 0 22px;
+    }
+
+    header.scrolled {
+        height: 65px;
+    }
+
+    .brand img {
+        width: 39px;
+        height: 39px;
+    }
+
+    .brand strong {
+        font-size: 21px;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--deep);
+        padding: 30px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        border-top: 1px solid rgba(198,166,107,.2);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-right {
+        margin-left: auto;
+        margin-right: 15px;
+    }
+
+    .account-link {
+        padding: 9px 12px;
+        font-size: 9px;
+    }
+
+    .user-info {
+        display: none !important;
+    }
+
+    .logout-btn {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .hero {
+        min-height: 700px;
+        height: 90vh;
+    }
+
+    .hero h1 {
+        font-size: clamp(49px, 12vw, 75px);
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .intro, .services, .experience {
+        padding: 80px 6%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 390px;
+    }
+
+    .story {
+        grid-template-columns: 1fr;
+    }
+
+    .story-image {
+        min-height: 350px;
+    }
+
+    .story-content {
+        padding: 75px 8%;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 400px) {
+    .brand strong {
+        font-size: 17px;
+        letter-spacing: 2px;
+    }
+
+    .brand img {
+        width: 32px;
+    }
+
+    .account-link {
+        padding: 8px;
+        font-size: 8px;
+    }
+
+    .nav-right {
+        gap: 8px;
+        margin-right: 8px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="loader-logo">DO&GO</div>
+    <div class="loader-line"></div>
+</div>
 
-    <header>
+<!-- HEADER -->
+<header id="header">
 
-        <a class="brand" href="index.html">
+    <a href="index.html" class="brand">
+        <img src="Icon.png" alt="DO&GO Logo">
+        <strong>DO&GO</strong>
+    </a>
 
-            <img src="Icon.png" alt="DO&GO Logo">
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="#about">Our World</a>
+        <a href="#services">Services</a>
+        <a href="about.html">About Us</a>
+    </nav>
 
-            <strong>DO&GO</strong>
+    <div class="nav-right">
 
+        <a href="signup.html" class="account-link" id="accountLink">
+            Create Account
         </a>
 
-        <nav>
+        <span id="userInfo" class="user-info" style="display:none"></span>
 
-            <a href="signup.html"
-               class="account-link"
-               id="accountLink">
+        <button id="logoutBtn" class="logout-btn"
+                style="display:none" type="button">
+            Logout
+        </button>
 
-                Create Account
+    </div>
 
-            </a>
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+    </button>
 
-            <span id="userInfo"
-                  class="user-info"
-                  style="display:none">
+</header>
 
-            </span>
+<main>
 
-            <button id="logoutBtn"
-                    class="logout-btn"
-                    style="display:none"
-                    type="button">
+<!-- HERO SECTION -->
+<section class="hero">
 
-                Logout
+    <div class="hero-content">
 
-            </button>
+        <span class="eyebrow">
+            ONE WORLD. ENDLESS EXPERIENCES.
+        </span>
 
-            <a href="index.html">Home</a>
+        <h1>
+            Discover a world
+            <span>without limits.</span>
+        </h1>
 
-            <a href="about.html">About</a>
+        <p>
+            Every journey begins with a possibility.
+            From the ride you take to the experiences you discover,
+            everything comes together with DO&GO.
+        </p>
 
-        </nav>
+        <a href="services.html" class="hero-button">
+            Discover DO&GO <span>→</span>
+        </a>
 
-    </header>
+    </div>
 
+    <div class="hero-bottom">
+        EXPLORE. EXPERIENCE. ENJOY.
+        <div class="scroll-line"></div>
+    </div>
 
-    <main>
+</section>
 
-        <!-- HERO SECTION -->
+<!-- INTRODUCTION -->
+<section class="intro reveal" id="about">
 
-        <section class="home-hero">
+    <span class="section-label">WELCOME TO DO&GO</span>
 
-            <div class="hero-content">
+    <h2>
+        A new perspective on the way you experience everyday life.
+    </h2>
 
-                <span class="hero-label">
+    <p>
+        Life is made of journeys, moments and discoveries.
+        We believe getting there should be just as wonderful
+        as the destination itself.
 
-                    ONE APP. ENDLESS POSSIBILITIES.
+        DO&GO brings your everyday experiences together
+        through one seamless platform.
+    </p>
 
-                </span>
+</section>
 
-                <h1>
+<!-- SERVICES -->
+<section class="services" id="services">
 
-                    YOUR WORLD.<br>
+    <div class="section-heading reveal">
+        <span class="section-label">THE DO&GO EXPERIENCE</span>
+        <h2>Discover what moves you.</h2>
+        <p>
+            Four worlds. Countless possibilities.
+            One destination for everything you need.
+        </p>
+    </div>
 
-                    YOUR WAY.<br>
+    <div class="service-grid">
 
-                    <span class="gold-text">DO&GO.</span>
+        <!-- RIDE -->
+        <article class="service-card reveal">
 
-                </h1>
+            <img
+                src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=85"
+                alt="Premium car journey"
+                loading="lazy">
 
+            <div class="service-content">
+                <span class="service-number">01 / MOBILITY</span>
+                <h3>DO RIDE</h3>
                 <p>
-
-                    From everyday rides to delicious food,
-                    shopping essentials and unforgettable trips.
-
-                    Everything you need, all in one place.
-
+                    Your destination is closer than you think.
+                    Experience convenient journeys with ease.
                 </p>
-
-                <div class="hero-buttons">
-
-                    <!-- EXPLORE BUTTON OPENS SERVICES PAGE -->
-
-                    <a href="services.html" class="btn">
-
-                        Explore DO&GO →
-
-                    </a>
-
-                    <!-- DISCOVER BUTTON ALSO OPENS SERVICES PAGE -->
-
-                    <a href="services.html" class="btn secondary">
-
-                        Discover Services
-
-                    </a>
-
-                </div>
-
+                <a href="services.html" class="service-link">
+                    Explore rides →
+                </a>
             </div>
 
+        </article>
 
-            <div class="hero-circle">
+        <!-- EAT -->
+        <article class="service-card reveal">
 
-                🌎
+            <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"
+                alt="Fine dining experience"
+                loading="lazy">
 
+            <div class="service-content">
+                <span class="service-number">02 / DINING</span>
+                <h3>DO EAT</h3>
+                <p>
+                    Discover delicious moments.
+                    Bring your favourite food experiences closer.
+                </p>
+                <a href="services.html" class="service-link">
+                    Explore dining →
+                </a>
             </div>
 
-        </section>
+        </article>
 
+        <!-- SHOP -->
+        <article class="service-card reveal">
 
-        <!-- MOVING TEXT -->
+            <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern shopping experience"
+                loading="lazy">
 
-        <div class="home-marquee">
-
-            <div class="marquee-track">
-
-                DO RIDE ✦ DO EAT ✦ DO SHOP ✦ DO TRIP ✦
-                YOUR WORLD YOUR WAY ✦ DO&GO ✦
-
-                DO RIDE ✦ DO EAT ✦ DO SHOP ✦ DO TRIP ✦
-                YOUR WORLD YOUR WAY ✦ DO&GO ✦
-
+            <div class="service-content">
+                <span class="service-number">03 / LIFESTYLE</span>
+                <h3>DO SHOP</h3>
+                <p>
+                    Discover more of what you love.
+                    Everyday essentials and exciting finds.
+                </p>
+                <a href="services.html" class="service-link">
+                    Explore shopping →
+                </a>
             </div>
 
-        </div>
+        </article>
 
+        <!-- TRIP -->
+        <article class="service-card reveal">
 
-        <!-- INTRODUCTION -->
+            <img
+                src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=85"
+                alt="Beautiful travel destination"
+                loading="lazy">
 
-        <section class="home-intro">
+            <div class="service-content">
+                <span class="service-number">04 / EXPLORATION</span>
+                <h3>DO TRIP</h3>
+                <p>
+                    Find inspiration beyond the familiar.
+                    Your next adventure begins here.
+                </p>
+                <a href="services.html" class="service-link">
+                    Explore trips →
+                </a>
+            </div>
 
-            <span class="badge">
+        </article>
 
-                WELCOME TO DO&GO
+    </div>
 
-            </span>
+</section>
 
-            <h2>
+<!-- BRAND STORY -->
+<section class="story">
 
-                LIFE IS COMPLICATED.<br>
+    <div class="story-image">
+        <img
+            src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85"
+            alt="Beautiful world waiting to be explored"
+            loading="lazy">
+    </div>
 
-                <span>
+    <div class="story-content reveal">
 
-                    YOUR APP SHOULDN'T BE.
+        <span class="section-label">
+            MORE THAN JUST AN APP
+        </span>
 
-                </span>
-
-            </h2>
-
-            <p>
-
-                Imagine a world where your everyday needs
-                come together in one simple destination.
-
-                Whether you're travelling somewhere,
-                looking for food, shopping for essentials
-                or planning your next adventure,
-
-                DO&GO brings these experiences together.
-
-            </p>
-
-        </section>
-
-
-        <!-- CALL TO ACTION -->
-
-        <section class="home-banner">
-
-            <h2>
-
-                EVERYTHING YOU NEED.<br>
-                <span>ONE PLACE.</span>
-
-            </h2>
-
-            <p>
-
-                Four services. One platform.
-                Discover a simpler way to explore everyday life.
-
-            </p>
-
-            <a href="services.html" class="btn">
-
-                Explore All Services →
-
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <h2>DO&GO</h2>
+        <h2>
+            Your world.
+            Your choices.
+            Your way.
+        </h2>
 
         <p>
+            We are building an experience where convenience
+            meets discovery.
 
-            Your World. Your Way.
-            Everything you need, all in one place.
-
+            Whether it is an everyday necessity or a new
+            adventure, DO&GO is designed to bring possibilities
+            together in one place.
         </p>
 
-        <div>
+        <a href="about.html">Discover our story →</a>
 
+    </div>
+
+</section>
+
+<!-- FINAL EXPERIENCE -->
+<section class="experience reveal">
+
+    <span class="section-label">YOUR NEXT EXPERIENCE STARTS HERE</span>
+
+    <h2>
+        The world is waiting.
+    </h2>
+
+    <p>
+        Explore new possibilities.
+        Discover experiences.
+        Make every moment count with DO&GO.
+    </p>
+
+    <a href="services.html" class="hero-button">
+        Explore all services <span>→</span>
+    </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <h2>DO&GO</h2>
+            <p>
+                Your World. Your Way.<br>
+                Discover more. Experience more.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>EXPLORE</h4>
             <a href="index.html">Home</a>
-
-            <a href="services.html">Services</a>
-
-            <a href="about.html">About</a>
-
+            <a href="services.html">All Services</a>
+            <a href="about.html">About DO&GO</a>
         </div>
 
-        <p>
+        <div class="footer-links">
+            <h4>OUR SERVICES</h4>
+            <a href="services.html">DO RIDE</a>
+            <a href="services.html">DO EAT</a>
+            <a href="services.html">DO SHOP</a>
+            <a href="services.html">DO TRIP</a>
+        </div>
 
-            © 2026 DO&GO. All Rights Reserved.
+        <div class="footer-links">
+            <h4>ACCOUNT</h4>
+            <a href="signup.html">Create Account</a>
+            <a href="login.html">Login</a>
+        </div>
 
-        </p>
+    </div>
 
-    </footer>
+    <div class="footer-bottom">
+        <span>© 2026 DO&GO. ALL RIGHTS RESERVED.</span>
+        <span>YOUR WORLD. YOUR WAY.</span>
+    </div>
 
+</footer>
 
-    <!-- EXISTING JAVASCRIPT -->
+<script src="common.js"></script>
 
-    <script src="common.js"></script>
+<script>
+
+/* PRELOADER */
+
+window.addEventListener("load", function() {
+    const loader = document.getElementById("preloader");
+
+    setTimeout(function() {
+        loader.classList.add("hide");
+    }, 500);
+});
+
+/* HEADER SCROLL EFFECT */
+
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+/* SCROLL REVEAL ANIMATIONS */
+
+const revealObserver = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(function(element) {
+    revealObserver.observe(element);
+});
+
+</script>
 
 </body>
 </html>
-```

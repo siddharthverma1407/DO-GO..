@@ -1,697 +1,51 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="DO&GO - Your Everything App for rides, food, shopping and trips.">
+    <meta name="description" content="DO&GO brings everyday services together: groceries, food delivery, rides, travel planning, shopping and daily essentials.">
 
-    <title>DO&GO | Your Everything App</title>
+    <title>DO&GO | Your Everyday, All in One Place</title>
 
     <link rel="icon" type="image/png" href="Icon.png">
-
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #08080b;
-            color: #fff;
-            overflow-x: hidden;
-        }
-
-        /* BACKGROUND TEXTURE */
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-
-            background: repeating-linear-gradient(
-                to bottom,
-                #08080b 0px,
-                #08080b 5px,
-                #111115 6px,
-                #08080b 9px
-            );
-        }
-
-        /* HEADER */
-
-        header {
-            width: 100%;
-            min-height: 85px;
-            padding: 12px 5%;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-
-            background: rgba(8,8,11,0.95);
-            backdrop-filter: blur(15px);
-
-            border-bottom: 1px solid rgba(217,167,121,0.25);
-
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            text-decoration: none;
-            color: white;
-        }
-
-        .brand img {
-            width: 68px;
-            height: 54px;
-            object-fit: contain;
-        }
-
-        .brand strong {
-            font-size: 27px;
-            letter-spacing: 1px;
-            color: white;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            padding: 11px 16px;
-            border-radius: 25px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #e4bd99;
-            background: rgba(217,167,121,0.12);
-        }
-
-        .account-link {
-            background: linear-gradient(
-                135deg,
-                #f5dfbd,
-                #d9a779
-            );
-
-            color: #111 !important;
-        }
-
-        .account-link:hover {
-            background: #f5dfbd;
-        }
-
-        .user-info {
-            color: #e4bd99;
-            font-weight: bold;
-            padding: 10px;
-        }
-
-        .logout-btn {
-            background: transparent;
-            color: white;
-            border: 1px solid #d9a779;
-            border-radius: 25px;
-            padding: 10px 18px;
-            cursor: pointer;
-        }
-
-        .logout-btn:hover {
-            background: #d9a779;
-            color: #08080b;
-        }
-
-        /* HERO SECTION */
-
-        .home-hero {
-            min-height: 760px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding: 80px 9%;
-            gap: 50px;
-
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    transparent 0 68%,
-                    rgba(0,0,0,.6) 68.2% 77%,
-                    transparent 77.2%
-                ),
-                repeating-linear-gradient(
-                    to bottom,
-                    #08080b 0px,
-                    #08080b 5px,
-                    #111115 6px,
-                    #08080b 9px
-                );
-        }
-
-        /* UPPER GOLDEN CURVE */
-
-        .home-hero::before {
-            content: "";
-            position: absolute;
-
-            width: 150%;
-            height: 145%;
-
-            left: -28%;
-            top: -116%;
-
-            border: 6px solid transparent;
-            border-bottom: 6px solid #d9a779;
-
-            border-radius: 50%;
-
-            transform: rotate(-17deg);
-
-            filter: drop-shadow(
-                0 0 5px rgba(217,167,121,.3)
-            );
-
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* LOWER GOLDEN CURVE */
-
-        .home-hero::after {
-            content: "";
-            position: absolute;
-
-            width: 150%;
-            height: 145%;
-
-            right: -42%;
-            bottom: -116%;
-
-            border: 6px solid transparent;
-            border-top: 6px solid #d9a779;
-
-            border-radius: 50%;
-
-            transform: rotate(-17deg);
-
-            filter: drop-shadow(
-                0 0 5px rgba(217,167,121,.3)
-            );
-
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .hero-content {
-            max-width: 700px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-label {
-            display: inline-block;
-
-            color: #e4bd99;
-            border: 1px solid #d9a779;
-
-            padding: 11px 20px;
-            border-radius: 25px;
-
-            font-size: 13px;
-            letter-spacing: 2px;
-
-            margin-bottom: 25px;
-        }
-
-        .home-hero h1 {
-            font-size: clamp(48px, 7vw, 88px);
-            line-height: 1.08;
-
-            margin-bottom: 25px;
-            color: white;
-            font-weight: 800;
-        }
-
-        .gold-text {
-            color: #d9a779;
-        }
-
-        .home-hero p {
-            color: #d0caca;
-
-            font-size: 19px;
-            line-height: 1.8;
-
-            max-width: 570px;
-        }
-
-        /* HERO BUTTONS */
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
-            margin-top: 35px;
-        }
-
-        .btn {
-            display: inline-block;
-
-            padding: 16px 30px;
-            border-radius: 35px;
-
-            background: linear-gradient(
-                120deg,
-                #f5e5c7,
-                #d9a779,
-                #b77c4c
-            );
-
-            color: #111;
-            text-decoration: none;
-
-            font-size: 16px;
-            font-weight: bold;
-
-            border: 1px solid #f0d4ad;
-
-            box-shadow:
-                0 5px 0 #75401e,
-                0 10px 25px rgba(217,167,121,.18);
-
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-4px);
-
-            background: linear-gradient(
-                120deg,
-                #fff0d1,
-                #e6bd8e
-            );
-
-            box-shadow:
-                0 8px 0 #75401e,
-                0 14px 28px rgba(217,167,121,.25);
-        }
-
-        .btn.secondary {
-            background: transparent;
-            color: white;
-
-            border: 1px solid #d9a779;
-            box-shadow: none;
-        }
-
-        .btn.secondary:hover {
-            background: #d9a779;
-            color: #08080b;
-        }
-
-        /* HERO CIRCLE */
-
-        .hero-circle {
-            width: 350px;
-            height: 350px;
-            min-width: 350px;
-
-            border-radius: 50%;
-
-            background: linear-gradient(
-                135deg,
-                #f5dfb5,
-                #d9a779
-            );
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            font-size: 170px;
-
-            box-shadow: 0 0 90px rgba(217,167,121,.2);
-
-            animation: heroFloat 4s ease-in-out infinite;
-
-            position: relative;
-            z-index: 2;
-        }
-
-        @keyframes heroFloat {
-            0%, 100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-18px);
-            }
-        }
-
-        /* MOVING TEXT */
-
-        .home-marquee {
-            background: #d9a779;
-            color: #111;
-
-            overflow: hidden;
-            white-space: nowrap;
-
-            padding: 19px 0;
-        }
-
-        .marquee-track {
-            display: inline-block;
-
-            font-size: 19px;
-            font-weight: bold;
-            letter-spacing: 3px;
-
-            animation: marqueeMove 25s linear infinite;
-        }
-
-        @keyframes marqueeMove {
-            from {
-                transform: translateX(0);
-            }
-
-            to {
-                transform: translateX(-50%);
-            }
-        }
-
-        /* INTRO SECTION */
-
-        .home-intro {
-            text-align: center;
-            padding: 100px 8%;
-
-            background: repeating-linear-gradient(
-                to bottom,
-                #0b0b0f 0px,
-                #0b0b0f 5px,
-                #121216 6px,
-                #0b0b0f 9px
-            );
-        }
-
-        .badge {
-            display: inline-block;
-
-            color: #e4bd99;
-            border: 1px solid #d9a779;
-
-            padding: 10px 18px;
-            border-radius: 25px;
-
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .home-intro h2 {
-            max-width: 850px;
-            margin: 30px auto;
-
-            font-size: clamp(32px, 5vw, 55px);
-            line-height: 1.3;
-            color: white;
-        }
-
-        .home-intro h2 span {
-            color: #d9a779 !important;
-        }
-
-        .home-intro p {
-            max-width: 720px;
-            margin: 25px auto 0;
-
-            color: #c8c3bf;
-
-            line-height: 1.9;
-            font-size: 17px;
-        }
-
-        /* FINAL BANNER */
-
-        .home-banner {
-            text-align: center;
-
-            padding: 85px 20px;
-
-            background: #111115;
-            border-top: 1px solid rgba(217,167,121,.3);
-            border-bottom: 1px solid rgba(217,167,121,.3);
-        }
-
-        .home-banner h2 {
-            font-size: clamp(32px, 5vw, 55px);
-            color: white;
-
-            margin-bottom: 20px;
-        }
-
-        .home-banner h2 span {
-            color: #d9a779;
-        }
-
-        .home-banner p {
-            color: #ccc;
-            font-size: 18px;
-            line-height: 1.7;
-        }
-
-        .home-banner .btn {
-            margin-top: 25px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #050507;
-            color: white;
-
-            text-align: center;
-            padding: 40px 20px;
-
-            border-top: 1px solid rgba(217,167,121,.35);
-        }
-
-        footer h2 {
-            color: #d9a779;
-            margin-bottom: 12px;
-        }
-
-        footer p {
-            color: #ccc;
-            line-height: 1.8;
-            margin: 12px 0;
-        }
-
-        footer a {
-            color: #e4bd99;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        footer a:hover {
-            color: white;
-        }
-
-        /* TABLET RESPONSIVE */
-
-        @media(max-width: 900px) {
-
-            .home-hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 75px 6%;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .hero-circle {
-                width: 250px;
-                height: 250px;
-                min-width: 250px;
-                font-size: 120px;
-            }
-
-            .home-hero p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .home-hero::before {
-                width: 180%;
-                left: -45%;
-            }
-
-            .home-hero::after {
-                width: 180%;
-                right: -65%;
-            }
-        }
-
-        /* MOBILE RESPONSIVE */
-
-        @media(max-width: 680px) {
-
-            header {
-                flex-direction: column;
-                padding: 12px;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 5px;
-            }
-
-            nav a {
-                padding: 8px;
-                font-size: 13px;
-            }
-
-            .brand img {
-                width: 58px;
-                height: 46px;
-            }
-
-            .brand strong {
-                font-size: 24px;
-            }
-
-            .home-hero {
-                min-height: 680px;
-                padding: 65px 20px;
-            }
-
-            .home-hero h1 {
-                font-size: 45px;
-            }
-
-            .home-hero p {
-                font-size: 16px;
-            }
-
-            .hero-circle {
-                width: 210px;
-                height: 210px;
-                min-width: 210px;
-                font-size: 100px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .hero-buttons .btn {
-                width: 100%;
-                max-width: 280px;
-            }
-
-            .home-hero::before {
-                top: -120%;
-                left: -65%;
-                width: 220%;
-            }
-
-            .home-hero::after {
-                bottom: -120%;
-                right: -80%;
-                width: 220%;
-            }
-
-            .home-intro {
-                padding: 65px 20px;
-            }
-
-            .home-banner {
-                padding: 65px 20px;
-            }
-        }
-
-    </style>
 </head>
 
-<body>
+<body class="do-go-home">
 
     <!-- HEADER -->
-
-    <header>
+    <header class="dg-header">
 
         <a class="brand" href="index.html">
-
-            <img src="Icon.png" alt="DO&GO Logo">
-
+            <img src="Icon.png" alt="DO&GO logo">
             <strong>DO&GO</strong>
-
         </a>
 
-        <nav>
+        <nav aria-label="Main navigation">
+
+            <a href="index.html" class="active">Home</a>
+            <a href="#services">Explore</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="about.html">About</a>
 
             <a href="signup.html"
-               class="account-link"
+               class="dg-account"
                id="accountLink">
-
                 Create Account
-
             </a>
 
             <span id="userInfo"
                   class="user-info"
                   style="display:none">
-
             </span>
 
             <button id="logoutBtn"
                     class="logout-btn"
                     style="display:none"
                     type="button">
-
                 Logout
-
             </button>
-
-            <a href="index.html">Home</a>
-
-            <a href="about.html">About</a>
 
         </nav>
 
@@ -701,144 +55,710 @@
     <main>
 
         <!-- HERO SECTION -->
+        <section class="dg-hero">
 
-        <section class="home-hero">
+            <div class="dg-hero-glow"></div>
 
-            <div class="hero-content">
+            <div class="dg-hero-copy">
 
-                <span class="hero-label">
-
-                    ONE APP. ENDLESS POSSIBILITIES.
-
+                <span class="dg-eyebrow">
+                    ONE PLATFORM. MORE POSSIBILITIES.
                 </span>
 
                 <h1>
-
-                    YOUR WORLD.<br>
-
-                    YOUR WAY.<br>
-
-                    <span class="gold-text">DO&GO.</span>
-
+                    Your everyday<br>
+                    made <span>easier.</span>
                 </h1>
 
                 <p>
-
-                    From everyday rides to delicious food,
-                    shopping essentials and unforgettable trips.
-
-                    Everything you need, all in one place.
-
+                    From your morning groceries to a ride across town,
+                    a meal with friends or your next holiday —
+                    DO&GO brings the things you do every day into
+                    one connected place.
                 </p>
 
-                <div class="hero-buttons">
+                <div class="dg-hero-actions">
 
-                    <!-- EXPLORE BUTTON OPENS SERVICES PAGE -->
-
-                    <a href="services.html" class="btn">
-
-                        Explore DO&GO →
-
+                    <a class="dg-btn dg-btn-gold" href="#services">
+                        Explore everything <span>→</span>
                     </a>
 
-                    <!-- DISCOVER BUTTON ALSO OPENS SERVICES PAGE -->
-
-                    <a href="services.html" class="btn secondary">
-
-                        Discover Services
-
+                    <a class="dg-btn dg-btn-outline" href="#how-it-works">
+                        See how it works
                     </a>
 
+                </div>
+
+                <div class="dg-hero-note">
+                    <span class="dg-live-dot"></span>
+                    One simple starting point for everyday life
                 </div>
 
             </div>
 
 
-            <div class="hero-circle">
+            <!-- HERO GRAPHICS -->
+            <div class="dg-hero-art"
+                 aria-label="Illustration representing DO&GO services">
 
-                🌎
+                <div class="dg-orbit dg-orbit-one"></div>
+                <div class="dg-orbit dg-orbit-two"></div>
+
+                <div class="dg-orbit-center">
+                    D<span>&</span>G
+                </div>
+
+                <div class="dg-float-card dg-float-top">
+                    <span>🛒</span>
+                    <div>
+                        <b>Daily essentials</b>
+                        <small>Groceries & more</small>
+                    </div>
+                </div>
+
+                <div class="dg-float-card dg-float-right">
+                    <span>🚗</span>
+                    <div>
+                        <b>Move freely</b>
+                        <small>Rides when you need</small>
+                    </div>
+                </div>
+
+                <div class="dg-float-card dg-float-bottom">
+                    <span>🍕</span>
+                    <div>
+                        <b>Good food</b>
+                        <small>Meals made simple</small>
+                    </div>
+                </div>
+
+                <div class="dg-float-card dg-float-left">
+                    <span>✈️</span>
+                    <div>
+                        <b>Go further</b>
+                        <small>Trips & travel plans</small>
+                    </div>
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- MOVING TEXT -->
+        <!-- SERVICE STRIP -->
+        <section class="dg-service-strip"
+                 aria-label="DO&GO service categories">
 
-        <div class="home-marquee">
+            <a href="#groceries">🛒 <span>Groceries</span></a>
 
-            <div class="marquee-track">
+            <a href="#food">🍔 <span>Food</span></a>
 
-                DO RIDE ✦ DO EAT ✦ DO SHOP ✦ DO TRIP ✦
-                YOUR WORLD YOUR WAY ✦ DO&GO ✦
+            <a href="#rides">🚕 <span>Rides</span></a>
 
-                DO RIDE ✦ DO EAT ✦ DO SHOP ✦ DO TRIP ✦
-                YOUR WORLD YOUR WAY ✦ DO&GO ✦
+            <a href="#travel">🌍 <span>Travel</span></a>
 
-            </div>
+            <a href="#shopping">🛍️ <span>Shopping</span></a>
 
-        </div>
+            <a href="#daily-life">✨ <span>Daily life</span></a>
+
+        </section>
 
 
         <!-- INTRODUCTION -->
+        <section class="dg-section dg-intro"
+                 id="about-do-go">
 
-        <section class="home-intro">
+            <div class="dg-section-heading">
 
-            <span class="badge">
-
-                WELCOME TO DO&GO
-
-            </span>
-
-            <h2>
-
-                LIFE IS COMPLICATED.<br>
-
-                <span>
-
-                    YOUR APP SHOULDN'T BE.
-
+                <span class="dg-kicker">
+                    WELCOME TO DO&GO
                 </span>
 
-            </h2>
+                <h2>
+                    Less app-hopping.<br>
+                    <span>More living.</span>
+                </h2>
 
-            <p>
+            </div>
 
-                Imagine a world where your everyday needs
-                come together in one simple destination.
 
-                Whether you're travelling somewhere,
-                looking for food, shopping for essentials
-                or planning your next adventure,
+            <div class="dg-intro-text">
 
-                DO&GO brings these experiences together.
+                <p>
+                    Life is made up of many little tasks.
+                    Buying vegetables, ordering lunch, getting to
+                    college or work, finding a weekend getaway,
+                    or picking up something you forgot.
 
+                    Usually, each task means opening a different app.
+                </p>
+
+                <p>
+                    DO&GO is designed around a simpler idea:
+                    bring useful everyday services together,
+                    make them easy to discover, and help you
+                    move from one need to the next without the hassle.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES SECTION -->
+        <section class="dg-section dg-services"
+                 id="services">
+
+            <div class="dg-centered-heading">
+
+                <span class="dg-kicker">
+                    ONE PLATFORM. MANY WAYS TO GO.
+                </span>
+
+                <h2>
+                    What do you need <span>today?</span>
+                </h2>
+
+                <p>
+                    Choose a service and get started.
+                    Your everyday essentials and experiences,
+                    all in one place.
+                </p>
+
+            </div>
+
+
+            <div class="dg-service-grid">
+
+
+                <!-- GROCERY -->
+                <article class="dg-service-card dg-card-grocery"
+                         id="groceries">
+
+                    <div class="dg-card-icon">🥦</div>
+
+                    <span class="dg-card-tag">
+                        EVERYDAY ESSENTIALS
+                    </span>
+
+                    <h3>GO Grocery</h3>
+
+                    <p>
+                        Stock up on fruits, vegetables,
+                        pantry staples, household supplies
+                        and the little things you run out of.
+                    </p>
+
+                    <a href="shop.html">
+                        Explore shopping <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- FOOD -->
+                <article class="dg-service-card dg-card-food"
+                         id="food">
+
+                    <div class="dg-card-icon">🍜</div>
+
+                    <span class="dg-card-tag">
+                        GOOD FOOD, GOOD MOOD
+                    </span>
+
+                    <h3>GO Eat</h3>
+
+                    <p>
+                        Discover meals, snacks, cafés and food
+                        options for busy days, relaxed evenings
+                        and everything between.
+                    </p>
+
+                    <a href="eat.html">
+                        Explore food <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- RIDES -->
+                <article class="dg-service-card dg-card-ride"
+                         id="rides">
+
+                    <div class="dg-card-icon">🚘</div>
+
+                    <span class="dg-card-tag">
+                        GET THERE WITH EASE
+                    </span>
+
+                    <h3>GO Ride</h3>
+
+                    <p>
+                        Plan your local journey, get where you
+                        need to be and make everyday travel
+                        more convenient.
+                    </p>
+
+                    <a href="ride.html">
+                        Explore rides <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- TRAVEL -->
+                <article class="dg-service-card dg-card-travel"
+                         id="travel">
+
+                    <div class="dg-card-icon">🧳</div>
+
+                    <span class="dg-card-tag">
+                        YOUR NEXT ADVENTURE
+                    </span>
+
+                    <h3>GO Trip</h3>
+
+                    <p>
+                        Explore destinations, organise travel
+                        ideas, plan itineraries and make room
+                        for your next experience.
+                    </p>
+
+                    <a href="trip.html">
+                        Plan a trip <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- SHOPPING -->
+                <article class="dg-service-card dg-card-shop"
+                         id="shopping">
+
+                    <div class="dg-card-icon">🛍️</div>
+
+                    <span class="dg-card-tag">
+                        FIND YOUR FAVOURITES
+                    </span>
+
+                    <h3>GO Shop</h3>
+
+                    <p>
+                        Browse useful products, personal picks,
+                        lifestyle items and things that make
+                        your day better.
+                    </p>
+
+                    <a href="shop.html">
+                        Start shopping <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- EVERYDAY -->
+                <article class="dg-service-card dg-card-life"
+                         id="daily-life">
+
+                    <div class="dg-card-icon">💡</div>
+
+                    <span class="dg-card-tag">
+                        MORE TO EVERYDAY
+                    </span>
+
+                    <h3>GO Everyday</h3>
+
+                    <p>
+                        A place to discover more helpful services
+                        over time — from errands and local needs
+                        to useful daily solutions.
+                    </p>
+
+                    <a href="services.html">
+                        Discover more <span>→</span>
+                    </a>
+
+                </article>
+
+            </div>
+
+            <p class="dg-small-note">
+                Service availability and features may vary
+                as the DO&GO platform grows.
             </p>
 
         </section>
 
 
-        <!-- CALL TO ACTION -->
+        <!-- CONNECTED EXPERIENCE -->
+        <section class="dg-connected">
 
-        <section class="home-banner">
+            <div class="dg-connected-copy">
+
+                <span class="dg-kicker">
+                    MADE TO WORK TOGETHER
+                </span>
+
+                <h2>
+                    One day. A hundred things.<br>
+                    <span>One starting point.</span>
+                </h2>
+
+                <p>
+                    Start with groceries for home, find something
+                    to eat, book a ride and save an idea for your
+                    next trip.
+
+                    DO&GO brings different needs under one
+                    familiar experience.
+                </p>
+
+                <a class="dg-text-link" href="services.html">
+                    See all services <span>→</span>
+                </a>
+
+            </div>
+
+
+            <div class="dg-journey">
+
+                <div class="dg-journey-line"></div>
+
+                <div class="dg-journey-step">
+                    <span>01</span>
+                    <b>🛒</b>
+                    <div>
+                        <strong>Restock your home</strong>
+                        <small>Groceries and essentials</small>
+                    </div>
+                </div>
+
+                <div class="dg-journey-step">
+                    <span>02</span>
+                    <b>🍱</b>
+                    <div>
+                        <strong>Sort out your meal</strong>
+                        <small>Food for every craving</small>
+                    </div>
+                </div>
+
+                <div class="dg-journey-step">
+                    <span>03</span>
+                    <b>🚕</b>
+                    <div>
+                        <strong>Get where you're going</strong>
+                        <small>Everyday rides and journeys</small>
+                    </div>
+                </div>
+
+                <div class="dg-journey-step">
+                    <span>04</span>
+                    <b>🗺️</b>
+                    <div>
+                        <strong>Make a plan to explore</strong>
+                        <small>Trips, places and experiences</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY DO&GO -->
+        <section class="dg-section dg-benefits">
+
+            <div class="dg-centered-heading">
+
+                <span class="dg-kicker">
+                    THE DO&GO DIFFERENCE
+                </span>
+
+                <h2>
+                    Designed around <span>your day.</span>
+                </h2>
+
+                <p>
+                    A straightforward experience that helps you
+                    discover what you need without the clutter.
+                </p>
+
+            </div>
+
+
+            <div class="dg-benefit-grid">
+
+                <article>
+                    <span>🧭</span>
+                    <h3>Easy to explore</h3>
+                    <p>
+                        Clear service categories help you find
+                        the right place to start.
+                    </p>
+                </article>
+
+                <article>
+                    <span>🔗</span>
+                    <h3>Connected services</h3>
+                    <p>
+                        Different everyday needs come together
+                        under one platform.
+                    </p>
+                </article>
+
+                <article>
+                    <span>📱</span>
+                    <h3>Simple experience</h3>
+                    <p>
+                        A consistent design makes browsing
+                        feel familiar across services.
+                    </p>
+                </article>
+
+                <article>
+                    <span>🌱</span>
+                    <h3>Built to grow</h3>
+                    <p>
+                        Room to introduce more useful services
+                        as the platform develops.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="dg-how"
+                 id="how-it-works">
+
+            <div class="dg-centered-heading">
+
+                <span class="dg-kicker">
+                    GET STARTED IN A FEW STEPS
+                </span>
+
+                <h2>
+                    Simple from the <span>first click.</span>
+                </h2>
+
+                <p>
+                    Finding your next everyday service
+                    should feel effortless.
+                </p>
+
+            </div>
+
+
+            <div class="dg-steps">
+
+                <article>
+
+                    <span class="dg-step-number">01</span>
+
+                    <div class="dg-step-icon">👤</div>
+
+                    <h3>Create your account</h3>
+
+                    <p>
+                        Set up your DO&GO account to begin
+                        exploring the platform.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span class="dg-step-number">02</span>
+
+                    <div class="dg-step-icon">🔎</div>
+
+                    <h3>Choose what you need</h3>
+
+                    <p>
+                        Explore groceries, food, rides,
+                        shopping, travel and more.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span class="dg-step-number">03</span>
+
+                    <div class="dg-step-icon">🧾</div>
+
+                    <h3>Follow the service</h3>
+
+                    <p>
+                        Open the relevant section and follow
+                        its available options.
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <span class="dg-step-number">04</span>
+
+                    <div class="dg-step-icon">✨</div>
+
+                    <h3>Make more of your day</h3>
+
+                    <p>
+                        Come back whenever another everyday
+                        need comes up.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FUTURE VISION -->
+        <section class="dg-future">
+
+            <div>
+
+                <span class="dg-kicker">
+                    MORE THAN FOUR CATEGORIES
+                </span>
+
+                <h2>
+                    Your day doesn't fit into one box.<br>
+                    <span>Neither should your app.</span>
+                </h2>
+
+                <p>
+                    DO&GO's vision is to keep bringing useful
+                    parts of everyday life closer together —
+                    helping people discover services, save time
+                    and make their plans with less friction.
+                </p>
+
+                <a class="dg-btn dg-btn-gold"
+                   href="about.html">
+
+                    Discover our vision <span>→</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="dg-future-stamps"
+                 aria-hidden="true">
+
+                <span>HOME</span>
+                <span>FOOD</span>
+                <span>MOVE</span>
+                <span>EXPLORE</span>
+                <span>LIVE</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ -->
+        <section class="dg-section dg-faq">
+
+            <div class="dg-centered-heading">
+
+                <span class="dg-kicker">
+                    GOOD TO KNOW
+                </span>
+
+                <h2>
+                    Quick <span>questions.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="dg-faq-list">
+
+                <details>
+                    <summary>What is DO&GO?</summary>
+
+                    <p>
+                        DO&GO is an all-in-one platform concept
+                        designed to bring everyday services such
+                        as groceries, food, rides, shopping and
+                        travel planning together.
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>What services can I explore?</summary>
+
+                    <p>
+                        You can explore GO Grocery, GO Eat,
+                        GO Ride, GO Trip, GO Shop and additional
+                        everyday service ideas as they become available.
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        Can I use DO&GO for both daily tasks and travel?
+                    </summary>
+
+                    <p>
+                        Yes. The platform is designed to cover
+                        regular needs such as shopping and rides
+                        as well as planning trips and discovering
+                        destinations.
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>Are all services available right now?</summary>
+
+                    <p>
+                        Some sections may still be in development.
+                        The website presents the DO&GO experience
+                        and its planned service categories; live
+                        bookings, delivery and payments require
+                        the relevant systems to be connected.
+                    </p>
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+        <section class="dg-final-cta">
+
+            <span class="dg-kicker">
+                READY WHEN YOU ARE
+            </span>
 
             <h2>
-
-                EVERYTHING YOU NEED.<br>
-                <span>ONE PLACE.</span>
-
+                Whatever the day brings,<br>
+                <span>there's a DO&GO for that.</span>
             </h2>
 
             <p>
-
-                Four services. One platform.
-                Discover a simpler way to explore everyday life.
-
+                Start exploring a simpler way to bring
+                your everyday plans together.
             </p>
 
-            <a href="services.html" class="btn">
+            <a class="dg-btn dg-btn-gold"
+               href="services.html">
 
-                Explore All Services →
+                Explore DO&GO <span>→</span>
 
             </a>
 
@@ -848,41 +768,68 @@
 
 
     <!-- FOOTER -->
+    <footer class="dg-footer">
 
-    <footer>
+        <div class="dg-footer-top">
 
-        <h2>DO&GO</h2>
+            <div class="dg-footer-brand">
 
-        <p>
+                <a class="brand" href="index.html">
+                    <img src="Icon.png" alt="">
+                    <strong>DO&GO</strong>
+                </a>
 
-            Your World. Your Way.
-            Everything you need, all in one place.
+                <p>
+                    Your world. Your way.<br>
+                    Everyday services, brought closer together.
+                </p>
 
-        </p>
+            </div>
 
-        <div>
 
-            <a href="index.html">Home</a>
+            <div>
 
-            <a href="services.html">Services</a>
+                <h3>Explore</h3>
 
-            <a href="about.html">About</a>
+                <a href="shop.html">Groceries & shopping</a>
+                <a href="eat.html">Food</a>
+                <a href="ride.html">Rides</a>
+                <a href="trip.html">Travel</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>DO&GO</h3>
+
+                <a href="index.html">Home</a>
+                <a href="services.html">All services</a>
+                <a href="about.html">About us</a>
+                <a href="signup.html">Create account</a>
+
+            </div>
 
         </div>
 
-        <p>
 
-            © 2026 DO&GO. All Rights Reserved.
+        <div class="dg-footer-bottom">
 
-        </p>
+            <span>
+                © 2026 DO&GO. All rights reserved.
+            </span>
+
+            <span>
+                One platform. Many possibilities.
+            </span>
+
+        </div>
 
     </footer>
 
 
     <!-- EXISTING JAVASCRIPT -->
-
     <script src="common.js"></script>
 
 </body>
 </html>
-```

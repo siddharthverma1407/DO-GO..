@@ -1,12 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Order your favourite food with GO Eat by DO&GO.">
+<meta name="description" content="Discover delicious meals and order your favourite food with GO Eat by DO&GO.">
+<meta name="theme-color" content="#09271d">
 
 <title>GO Eat | DO&GO</title>
 
@@ -14,23 +13,27 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
-    --yellow: #ffc21a;
-    --yellow-dark: #e5a900;
-    --black: #10131a;
-    --dark: #191d26;
-    --bg: #f7f6f2;
-    --white: #fff;
-    --gray: #777b84;
-    --border: #eae8e1;
-    --green: #168653;
-    --radius: 17px;
+    --green: #09271d;
+    --green-2: #123b2d;
+    --green-3: #1c5941;
+    --gold: #c6a66a;
+    --gold-light: #e7d2a5;
+    --ivory: #f7f5ef;
+    --white: #ffffff;
+    --text: #17231d;
+    --muted: #7b827d;
+    --border: #e8e5dc;
+    --soft-green: #edf4ef;
+    --soft-gold: #f7f1e5;
+    --danger: #b94a48;
+    --radius: 18px;
+    --shadow: 0 12px 35px rgba(9,39,29,.07);
 }
 
 * {
@@ -42,182 +45,307 @@
 html { scroll-behavior: smooth; }
 
 body {
-    background: var(--bg);
-    color: var(--black);
+    background: var(--ivory);
+    color: var(--text);
     font-family: 'DM Sans', sans-serif;
     line-height: 1.6;
 }
 
-button, input, textarea { font: inherit; }
+button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
 a { color: inherit; text-decoration: none; }
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+/* HEADER */
 
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 15px 5%;
     background: rgba(255,255,255,.96);
     border-bottom: 1px solid var(--border);
-    padding: 15px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
     backdrop-filter: blur(15px);
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 11px;
+    color: var(--green);
     font-family: Outfit, sans-serif;
     font-size: 25px;
     font-weight: 800;
+    white-space: nowrap;
 }
 
 .brand img {
     width: 43px;
-    height: 38px;
+    height: 40px;
     object-fit: contain;
 }
 
-.brand span { color: var(--yellow-dark); }
+.brand span { color: var(--gold); }
 
 nav {
     display: flex;
-    gap: 23px;
     align-items: center;
+    gap: 25px;
 }
 
 nav a {
-    color: #555;
-    font-size: 14px;
+    color: #59635d;
+    font-size: 13px;
     font-weight: 700;
+    transition: .2s;
 }
 
-nav a:hover, nav a.active { color: #a77500; }
+nav a:hover, nav a.active { color: var(--green-3); }
 
-.container {
-    max-width: 1200px;
-    width: 92%;
-    margin: auto;
+.nav-cta {
+    background: var(--green);
+    color: white !important;
+    padding: 10px 17px;
+    border-radius: 9px;
 }
+
+.nav-cta:hover { background: var(--green-3); }
+
+/* HERO */
 
 .hero {
     margin-top: 28px;
-    min-height: 340px;
-    background: var(--black);
-    color: white;
-    border-radius: 24px;
-    overflow: hidden;
+    min-height: 360px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+    grid-template-columns: 1.05fr .95fr;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--green);
+    color: white;
+    box-shadow: var(--shadow);
 }
 
-.hero-content { padding: 45px; }
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px;
+}
 
 .hero-label {
     display: inline-block;
-    color: var(--yellow);
-    background: rgba(255,194,26,.13);
-    border: 1px solid rgba(255,194,26,.3);
     padding: 7px 14px;
+    border: 1px solid rgba(231,210,165,.35);
     border-radius: 30px;
-    font-size: 12px;
+    background: rgba(198,166,106,.12);
+    color: var(--gold-light);
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.8px;
 }
 
 .hero h1 {
+    margin: 21px 0 15px;
     font-family: Outfit, sans-serif;
-    font-size: clamp(42px, 6vw, 65px);
-    line-height: 1.05;
-    margin: 20px 0;
+    font-size: clamp(42px, 5.5vw, 66px);
+    line-height: 1.04;
+    letter-spacing: -1.5px;
 }
 
-.hero h1 span { color: var(--yellow); }
+.hero h1 span { color: var(--gold-light); }
 
 .hero p {
-    color: #c7c8ce;
-    max-width: 440px;
+    max-width: 450px;
+    color: #d1dbd4;
+    font-size: 15px;
 }
 
-.hero img {
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.hero-image {
+    min-height: 360px;
+    position: relative;
+}
+
+.hero-image img {
     width: 100%;
-    height: 340px;
+    height: 100%;
+    position: absolute;
+    inset: 0;
     object-fit: cover;
 }
 
-.section { margin: 45px 0; }
-
-.eyebrow {
-    color: #a77500;
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 800;
-    margin-bottom: 7px;
+.hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9,39,29,.2), transparent 55%);
+    pointer-events: none;
 }
 
-.section-title {
-    font-family: Outfit, sans-serif;
-    font-size: 29px;
-    margin-bottom: 7px;
-}
-
-.muted { color: var(--gray); font-size: 14px; }
+/* BUTTONS */
 
 .btn {
-    border: none;
-    background: var(--yellow);
-    color: var(--black);
-    padding: 13px 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 12px 20px;
+    border: 1px solid var(--green);
     border-radius: 10px;
+    background: var(--green);
+    color: white;
     font-weight: 800;
+    font-size: 13px;
     transition: .2s;
 }
 
 .btn:hover {
-    background: var(--yellow-dark);
+    background: var(--green-3);
+    border-color: var(--green-3);
     transform: translateY(-2px);
 }
 
-.btn:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-    transform: none;
+.btn-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--green);
+}
+
+.btn-gold:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: var(--green);
 }
 
 .btn-outline {
     background: white;
-    border: 1px solid var(--border);
+    color: var(--green);
+    border-color: var(--border);
 }
 
-.btn-outline:hover { background: #fff8e5; }
+.btn-outline:hover {
+    background: var(--soft-green);
+    border-color: var(--green);
+}
+
+.btn-light {
+    background: rgba(255,255,255,.1);
+    border-color: rgba(255,255,255,.35);
+    color: white;
+}
+
+.btn-light:hover {
+    background: rgba(255,255,255,.2);
+    border-color: white;
+}
+
+/* INTRO / BENEFITS */
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin: 25px 0 40px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+}
+
+.benefit-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--soft-gold);
+    font-size: 20px;
+}
+
+.benefit strong {
+    display: block;
+    color: var(--green);
+    font-size: 13px;
+}
+
+.benefit span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ORDER PANEL */
 
 .primary-layout {
-    background: white;
+    margin: 38px 0 65px;
+    padding: 30px;
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px;
-    margin: 35px 0 60px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: var(--shadow);
 }
-
-/* PROGRESS */
 
 .progress-area { margin-bottom: 35px; }
 
 .progress-top {
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
     align-items: center;
-    margin-bottom: 18px;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    margin-bottom: 6px;
+    color: #98783e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .progress-top h2 {
+    color: var(--green);
     font-family: Outfit, sans-serif;
-    font-size: 23px;
+    font-size: 25px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.step-count {
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: var(--soft-green);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
 }
 
 .step-indicator {
@@ -230,50 +358,48 @@ nav a:hover, nav a.active { color: #a77500; }
 .step-indicator::before {
     content: "";
     position: absolute;
-    height: 3px;
-    background: #eee;
     top: 18px;
     left: 12%;
     right: 12%;
-    z-index: 0;
+    height: 2px;
+    background: var(--border);
 }
 
 .step {
-    text-align: center;
     position: relative;
     z-index: 1;
+    text-align: center;
 }
 
 .step-circle {
-    width: 38px;
-    height: 38px;
-    margin: auto;
-    border-radius: 50%;
-    background: #eee;
+    width: 39px;
+    height: 39px;
     display: grid;
     place-items: center;
-    font-weight: 800;
-    color: #777;
+    margin: auto;
     border: 3px solid white;
+    border-radius: 50%;
+    background: #eeeee9;
+    color: #858b86;
+    font-weight: 800;
 }
 
 .step.active .step-circle,
 .step.completed .step-circle {
-    background: var(--yellow);
-    color: var(--black);
+    background: var(--green);
+    color: white;
+    box-shadow: 0 0 0 2px var(--gold-light);
 }
 
 .step-name {
-    font-size: 12px;
+    margin-top: 8px;
+    color: #969b96;
+    font-size: 11px;
     font-weight: 700;
-    color: #888;
-    margin-top: 7px;
 }
 
 .step.active .step-name,
-.step.completed .step-name { color: var(--black); }
-
-/* STEP CONTENT */
+.step.completed .step-name { color: var(--green); }
 
 .order-step { display: none; }
 .order-step.active { display: block; animation: appear .3s ease; }
@@ -285,10 +411,20 @@ nav a:hover, nav a.active { color: #a77500; }
 
 .step-heading { margin-bottom: 23px; }
 
+.section-title {
+    margin-bottom: 6px;
+    color: var(--green);
+    font-family: Outfit, sans-serif;
+    font-size: 29px;
+    line-height: 1.2;
+}
+
+/* SEARCH AND CATEGORIES */
+
 .search-box {
     display: flex;
     gap: 10px;
-    margin: 22px 0;
+    margin: 22px 0 17px;
 }
 
 .search-box input,
@@ -296,95 +432,112 @@ nav a:hover, nav a.active { color: #a77500; }
 textarea {
     width: 100%;
     min-width: 0;
-    padding: 14px;
-    border: 1px solid #ddd;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
     border-radius: 10px;
     outline: none;
-    background: #fafafa;
+    background: #fcfcfa;
+    color: var(--text);
+    font-size: 13px;
 }
 
 .search-box input:focus,
 .location-input:focus,
 textarea:focus {
-    border-color: var(--yellow-dark);
-    box-shadow: 0 0 0 3px rgba(255,194,26,.15);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198,166,106,.16);
 }
 
 .category-list {
     display: flex;
-    gap: 10px;
+    gap: 9px;
     overflow-x: auto;
     padding: 5px 0 17px;
+    scrollbar-width: thin;
 }
 
 .category-btn {
-    white-space: nowrap;
-    background: white;
+    flex-shrink: 0;
+    padding: 9px 16px;
     border: 1px solid var(--border);
     border-radius: 30px;
-    padding: 10px 18px;
-    font-size: 13px;
+    background: white;
+    color: #59635d;
+    font-size: 12px;
     font-weight: 700;
+    transition: .2s;
 }
 
+.category-btn:hover,
 .category-btn.active {
-    background: var(--yellow);
-    border-color: var(--yellow);
+    border-color: var(--green);
+    background: var(--green);
+    color: white;
 }
+
+/* FOOD CARDS */
 
 .food-grid {
     display: grid;
     grid-template-columns: repeat(3,1fr);
-    gap: 20px;
+    gap: 19px;
 }
 
 .food-card {
+    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 15px;
-    overflow: hidden;
+    background: white;
     transition: .25s;
 }
 
 .food-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(9,39,29,.09);
 }
 
 .food-image {
     height: 185px;
     position: relative;
-    background: #eee;
+    overflow: hidden;
+    background: #eeeee8;
 }
 
 .food-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform .4s;
 }
+
+.food-card:hover .food-image img { transform: scale(1.04); }
 
 .food-tag {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: white;
     padding: 5px 10px;
+    border: 1px solid rgba(255,255,255,.6);
     border-radius: 7px;
-    font-size: 11px;
+    background: rgba(255,255,255,.94);
+    color: var(--green);
+    font-size: 10px;
     font-weight: 800;
 }
 
-.food-content { padding: 16px; }
+.food-content { padding: 15px; }
 
 .food-content h3 {
+    color: var(--green);
     font-family: Outfit, sans-serif;
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.3;
 }
 
 .food-meta {
-    font-size: 12px;
-    color: var(--gray);
-    margin: 8px 0;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .food-bottom {
@@ -392,129 +545,183 @@ textarea:focus {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 15px;
 }
 
 .food-price {
+    color: var(--green);
     font-family: Outfit, sans-serif;
     font-size: 21px;
     font-weight: 800;
 }
 
 .add-btn {
-    background: #fff2c9;
-    border: 1px solid #f1d98f;
     padding: 9px 14px;
+    border: 1px solid var(--gold-light);
     border-radius: 8px;
+    background: var(--soft-gold);
+    color: var(--green);
+    font-size: 12px;
     font-weight: 800;
 }
 
-.add-btn:hover { background: var(--yellow); }
-
-.selection-bar {
-    background: #fff9e8;
-    border: 1px solid #f3dfaa;
-    border-radius: 12px;
-    padding: 15px 18px;
-    margin-top: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+.add-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
 }
 
 .status {
+    padding: 22px;
+    color: var(--muted);
+    font-size: 13px;
     text-align: center;
-    padding: 20px;
-    color: var(--gray);
+}
+
+.empty-state {
+    grid-column: 1/-1;
+    padding: 35px 15px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* CART BAR */
+
+.selection-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 17px 19px;
+    border: 1px solid #dfd3b8;
+    border-radius: 13px;
+    background: var(--soft-gold);
+}
+
+.selection-bar strong {
+    display: block;
+    color: var(--green);
     font-size: 14px;
+}
+
+.selection-bar p {
+    margin-top: 3px;
+    color: #77786e;
+    font-size: 12px;
 }
 
 /* ADDRESS */
 
 .address-card {
-    background: #faf9f6;
+    padding: 23px;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
+    border-radius: 15px;
+    background: #fcfcfa;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 17px;
 }
 
 .form-group { margin-bottom: 17px; }
 
 .form-group label {
     display: block;
-    font-size: 13px;
-    font-weight: 700;
     margin-bottom: 7px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
 }
 
 textarea {
-    min-height: 90px;
+    min-height: 95px;
     resize: vertical;
+}
+
+.address-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.map-status {
+    margin: 13px 0 8px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 #deliveryMap {
     width: 100%;
-    height: 300px;
-    border-radius: 12px;
-    margin-top: 18px;
+    height: 310px;
     z-index: 1;
-}
-
-.map-status {
-    color: var(--gray);
-    font-size: 12px;
-    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .address-confirmed {
     display: none;
-    background: #e8f7ed;
-    color: #147b43;
-    padding: 12px;
+    margin-top: 13px;
+    padding: 12px 14px;
+    border: 1px solid #c9dfcf;
     border-radius: 9px;
-    font-size: 13px;
-    margin-top: 14px;
+    background: var(--soft-green);
+    color: #22633d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.address-hint {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 /* REVIEW */
 
 .review-layout {
     display: grid;
-    grid-template-columns: 1.3fr .8fr;
+    grid-template-columns: 1.25fr .8fr;
     gap: 22px;
     align-items: start;
 }
 
 .review-card,
 .bill-box {
+    padding: 21px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 20px;
 }
 
 .review-card h3,
 .bill-box h3 {
-    font-family: Outfit, sans-serif;
-    font-size: 21px;
     margin-bottom: 14px;
+    color: var(--green);
+    font-family: Outfit, sans-serif;
+    font-size: 20px;
 }
 
 .review-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    padding: 14px 0;
-    border-bottom: 1px solid #eee;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
 }
 
-.review-item h4 { font-size: 14px; }
+.review-item h4 {
+    color: var(--green);
+    font-size: 13px;
+}
 
 .review-item p {
-    font-size: 12px;
-    color: var(--gray);
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .quantity-controls {
@@ -524,120 +731,199 @@ textarea {
 }
 
 .quantity-controls button {
-    border: none;
-    background: #fff1c5;
     width: 29px;
     height: 29px;
+    border: 1px solid var(--gold-light);
     border-radius: 7px;
+    background: var(--soft-gold);
+    color: var(--green);
     font-weight: 800;
 }
 
-.quantity-controls button:hover { background: var(--yellow); }
+.quantity-controls button:hover {
+    background: var(--gold);
+}
 
-.bill-box { background: #faf9f6; }
+.bill-box { background: #fcfcfa; }
 
 .bill-row {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    font-size: 13px;
-    margin: 14px 0;
+    margin: 13px 0;
+    color: #69736c;
+    font-size: 12px;
 }
 
+.bill-row strong { color: var(--green); }
+
 .bill-total {
-    border-top: 1px solid #ddd;
+    margin-top: 17px;
     padding-top: 16px;
-    font-size: 19px;
+    border-top: 1px solid var(--border);
+    color: var(--green);
+    font-size: 17px;
     font-weight: 800;
 }
 
+.bill-total strong {
+    color: var(--green);
+    font-size: 19px;
+}
+
 .delivery-summary {
-    background: #f7f6f2;
-    border-radius: 10px;
+    margin-top: 18px;
     padding: 15px;
-    margin-top: 17px;
+    border-radius: 10px;
+    background: var(--soft-green);
+    color: #56645b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.delivery-summary strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--green);
     font-size: 13px;
 }
 
-.delivery-summary strong { display: block; margin-bottom: 5px; }
+.delivery-summary p { margin: 4px 0; }
 
-/* STEP BUTTONS */
+.demo-note {
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* STEP ACTIONS */
 
 .step-actions {
     display: flex;
     justify-content: space-between;
     gap: 12px;
+    margin-top: 28px;
+    padding-top: 21px;
     border-top: 1px solid var(--border);
-    padding-top: 22px;
-    margin-top: 30px;
 }
 
-.step-actions .btn { min-width: 140px; }
+.step-actions .btn { min-width: 145px; }
 
 /* CONFIRMATION */
 
 .confirmation {
+    padding: 30px 15px;
     text-align: center;
-    padding: 35px 15px;
 }
 
 .success-icon {
-    width: 85px;
-    height: 85px;
-    border-radius: 50%;
-    background: #e5f7eb;
-    color: var(--green);
+    width: 82px;
+    height: 82px;
     display: grid;
     place-items: center;
-    font-size: 43px;
-    margin: 0 auto 22px;
+    margin: 0 auto 20px;
+    border: 1px solid #c6ddcd;
+    border-radius: 50%;
+    background: var(--soft-green);
+    color: var(--green-3);
+    font-size: 40px;
 }
 
 .confirmation h2 {
+    margin-bottom: 10px;
+    color: var(--green);
     font-family: Outfit, sans-serif;
     font-size: 34px;
-    margin-bottom: 10px;
 }
 
-.confirmation p {
-    color: var(--gray);
-    font-size: 14px;
+.confirmation > p {
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .confirmation-details {
-    max-width: 500px;
-    background: #faf9f6;
-    border: 1px solid var(--border);
+    max-width: 540px;
+    margin: 24px auto;
     padding: 20px;
-    border-radius: 14px;
-    margin: 25px auto;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fcfcfa;
     text-align: left;
-    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
-.confirmation-details p { margin: 7px 0; }
+.confirmation-details p {
+    margin: 8px 0;
+    color: #66716a;
+    font-size: 12px;
+}
 
-.demo-note {
-    color: var(--gray);
+.confirmation-details strong { color: var(--green); }
+
+.order-tracking {
+    max-width: 540px;
+    margin: 24px auto;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-align: left;
+}
+
+.order-tracking h3 {
+    margin-bottom: 18px;
+    color: var(--green);
+    font-family: Outfit, sans-serif;
+    font-size: 18px;
+}
+
+.tracking-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin: 13px 0;
+}
+
+.tracking-dot {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--soft-green);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.tracking-item strong {
+    display: block;
+    color: var(--green);
+    font-size: 12px;
+}
+
+.tracking-item span {
+    display: block;
+    color: var(--muted);
     font-size: 11px;
-    margin-top: 14px;
 }
 
 /* FOOTER */
 
 footer {
-    background: var(--black);
+    margin-top: 65px;
+    padding: 45px 5% 20px;
+    background: var(--green);
     color: white;
-    padding: 45px 5% 22px;
-    margin-top: 70px;
 }
 
 .footer-inner {
-    max-width: 1200px;
-    margin: auto;
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
     gap: 30px;
+    max-width: 1200px;
+    margin: auto;
 }
 
 footer h2 {
@@ -645,23 +931,31 @@ footer h2 {
     font-size: 30px;
 }
 
-footer h2 span { color: var(--yellow); }
+footer h2 span { color: var(--gold-light); }
 
-footer h3 { font-size: 15px; margin-bottom: 12px; }
-
-footer p, footer a {
-    color: #aeb1ba;
+footer h3 {
+    margin-bottom: 12px;
+    color: var(--gold-light);
     font-size: 13px;
 }
 
-footer a { display: block; margin: 8px 0; }
-footer a:hover { color: var(--yellow); }
+footer p, footer a {
+    color: #c0cec5;
+    font-size: 12px;
+}
+
+footer a {
+    display: block;
+    margin: 8px 0;
+}
+
+footer a:hover { color: var(--gold-light); }
 
 .footer-bottom {
     max-width: 1200px;
-    margin: 30px auto 0;
-    padding-top: 18px;
-    border-top: 1px solid #30333b;
+    margin: 28px auto 0;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.15);
     text-align: center;
 }
 
@@ -676,14 +970,15 @@ footer a:hover { color: var(--yellow); }
     header { flex-wrap: wrap; }
     nav {
         width: 100%;
+        gap: 18px;
         overflow-x: auto;
-        gap: 19px;
-        padding: 5px 0;
+        padding: 4px 0;
     }
-    nav a { white-space: nowrap; font-size: 12px; }
+    nav a { flex-shrink: 0; font-size: 12px; }
     .hero { grid-template-columns: 1fr; }
-    .hero-content { padding: 30px; }
-    .hero img { height: 230px; }
+    .hero-content { padding: 32px; }
+    .hero-image { min-height: 230px; }
+    .benefits { grid-template-columns: 1fr; gap: 10px; }
     .footer-inner { grid-template-columns: 1fr 1fr; }
     .footer-inner > div:first-child { grid-column: 1/-1; }
 }
@@ -693,14 +988,27 @@ footer a:hover { color: var(--yellow); }
     .primary-layout { padding: 17px; }
     .food-grid { grid-template-columns: 1fr; }
     .search-box { flex-direction: column; }
-    .search-box button { width: 100%; }
+    .search-box .btn { width: 100%; }
+    .form-grid { grid-template-columns: 1fr; }
     .step-name { font-size: 10px; }
     .step-indicator { gap: 2px; }
-    .progress-top h2 { font-size: 19px; }
-    .step-actions .btn { min-width: 0; flex: 1; }
+    .progress-top h2 { font-size: 20px; }
+    .progress-top { align-items: flex-start; }
+    .step-actions .btn { min-width: 0; flex: 1; padding: 11px 9px; font-size: 11px; }
     .footer-inner { grid-template-columns: 1fr; }
     .footer-inner > div:first-child { grid-column: auto; }
-    .hero h1 { font-size: 44px; }
+    .hero h1 { font-size: 45px; }
+    .hero-content { padding: 27px; }
+    #deliveryMap { height: 260px; }
+    .selection-bar .btn { width: 100%; }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+    outline: 3px solid rgba(198,166,106,.55);
+    outline-offset: 2px;
 }
 </style>
 </head>
@@ -720,6 +1028,7 @@ footer a:hover { color: var(--yellow); }
         <a href="shop.html">GO Shop</a>
         <a href="trip.html">GO Trip</a>
         <a href="about.html">About</a>
+        <a href="#order" class="nav-cta">Order Now</a>
     </nav>
 </header>
 
@@ -729,37 +1038,72 @@ footer a:hover { color: var(--yellow); }
 
     <section class="hero">
         <div class="hero-content">
-            <span class="hero-label">FRESH FOOD. HAPPY MOMENTS.</span>
-            <h1>Good Food.<br><span>Good Mood.</span></h1>
+            <span class="hero-label">A BETTER WAY TO ENJOY FOOD</span>
+            <h1>Good Food.<br><span>Beautiful Moments.</span></h1>
             <p>
                 Discover delicious meals, explore exciting cuisines
-                and bring your favourite flavours to your table.
+                and enjoy your favourite flavours delivered to your door.
             </p>
+
+            <div class="hero-actions">
+                <a href="#order" class="btn btn-gold">Explore Menu →</a>
+                <a href="#benefits" class="btn btn-light">Why GO Eat?</a>
+            </div>
         </div>
 
-        <img
-            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1000"
-            alt="Fresh healthy food">
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1100"
+                alt="Fresh and colourful food spread">
+        </div>
     </section>
 
-    <!-- ORDER PROCESS -->
+    <!-- BENEFITS -->
 
-    <section class="primary-layout">
+    <section class="benefits" id="benefits">
+        <div class="benefit">
+            <div class="benefit-icon">🍽️</div>
+            <div>
+                <strong>Something for everyone</strong>
+                <span>Explore dishes from different cuisines.</span>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">📍</div>
+            <div>
+                <strong>Convenient delivery</strong>
+                <span>Enter and confirm your delivery address.</span>
+            </div>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">🔒</div>
+            <div>
+                <strong>Clear order summary</strong>
+                <span>Review your estimated bill before ordering.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER JOURNEY -->
+
+    <section class="primary-layout" id="order">
 
         <div class="progress-area">
             <div class="progress-top">
                 <div>
-                    <p class="eyebrow">YOUR ORDER JOURNEY</p>
+                    <p class="eyebrow">YOUR GO EAT EXPERIENCE</p>
                     <h2 id="stepTitle">Choose Your Food</h2>
+                    <p class="muted">A simple journey from menu to order confirmation.</p>
                 </div>
-                <span class="muted" id="stepCount">Step 1 of 4</span>
+                <span class="step-count" id="stepCount">Step 1 of 4</span>
             </div>
 
             <div class="step-indicator">
-
                 <div class="step active" data-step="1">
                     <div class="step-circle">1</div>
-                    <div class="step-name">Food</div>
+                    <div class="step-name">Explore Food</div>
                 </div>
 
                 <div class="step" data-step="2">
@@ -774,21 +1118,19 @@ footer a:hover { color: var(--yellow); }
 
                 <div class="step" data-step="4">
                     <div class="step-circle">4</div>
-                    <div class="step-name">Complete</div>
+                    <div class="step-name">Confirmation</div>
                 </div>
-
             </div>
         </div>
 
-
-        <!-- STEP 1: FOOD -->
+        <!-- STEP 1: FOOD MENU -->
 
         <section class="order-step active" id="step1">
 
             <div class="step-heading">
-                <p class="eyebrow">STEP 01 / SELECT YOUR MEAL</p>
-                <h2 class="section-title">What would you like to eat?</h2>
-                <p class="muted">Explore our menu and add your favourite dishes.</p>
+                <p class="eyebrow">STEP 01 / EXPLORE OUR MENU</p>
+                <h2 class="section-title">What are you craving today?</h2>
+                <p class="muted">Search, explore and add your favourite dishes to your cart.</p>
             </div>
 
             <form id="foodForm" class="search-box">
@@ -796,85 +1138,92 @@ footer a:hover { color: var(--yellow); }
                     type="search"
                     id="foodSearch"
                     placeholder="Search pizza, pasta, biryani..."
-                    aria-label="Search food">
+                    aria-label="Search food"
+                    autocomplete="off">
 
-                <button class="btn" type="submit">Search Food →</button>
+                <button class="btn" type="submit">Search Menu →</button>
             </form>
 
-            <div class="category-list">
-                <button class="category-btn active" data-category="All">🍽️ All Food</button>
-                <button class="category-btn" data-category="Indian">🍛 Indian</button>
-                <button class="category-btn" data-category="Italian">🍕 Italian</button>
-                <button class="category-btn" data-category="Asian">🍜 Asian</button>
-                <button class="category-btn" data-category="American">🍔 American</button>
-                <button class="category-btn" data-category="Dessert">🍰 Dessert</button>
+            <div class="category-list" aria-label="Food categories">
+                <button type="button" class="category-btn active" data-category="All">🍽️ All Food</button>
+                <button type="button" class="category-btn" data-category="Indian">🍛 Indian</button>
+                <button type="button" class="category-btn" data-category="Italian">🍕 Italian</button>
+                <button type="button" class="category-btn" data-category="Asian">🍜 Asian</button>
+                <button type="button" class="category-btn" data-category="American">🍔 American</button>
+                <button type="button" class="category-btn" data-category="Dessert">🍰 Desserts</button>
             </div>
 
-            <div id="foodStatus" class="status">Loading delicious food...</div>
+            <div id="foodStatus" class="status" aria-live="polite">
+                Preparing your menu...
+            </div>
 
             <div id="recipes" class="food-grid"></div>
 
             <div class="selection-bar">
                 <div>
                     <strong id="selectedCount">0 items selected</strong>
-                    <p class="muted" id="selectedSubtotal">Cart total: ₹0</p>
+                    <p id="selectedSubtotal">Cart subtotal: ₹0</p>
                 </div>
-                <button class="btn" id="foodContinue">
+                <button type="button" class="btn btn-gold" id="foodContinue">
                     Continue to Address →
                 </button>
             </div>
-
         </section>
 
-
-        <!-- STEP 2: ADDRESS -->
+        <!-- STEP 2: DELIVERY ADDRESS -->
 
         <section class="order-step" id="step2">
 
             <div class="step-heading">
-                <p class="eyebrow">STEP 02 / DELIVERY DETAILS</p>
+                <p class="eyebrow">STEP 02 / DELIVERY INFORMATION</p>
                 <h2 class="section-title">Where should we deliver?</h2>
-                <p class="muted">
-                    Provide your delivery details so we can identify your location.
-                </p>
+                <p class="muted">Add your contact information and confirm your delivery location on the map.</p>
             </div>
 
             <div class="address-card">
 
                 <form id="locationForm">
 
-                    <div class="form-group">
-                        <label for="customerName">Full Name</label>
-                        <input
-                            class="location-input"
-                            id="customerName"
-                            type="text"
-                            placeholder="Enter your full name"
-                            required>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="customerName">Full Name *</label>
+                            <input
+                                class="location-input"
+                                id="customerName"
+                                type="text"
+                                placeholder="Enter your full name"
+                                maxlength="70"
+                                autocomplete="name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerPhone">Mobile Number *</label>
+                            <input
+                                class="location-input"
+                                id="customerPhone"
+                                type="tel"
+                                placeholder="10-digit mobile number"
+                                inputmode="numeric"
+                                pattern="[6-9][0-9]{9}"
+                                maxlength="10"
+                                autocomplete="tel"
+                                required>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="customerPhone">Mobile Number</label>
-                        <input
-                            class="location-input"
-                            id="customerPhone"
-                            type="tel"
-                            placeholder="10-digit mobile number"
-                            pattern="[6-9][0-9]{9}"
-                            maxlength="10"
-                            required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="deliveryAddress">Complete Delivery Address</label>
+                        <label for="deliveryAddress">Complete Delivery Address *</label>
                         <textarea
                             id="deliveryAddress"
                             placeholder="House/Flat number, street, area, landmark and city"
+                            maxlength="300"
+                            autocomplete="street-address"
                             required></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label for="addressType">Address Type</label>
+                        <label for="addressType">Address Type *</label>
                         <select class="location-input" id="addressType" required>
                             <option value="">Select address type</option>
                             <option value="Home">Home</option>
@@ -883,47 +1232,53 @@ footer a:hover { color: var(--yellow); }
                         </select>
                     </div>
 
-                    <button type="button" class="btn" id="findLocation">
-                        Find Address on Map →
-                    </button>
+                    <div class="address-tools">
+                        <button type="button" class="btn" id="findLocation">
+                            <span>⌕</span> Find Address on Map
+                        </button>
+
+                        <button type="button" class="btn btn-outline" id="useCurrentLocation">
+                            ◎ Use My Current Location
+                        </button>
+                    </div>
 
                 </form>
 
-                <p class="map-status" id="mapStatus">
-                    Search your address to preview it on the map.
+                <p class="map-status" id="mapStatus" aria-live="polite">
+                    Enter your address and select Find Address on Map. You can also use your current location.
                 </p>
 
-                <div id="deliveryMap"></div>
+                <div id="deliveryMap" aria-label="Delivery location map"></div>
 
                 <div class="address-confirmed" id="addressConfirmed">
-                    ✓ Your delivery address has been confirmed.
+                    ✓ Your delivery location has been confirmed.
                 </div>
+
+                <p class="address-hint">
+                    You can also click on the map to adjust your delivery pin. Your browser may ask permission to access your location.
+                </p>
 
             </div>
 
             <div class="step-actions">
-                <button class="btn btn-outline" onclick="goToStep(1)">
+                <button type="button" class="btn btn-outline" id="backToFood">
                     ← Back to Food
                 </button>
 
-                <button class="btn" id="addressContinue">
+                <button type="button" class="btn btn-gold" id="addressContinue">
                     Continue to Review →
                 </button>
             </div>
-
         </section>
 
-
-        <!-- STEP 3: REVIEW -->
+        <!-- STEP 3: ORDER REVIEW -->
 
         <section class="order-step" id="step3">
 
             <div class="step-heading">
-                <p class="eyebrow">STEP 03 / ORDER SUMMARY</p>
+                <p class="eyebrow">STEP 03 / FINAL CHECK</p>
                 <h2 class="section-title">Review your order</h2>
-                <p class="muted">
-                    Check your items, delivery details and estimated bill.
-                </p>
+                <p class="muted">Make sure everything is correct before placing your demo order.</p>
             </div>
 
             <div class="review-layout">
@@ -933,15 +1288,17 @@ footer a:hover { color: var(--yellow); }
                     <div id="reviewItems"></div>
 
                     <div class="delivery-summary">
-                        <strong>📍 Delivery Details</strong>
+                        <strong>📍 Delivery Information</strong>
                         <p id="reviewName"></p>
                         <p id="reviewPhone"></p>
                         <p id="reviewAddress"></p>
                         <p id="reviewType"></p>
+
                         <button
+                            type="button"
                             class="btn btn-outline"
-                            style="margin-top:12px;padding:8px 12px;font-size:12px"
-                            onclick="goToStep(2)">
+                            id="editAddress"
+                            style="margin-top:12px;min-height:35px;padding:7px 12px;font-size:11px">
                             Edit Address
                         </button>
                     </div>
@@ -976,26 +1333,24 @@ footer a:hover { color: var(--yellow); }
                     </div>
 
                     <p class="demo-note">
-                        Sample pricing for demonstration purposes only.
+                        Prices and charges are sample estimates for this website demonstration. Actual restaurant pricing may differ.
                     </p>
                 </div>
 
             </div>
 
             <div class="step-actions">
-                <button class="btn btn-outline" onclick="goToStep(2)">
+                <button type="button" class="btn btn-outline" id="backToAddress">
                     ← Back to Address
                 </button>
 
-                <button class="btn" id="placeOrder">
+                <button type="button" class="btn btn-gold" id="placeOrder">
                     Place Demo Order →
                 </button>
             </div>
-
         </section>
 
-
-        <!-- STEP 4: CONFIRMATION -->
+        <!-- STEP 4: ORDER CONFIRMATION -->
 
         <section class="order-step" id="step4">
 
@@ -1003,40 +1358,72 @@ footer a:hover { color: var(--yellow); }
 
                 <div class="success-icon">✓</div>
 
-                <p class="eyebrow">ORDER CONFIRMED</p>
+                <p class="eyebrow">ORDER CONFIRMATION</p>
 
                 <h2>Your order is placed!</h2>
 
                 <p>
-                    Thank you for choosing GO Eat.
-                    Your demo order has been successfully created.
+                    Thank you for choosing GO Eat. Your demo order has been created successfully.
                 </p>
 
                 <div class="confirmation-details">
                     <p><strong>Order ID:</strong> <span id="orderId"></span></p>
                     <p><strong>Customer:</strong> <span id="confirmName"></span></p>
+                    <p><strong>Mobile:</strong> <span id="confirmPhone"></span></p>
                     <p><strong>Delivery Address:</strong> <span id="confirmAddress"></span></p>
                     <p><strong>Items:</strong> <span id="confirmItems"></span></p>
                     <p><strong>Total:</strong> <span id="confirmTotal"></span></p>
                 </div>
 
+                <div class="order-tracking">
+                    <h3>Order Journey</h3>
+
+                    <div class="tracking-item">
+                        <div class="tracking-dot">✓</div>
+                        <div>
+                            <strong>Order placed</strong>
+                            <span>Your demo order has been created.</span>
+                        </div>
+                    </div>
+
+                    <div class="tracking-item">
+                        <div class="tracking-dot">2</div>
+                        <div>
+                            <strong>Restaurant preparation</strong>
+                            <span>This stage would begin after restaurant integration.</span>
+                        </div>
+                    </div>
+
+                    <div class="tracking-item">
+                        <div class="tracking-dot">3</div>
+                        <div>
+                            <strong>Out for delivery</strong>
+                            <span>Live delivery updates require a connected delivery system.</span>
+                        </div>
+                    </div>
+
+                    <div class="tracking-item">
+                        <div class="tracking-dot">4</div>
+                        <div>
+                            <strong>Delivered</strong>
+                            <span>Your order journey would finish here.</span>
+                        </div>
+                    </div>
+                </div>
+
                 <p class="demo-note">
-                    This is a demonstration website. No actual restaurant
-                    order, delivery or payment has been processed.
+                    Demonstration only: no actual restaurant order, delivery partner, payment or live order tracking has been activated.
                 </p>
 
-                <button class="btn" id="newOrder" style="margin-top:25px">
+                <button type="button" class="btn btn-gold" id="newOrder" style="margin-top:24px">
                     Start a New Order →
                 </button>
 
             </div>
-
         </section>
 
     </section>
-
 </main>
-
 
 <footer>
     <div class="footer-inner">
@@ -1044,8 +1431,7 @@ footer a:hover { color: var(--yellow); }
         <div>
             <h2>DO<span>&</span>GO</h2>
             <p style="margin-top:12px;max-width:300px">
-                Your everything app. Ride, eat, shop and travel
-                with one connected platform.
+                Your everything app. Ride, eat, shop and travel with one connected platform.
             </p>
         </div>
 
@@ -1073,26 +1459,29 @@ footer a:hover { color: var(--yellow); }
     </div>
 </footer>
 
-
 <script src="common.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+"use strict";
 
 // ======================================
-// GLOBAL VARIABLES
+// APPLICATION STATE
 // ======================================
 
 let allRecipes = [];
-let selectedCategory = "All";
 let cart = [];
+let selectedCategory = "All";
 let currentStep = 1;
 
 let map = null;
 let deliveryMarker = null;
 let mapInitialized = false;
+
 let locationFound = false;
-let geocodedAddress = "";
+let confirmedAddress = "";
+let deliveryCoordinates = null;
+let searchRequestNumber = 0;
 
 const recipeBox = document.getElementById("recipes");
 const foodStatus = document.getElementById("foodStatus");
@@ -1106,6 +1495,67 @@ const stepTitles = {
 
 
 // ======================================
+// HELPER FUNCTIONS
+// ======================================
+
+function formatRupees(amount) {
+    return "₹" + Math.round(amount).toLocaleString("en-IN");
+}
+
+function setMapStatus(message) {
+    document.getElementById("mapStatus").textContent = message;
+}
+
+function resetLocationConfirmation() {
+    locationFound = false;
+    confirmedAddress = "";
+    deliveryCoordinates = null;
+
+    document.getElementById("addressConfirmed").style.display = "none";
+}
+
+function updateLocationConfirmation(message) {
+    locationFound = true;
+    confirmedAddress = document.getElementById("deliveryAddress").value.trim();
+
+    document.getElementById("addressConfirmed").style.display = "block";
+    document.getElementById("addressConfirmed").textContent =
+        "✓ " + (message || "Your delivery location has been confirmed.");
+}
+
+function setMarker(lat, lon, label) {
+    if (!map) return;
+
+    if (deliveryMarker) {
+        map.removeLayer(deliveryMarker);
+    }
+
+    deliveryMarker = L.marker([lat, lon], {
+        draggable: true
+    }).addTo(map);
+
+    deliveryMarker.bindPopup(label || "Delivery Location").openPopup();
+
+    deliveryCoordinates = { lat, lon };
+
+    deliveryMarker.on("dragend", function() {
+        const position = deliveryMarker.getLatLng();
+
+        deliveryCoordinates = {
+            lat: position.lat,
+            lon: position.lng
+        };
+
+        resetLocationConfirmation();
+
+        updateLocationConfirmation("Map pin adjusted. Your delivery pin is selected.");
+
+        setMapStatus("Your delivery pin has been moved. Please check the address details.");
+    });
+}
+
+
+// ======================================
 // STEP NAVIGATION
 // ======================================
 
@@ -1114,12 +1564,12 @@ function goToStep(step) {
     if (step < 1 || step > 4) return;
 
     if (step === 2 && cart.length === 0) {
-        alert("Please select at least one food item first.");
+        alert("Please add at least one food item to your cart first.");
         return;
     }
 
     if (step === 3 && !validateAddress()) {
-        alert("Please complete and confirm your delivery address.");
+        alert("Please complete your delivery details and confirm your location on the map.");
         return;
     }
 
@@ -1136,122 +1586,167 @@ function goToStep(step) {
     document.getElementById("step" + step).classList.add("active");
 
     document.querySelectorAll(".step").forEach(indicator => {
-
         const number = Number(indicator.dataset.step);
 
         indicator.classList.toggle("active", number === step);
         indicator.classList.toggle("completed", number < step);
 
         const circle = indicator.querySelector(".step-circle");
-
         circle.textContent = number < step ? "✓" : number;
-
     });
 
-    document.getElementById("stepTitle").textContent =
-        stepTitles[step];
-
-    document.getElementById("stepCount").textContent =
-        "Step " + step + " of 4";
+    document.getElementById("stepTitle").textContent = stepTitles[step];
+    document.getElementById("stepCount").textContent = "Step " + step + " of 4";
 
     if (step === 2) {
         initializeMap();
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (step === 3) {
+        updateReview();
+    }
 
+    window.scrollTo({
+        top: document.getElementById("order").offsetTop - 90,
+        behavior: "smooth"
+    });
 }
 
 
 // ======================================
-// FOOD PRICES
+// FOOD PRICING
 // ======================================
 
 function getPrice(recipe) {
-    return 99 + ((recipe.id * 37) % 250);
+    return 99 + ((Number(recipe.id) * 37) % 250);
 }
 
 
 // ======================================
-// LOAD FOOD
+// LOAD FOOD FROM API
 // ======================================
 
 async function loadRecipes(query = "") {
 
-    foodStatus.textContent = "Loading delicious food...";
+    const requestNumber = ++searchRequestNumber;
+
+    foodStatus.textContent = "Preparing your menu...";
     recipeBox.innerHTML = "";
 
     try {
-
         const endpoint = query
-            ? "https://dummyjson.com/recipes/search?q=" +
-              encodeURIComponent(query)
+            ? "https://dummyjson.com/recipes/search?q=" + encodeURIComponent(query)
             : "https://dummyjson.com/recipes?limit=50";
 
         const response = await fetch(endpoint);
 
         if (!response.ok) {
-            throw new Error("Food service unavailable.");
+            throw new Error("Food service is currently unavailable.");
         }
 
         const data = await response.json();
 
-        allRecipes = data.recipes || [];
+        // Ignore older searches if a newer search has already started.
+        if (requestNumber !== searchRequestNumber) return;
+
+        allRecipes = Array.isArray(data.recipes) ? data.recipes : [];
 
         displayRecipes();
 
     } catch (error) {
+        if (requestNumber !== searchRequestNumber) return;
 
         foodStatus.textContent =
-            "Unable to load food. Please check your internet connection and try again.";
+            "Unable to load the menu. Please check your internet connection and try again.";
 
+        recipeBox.innerHTML = `
+            <div class="empty-state">
+                <p>We couldn't load the menu right now.</p>
+                <button type="button" class="btn btn-outline" id="retryMenu" style="margin-top:12px">
+                    Try Again
+                </button>
+            </div>
+        `;
+
+        document.getElementById("retryMenu").addEventListener("click", () => {
+            loadRecipes(document.getElementById("foodSearch").value.trim());
+        });
     }
 }
 
 
 // ======================================
-// DISPLAY FOOD
+// FOOD CATEGORY FILTER
+// ======================================
+
+function matchesCategory(recipe) {
+
+    if (selectedCategory === "All") return true;
+
+    const cuisine = (recipe.cuisine || "").toLowerCase();
+    const tags = (recipe.tags || []).join(" ").toLowerCase();
+    const name = (recipe.name || "").toLowerCase();
+
+    if (selectedCategory === "Dessert") {
+        return (
+            tags.includes("dessert") ||
+            tags.includes("sweet") ||
+            name.includes("cake") ||
+            name.includes("cookie") ||
+            name.includes("pudding") ||
+            name.includes("ice cream") ||
+            name.includes("brownie")
+        );
+    }
+
+    if (selectedCategory === "Indian") {
+        return (
+            cuisine.includes("indian") ||
+            cuisine.includes("pakistani") ||
+            tags.includes("indian")
+        );
+    }
+
+    if (selectedCategory === "Asian") {
+        return (
+            cuisine.includes("asian") ||
+            cuisine.includes("chinese") ||
+            cuisine.includes("japanese") ||
+            cuisine.includes("korean") ||
+            cuisine.includes("thai") ||
+            cuisine.includes("vietnamese")
+        );
+    }
+
+    return (
+        cuisine.includes(selectedCategory.toLowerCase()) ||
+        tags.includes(selectedCategory.toLowerCase())
+    );
+}
+
+
+// ======================================
+// DISPLAY FOOD CARDS
 // ======================================
 
 function displayRecipes() {
 
     recipeBox.innerHTML = "";
 
-    let filtered = allRecipes;
-
-    if (selectedCategory !== "All") {
-
-        filtered = filtered.filter(recipe => {
-
-            const cuisine = (recipe.cuisine || "").toLowerCase();
-            const tags = (recipe.tags || []).join(" ").toLowerCase();
-            const name = (recipe.name || "").toLowerCase();
-
-            if (selectedCategory === "Dessert") {
-
-                return tags.includes("dessert") ||
-                    tags.includes("sweet") ||
-                    name.includes("cake") ||
-                    name.includes("cookie") ||
-                    name.includes("pudding") ||
-                    name.includes("ice cream");
-
-            }
-
-            return cuisine.includes(selectedCategory.toLowerCase()) ||
-                tags.includes(selectedCategory.toLowerCase());
-
-        });
-
-    }
+    const filtered = allRecipes.filter(matchesCategory);
 
     if (!filtered.length) {
-        foodStatus.textContent =
-            "No matching food found. Try another category.";
+        foodStatus.textContent = "No matching dishes found.";
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Try another search or choose a different category.";
+
+        recipeBox.appendChild(empty);
         return;
     }
 
-    foodStatus.textContent = filtered.length + " dishes available.";
+    foodStatus.textContent = filtered.length + " delicious dishes available.";
 
     filtered.forEach(recipe => {
 
@@ -1267,12 +1762,13 @@ function displayRecipes() {
         img.loading = "lazy";
 
         img.onerror = function() {
+            this.onerror = null;
             this.src = "https://placehold.co/600x400?text=Food";
         };
 
         const tag = document.createElement("span");
         tag.className = "food-tag";
-        tag.textContent = recipe.cuisine || "Popular Recipe";
+        tag.textContent = recipe.cuisine || "Popular Dish";
 
         imageBox.append(img, tag);
 
@@ -1284,20 +1780,21 @@ function displayRecipes() {
 
         const meta = document.createElement("p");
         meta.className = "food-meta";
-        meta.textContent =
-            (recipe.difficulty || "Easy") +
-            " · " +
-            (recipe.prepTimeMinutes || 0) +
-            " min prep";
+
+        const rating = recipe.rating ? "★ " + recipe.rating : "Popular choice";
+        const prepTime = recipe.prepTimeMinutes || 0;
+
+        meta.textContent = rating + " · " + prepTime + " min preparation";
 
         const bottom = document.createElement("div");
         bottom.className = "food-bottom";
 
         const price = document.createElement("div");
         price.className = "food-price";
-        price.textContent = "₹" + getPrice(recipe);
+        price.textContent = formatRupees(getPrice(recipe));
 
         const addButton = document.createElement("button");
+        addButton.type = "button";
         addButton.className = "add-btn";
         addButton.textContent = "Add +";
 
@@ -1307,7 +1804,7 @@ function displayRecipes() {
 
             setTimeout(() => {
                 addButton.textContent = "Add +";
-            }, 800);
+            }, 900);
         });
 
         bottom.append(price, addButton);
@@ -1315,44 +1812,40 @@ function displayRecipes() {
         card.append(imageBox, content);
 
         recipeBox.appendChild(card);
-
     });
-
 }
 
 
 // ======================================
-// SEARCH FOOD
+// FOOD SEARCH
 // ======================================
 
-document.getElementById("foodForm")
-.addEventListener("submit", event => {
+document.getElementById("foodForm").addEventListener("submit", event => {
 
     event.preventDefault();
 
     selectedCategory = "All";
 
-    document.querySelectorAll(".category-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.category === "All");
+    document.querySelectorAll(".category-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.category === "All");
     });
 
     const query = document.getElementById("foodSearch").value.trim();
 
     loadRecipes(query);
-
 });
 
 
 // ======================================
-// CATEGORY FILTER
+// CATEGORY BUTTONS
 // ======================================
 
 document.querySelectorAll(".category-btn").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        document.querySelectorAll(".category-btn").forEach(btn => {
-            btn.classList.remove("active");
+        document.querySelectorAll(".category-btn").forEach(item => {
+            item.classList.remove("active");
         });
 
         button.classList.add("active");
@@ -1360,14 +1853,12 @@ document.querySelectorAll(".category-btn").forEach(button => {
         selectedCategory = button.dataset.category;
 
         displayRecipes();
-
     });
-
 });
 
 
 // ======================================
-// CART FUNCTIONS
+// CART MANAGEMENT
 // ======================================
 
 function addToCart(recipe) {
@@ -1386,38 +1877,35 @@ function addToCart(recipe) {
     }
 
     updateCartSummary();
-
 }
 
 
 function changeQuantity(id, amount) {
 
-    const item = cart.find(item => item.id === id);
+    const item = cart.find(product => product.id === id);
 
     if (!item) return;
 
     item.quantity += amount;
 
     if (item.quantity <= 0) {
-        cart = cart.filter(item => item.id !== id);
+        cart = cart.filter(product => product.id !== id);
     }
 
     updateCartSummary();
     updateReview();
-
 }
 
 
 // ======================================
-// CART TOTALS
+// CART AND BILL CALCULATIONS
 // ======================================
 
 function getBill() {
 
-    const subtotal = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
+    const subtotal = cart.reduce((sum, item) => {
+        return sum + item.price * item.quantity;
+    }, 0);
 
     const delivery = subtotal > 0 ? 30 : 0;
     const platform = subtotal > 0 ? 5 : 0;
@@ -1430,137 +1918,292 @@ function getBill() {
         tax,
         total: subtotal + delivery + platform + tax
     };
-
 }
 
 
 function updateCartSummary() {
 
-    const count = cart.reduce(
-        (sum, item) => sum + item.quantity,
-        0
-    );
-
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = getBill().subtotal;
 
     document.getElementById("selectedCount").textContent =
         count + (count === 1 ? " item selected" : " items selected");
 
     document.getElementById("selectedSubtotal").textContent =
-        "Cart total: ₹" + subtotal;
+        "Cart subtotal: " + formatRupees(subtotal);
 
     document.getElementById("foodContinue").textContent =
         count > 0 ? "Continue with " + count + " items →" : "Select Food First →";
-
 }
 
 
 // ======================================
-// ADDRESS AND MAP
+// MAP INITIALIZATION
 // ======================================
 
 function initializeMap() {
 
-    if (mapInitialized) {
-        setTimeout(() => map.invalidateSize(), 200);
+    if (typeof L === "undefined") {
+        setMapStatus("The map library could not be loaded. Please refresh the page.");
         return;
     }
 
-    map = L.map("deliveryMap").setView(
-        [20.5937, 78.9629],
-        5
-    );
+    if (mapInitialized) {
+        setTimeout(() => map.invalidateSize(), 250);
+        return;
+    }
 
-    L.tileLayer(
-        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            attribution: "&copy; OpenStreetMap contributors"
-        }
-    ).addTo(map);
+    map = L.map("deliveryMap").setView([20.5937, 78.9629], 5);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19
+    }).addTo(map);
+
+    map.on("click", event => {
+
+        const lat = event.latlng.lat;
+        const lon = event.latlng.lng;
+
+        setMarker(lat, lon, "Selected Delivery Location");
+
+        resetLocationConfirmation();
+        updateLocationConfirmation("Map location selected. Please make sure your written address is correct.");
+
+        setMapStatus(
+            "Map pin selected. Coordinates: " +
+            lat.toFixed(5) + ", " + lon.toFixed(5)
+        );
+    });
 
     mapInitialized = true;
 
-    setTimeout(() => map.invalidateSize(), 200);
-
+    setTimeout(() => map.invalidateSize(), 250);
 }
 
 
 // ======================================
-// FIND ADDRESS ON MAP
+// GEOCODE AN ADDRESS
 // ======================================
 
-document.getElementById("findLocation")
-.addEventListener("click", async () => {
+async function findAddressOnMap() {
 
-    const address = document.getElementById("deliveryAddress").value.trim();
-
-    const status = document.getElementById("mapStatus");
+    const addressInput = document.getElementById("deliveryAddress");
+    const address = addressInput.value.trim();
 
     if (!address) {
-        status.textContent = "Please enter your complete address first.";
+        setMapStatus("Please enter your delivery address first.");
+        addressInput.focus();
         return;
     }
 
-    status.textContent = "Finding your location...";
+    initializeMap();
+
+    if (!map) return;
+
+    resetLocationConfirmation();
+    setMapStatus("Searching for your address...");
+
+    const button = document.getElementById("findLocation");
+    button.disabled = true;
+    button.textContent = "Searching...";
 
     try {
 
+        // Photon provides address search based on OpenStreetMap data.
         const url =
-            "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+            "https://photon.komoot.io/api/?limit=1&q=" +
             encodeURIComponent(address);
 
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error("Location service unavailable.");
+            throw new Error("Location search is temporarily unavailable.");
         }
 
         const data = await response.json();
+        const feature = data.features && data.features[0];
 
-        if (!data.length) {
-            throw new Error("Location not found. Try a more specific address.");
+        if (!feature) {
+            throw new Error("Address not found. Please add your area, city or PIN code.");
         }
 
-        const lat = Number(data[0].lat);
-        const lon = Number(data[0].lon);
+        const coordinates = feature.geometry.coordinates;
+        const lon = Number(coordinates[0]);
+        const lat = Number(coordinates[1]);
 
-        map.setView([lat, lon], 15);
-
-        if (deliveryMarker) {
-            map.removeLayer(deliveryMarker);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+            throw new Error("We couldn't identify that location. Please try again.");
         }
 
-        deliveryMarker = L.marker([lat, lon])
-            .addTo(map)
-            .bindPopup("Delivery Location")
-            .openPopup();
+        map.setView([lat, lon], 16);
 
-        geocodedAddress = address;
-        locationFound = true;
+        setMarker(lat, lon, "Your Delivery Location");
 
-        status.textContent =
-            "Location found: " + data[0].display_name;
+        updateLocationConfirmation("Your delivery address has been located on the map.");
 
-        document.getElementById("addressConfirmed").style.display = "block";
+        const properties = feature.properties || {};
+        const displayName = [
+            properties.name,
+            properties.street,
+            properties.city,
+            properties.state,
+            properties.country
+        ].filter(Boolean).join(", ");
+
+        setMapStatus(
+            displayName
+                ? "Location found: " + displayName
+                : "Location found. Check the map pin to confirm."
+        );
 
         setTimeout(() => map.invalidateSize(), 200);
 
     } catch (error) {
 
-        locationFound = false;
-        geocodedAddress = "";
+        resetLocationConfirmation();
+        setMapStatus(error.message || "Unable to find this address. Please try again.");
 
-        document.getElementById("addressConfirmed").style.display = "none";
+    } finally {
 
-        status.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "⌕ Find Address on Map";
+    }
+}
 
+
+document.getElementById("findLocation").addEventListener("click", findAddressOnMap);
+
+
+// ======================================
+// USE CURRENT LOCATION
+// ======================================
+
+document.getElementById("useCurrentLocation").addEventListener("click", () => {
+
+    initializeMap();
+
+    if (!navigator.geolocation) {
+        setMapStatus("Your browser does not support location access.");
+        return;
     }
 
+    const button = document.getElementById("useCurrentLocation");
+
+    button.disabled = true;
+    button.textContent = "Getting Location...";
+
+    setMapStatus("Requesting your current location. Please allow location access.");
+
+    navigator.geolocation.getCurrentPosition(
+
+        async position => {
+
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            deliveryCoordinates = { lat, lon };
+
+            map.setView([lat, lon], 16);
+            setMarker(lat, lon, "Your Current Location");
+
+            setMapStatus("Location detected. Getting the address...");
+
+            try {
+
+                const reverseUrl =
+                    "https://photon.komoot.io/reverse/?lat=" +
+                    encodeURIComponent(lat) +
+                    "&lon=" +
+                    encodeURIComponent(lon);
+
+                const response = await fetch(reverseUrl);
+
+                if (!response.ok) {
+                    throw new Error("Could not retrieve the address.");
+                }
+
+                const data = await response.json();
+                const feature = data.features && data.features[0];
+                const properties = feature ? feature.properties : {};
+
+                const addressParts = [
+                    properties.name,
+                    properties.street,
+                    properties.locality,
+                    properties.city,
+                    properties.state,
+                    properties.postcode,
+                    properties.country
+                ].filter(Boolean);
+
+                const address = [...new Set(addressParts)].join(", ");
+
+                if (address) {
+                    document.getElementById("deliveryAddress").value = address;
+                    updateLocationConfirmation("Your current location has been selected.");
+                    setMapStatus("Current location found: " + address);
+                } else {
+                    resetLocationConfirmation();
+                    setMapStatus("Location detected. Please type your complete address and confirm it using Find Address on Map.");
+                }
+
+            } catch (error) {
+
+                resetLocationConfirmation();
+
+                setMapStatus(
+                    "Your location was detected, but the address could not be retrieved. Please enter your address manually and find it on the map."
+                );
+            }
+
+            button.disabled = false;
+            button.textContent = "◎ Use My Current Location";
+        },
+
+        error => {
+
+            let message = "Unable to access your location.";
+
+            if (error.code === error.PERMISSION_DENIED) {
+                message = "Location permission was denied. Please allow location access or enter your address manually.";
+            } else if (error.code === error.POSITION_UNAVAILABLE) {
+                message = "Your current location is unavailable.";
+            } else if (error.code === error.TIMEOUT) {
+                message = "Location request timed out. Please try again.";
+            }
+
+            setMapStatus(message);
+
+            button.disabled = false;
+            button.textContent = "◎ Use My Current Location";
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
 });
 
 
 // ======================================
-// VALIDATE DELIVERY ADDRESS
+// ADDRESS CHANGE VALIDATION
+// ======================================
+
+document.getElementById("deliveryAddress").addEventListener("input", () => {
+
+    resetLocationConfirmation();
+
+    setMapStatus(
+        "Address changed. Please find the updated address on the map before continuing."
+    );
+});
+
+
+// ======================================
+// VALIDATE ADDRESS DETAILS
 // ======================================
 
 function validateAddress() {
@@ -1570,49 +2213,23 @@ function validateAddress() {
     const address = document.getElementById("deliveryAddress").value.trim();
     const type = document.getElementById("addressType").value;
 
-    if (!name || !phone || !address || !type) {
-        return false;
-    }
+    if (!name || !phone || !address || !type) return false;
 
-    if (!/^[6-9][0-9]{9}$/.test(phone)) {
-        return false;
-    }
+    if (!/^[6-9][0-9]{9}$/.test(phone)) return false;
 
-    if (!locationFound || geocodedAddress !== address) {
-        return false;
-    }
+    if (!locationFound || confirmedAddress !== address) return false;
+
+    if (!deliveryCoordinates) return false;
 
     return true;
-
 }
 
 
-// Reset location confirmation when address changes
-
-document.getElementById("deliveryAddress")
-.addEventListener("input", () => {
-
-    if (geocodedAddress !== document.getElementById("deliveryAddress").value.trim()) {
-
-        locationFound = false;
-        geocodedAddress = "";
-
-        document.getElementById("addressConfirmed").style.display = "none";
-
-        document.getElementById("mapStatus").textContent =
-            "Address changed. Find your updated location on the map.";
-
-    }
-
-});
-
-
 // ======================================
-// STEP 1 TO STEP 2
+// STEP 1 -> STEP 2
 // ======================================
 
-document.getElementById("foodContinue")
-.addEventListener("click", () => {
+document.getElementById("foodContinue").addEventListener("click", () => {
 
     if (!cart.length) {
         alert("Please add at least one food item to your cart.");
@@ -1620,41 +2237,59 @@ document.getElementById("foodContinue")
     }
 
     goToStep(2);
-
 });
 
 
 // ======================================
-// STEP 2 TO STEP 3
+// STEP 2 -> STEP 3
 // ======================================
 
-document.getElementById("addressContinue")
-.addEventListener("click", () => {
+document.getElementById("addressContinue").addEventListener("click", () => {
+
+    const form = document.getElementById("locationForm");
+
+    if (!form.reportValidity()) return;
 
     if (!validateAddress()) {
-
         alert(
-            "Please complete your name, valid mobile number, address, address type and confirm the map location."
+            "Please confirm your delivery location on the map before continuing."
         );
-
         return;
-
     }
 
     goToStep(3);
-
 });
 
 
 // ======================================
-// REVIEW ORDER
+// BACK BUTTONS
+// ======================================
+
+document.getElementById("backToFood").addEventListener("click", () => {
+    goToStep(1);
+});
+
+document.getElementById("backToAddress").addEventListener("click", () => {
+    goToStep(2);
+});
+
+document.getElementById("editAddress").addEventListener("click", () => {
+    goToStep(2);
+});
+
+
+// ======================================
+// UPDATE ORDER REVIEW
 // ======================================
 
 function updateReview() {
 
     const reviewItems = document.getElementById("reviewItems");
-
     reviewItems.innerHTML = "";
+
+    if (!cart.length) {
+        reviewItems.textContent = "Your cart is empty.";
+    }
 
     cart.forEach(item => {
 
@@ -1667,7 +2302,7 @@ function updateReview() {
         name.textContent = item.name;
 
         const price = document.createElement("p");
-        price.textContent = "₹" + item.price + " each";
+        price.textContent = formatRupees(item.price) + " each";
 
         details.append(name, price);
 
@@ -1675,45 +2310,51 @@ function updateReview() {
         controls.className = "quantity-controls";
 
         const minus = document.createElement("button");
+        minus.type = "button";
         minus.textContent = "−";
-        minus.setAttribute("aria-label", "Decrease quantity");
-        minus.addEventListener("click", () => changeQuantity(item.id, -1));
+        minus.setAttribute("aria-label", "Decrease quantity of " + item.name);
+
+        minus.addEventListener("click", () => {
+            changeQuantity(item.id, -1);
+        });
 
         const quantity = document.createElement("strong");
         quantity.textContent = item.quantity;
 
         const plus = document.createElement("button");
+        plus.type = "button";
         plus.textContent = "+";
-        plus.setAttribute("aria-label", "Increase quantity");
-        plus.addEventListener("click", () => changeQuantity(item.id, 1));
+        plus.setAttribute("aria-label", "Increase quantity of " + item.name);
+
+        plus.addEventListener("click", () => {
+            changeQuantity(item.id, 1);
+        });
 
         controls.append(minus, quantity, plus);
         row.append(details, controls);
 
         reviewItems.appendChild(row);
-
     });
 
     const bill = getBill();
 
-    document.getElementById("foodTotal").textContent = "₹" + bill.subtotal;
-    document.getElementById("deliveryFee").textContent = "₹" + bill.delivery;
-    document.getElementById("platformFee").textContent = "₹" + bill.platform;
-    document.getElementById("taxAmount").textContent = "₹" + bill.tax;
-    document.getElementById("grandTotal").textContent = "₹" + bill.total;
+    document.getElementById("foodTotal").textContent = formatRupees(bill.subtotal);
+    document.getElementById("deliveryFee").textContent = formatRupees(bill.delivery);
+    document.getElementById("platformFee").textContent = formatRupees(bill.platform);
+    document.getElementById("taxAmount").textContent = formatRupees(bill.tax);
+    document.getElementById("grandTotal").textContent = formatRupees(bill.total);
 
     document.getElementById("reviewName").textContent =
-        document.getElementById("customerName").value;
+        document.getElementById("customerName").value.trim();
 
     document.getElementById("reviewPhone").textContent =
-        document.getElementById("customerPhone").value;
+        document.getElementById("customerPhone").value.trim();
 
     document.getElementById("reviewAddress").textContent =
-        document.getElementById("deliveryAddress").value;
+        document.getElementById("deliveryAddress").value.trim();
 
     document.getElementById("reviewType").textContent =
         "Address type: " + document.getElementById("addressType").value;
-
 }
 
 
@@ -1721,56 +2362,54 @@ function updateReview() {
 // PLACE DEMO ORDER
 // ======================================
 
-document.getElementById("placeOrder")
-.addEventListener("click", () => {
+document.getElementById("placeOrder").addEventListener("click", () => {
 
     if (!cart.length) {
-        alert("Your cart is empty.");
+        alert("Your cart is empty. Please add food first.");
         goToStep(1);
         return;
     }
 
     if (!validateAddress()) {
-        alert("Please verify your delivery details again.");
+        alert("Please verify your delivery details and map location again.");
         goToStep(2);
         return;
     }
 
     const bill = getBill();
 
-    const orderNumber =
-        "DGO" + Date.now().toString().slice(-8);
+    const orderNumber = "DGO" + Date.now().toString().slice(-8);
 
-    const totalItems = cart.reduce(
-        (sum, item) => sum + item.quantity,
-        0
-    );
+    const totalItems = cart.reduce((sum, item) => {
+        return sum + item.quantity;
+    }, 0);
 
     document.getElementById("orderId").textContent = orderNumber;
 
     document.getElementById("confirmName").textContent =
-        document.getElementById("customerName").value;
+        document.getElementById("customerName").value.trim();
+
+    document.getElementById("confirmPhone").textContent =
+        document.getElementById("customerPhone").value.trim();
 
     document.getElementById("confirmAddress").textContent =
-        document.getElementById("deliveryAddress").value;
+        document.getElementById("deliveryAddress").value.trim();
 
     document.getElementById("confirmItems").textContent =
-        totalItems + " items";
+        totalItems + (totalItems === 1 ? " item" : " items");
 
     document.getElementById("confirmTotal").textContent =
-        "₹" + bill.total;
+        formatRupees(bill.total);
 
     goToStep(4);
-
 });
 
 
 // ======================================
-// START NEW ORDER
+// START A NEW ORDER
 // ======================================
 
-document.getElementById("newOrder")
-.addEventListener("click", () => {
+document.getElementById("newOrder").addEventListener("click", () => {
 
     cart = [];
 
@@ -1781,30 +2420,34 @@ document.getElementById("newOrder")
     document.getElementById("deliveryAddress").value = "";
     document.getElementById("addressType").value = "";
 
-    locationFound = false;
-    geocodedAddress = "";
+    resetLocationConfirmation();
 
-    document.getElementById("addressConfirmed").style.display = "none";
-
-    document.getElementById("mapStatus").textContent =
-        "Search your address to preview it on the map.";
+    setMapStatus(
+        "Enter your address and select Find Address on Map. You can also use your current location."
+    );
 
     if (deliveryMarker && map) {
         map.removeLayer(deliveryMarker);
         deliveryMarker = null;
     }
 
-    goToStep(1);
+    document.getElementById("foodSearch").value = "";
 
+    selectedCategory = "All";
+
+    document.querySelectorAll(".category-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.category === "All");
+    });
+
+    goToStep(1);
 });
 
 
 // ======================================
-// INITIALIZE WEBSITE
+// INITIALIZE
 // ======================================
 
 loadRecipes();
-
 updateCartSummary();
 
 </script>

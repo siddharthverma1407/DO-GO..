@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,264 +7,274 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="Explore all four DO&GO services - Ride, Eat, Shop and Trip.">
+        content="Discover DO&GO — your premium destination for rides, food, shopping and travel. Four services, one platform.">
 
-    <title>DO&GO | Explore Services</title>
+    <meta name="theme-color" content="#09271d">
+
+    <title>DO&GO | Explore Our Services</title>
 
     <link rel="icon" type="image/png" href="Icon.png">
-
     <link rel="stylesheet" href="style.css">
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        /* =====================================
+           SERVICES PAGE — DO&GO
+           Premium Forest Green & Gold
+        ===================================== */
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --gold: #d9a779;
-            --gold-light: #f1d2ad;
-            --dark: #08080b;
-            --card: #151519;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--dark);
-            color: white;
+        body.services-page {
+            background: #f7f5ef;
             overflow-x: hidden;
-            min-height: 100vh;
-        }
-
-        /* BACKGROUND TEXTURE */
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-
-            background: repeating-linear-gradient(
-                to bottom,
-                #08080b 0px,
-                #08080b 5px,
-                #111115 6px,
-                #08080b 9px
-            );
         }
 
         /* HEADER */
 
-        header {
-            background: rgba(8,8,11,0.95);
-            backdrop-filter: blur(15px);
-
-            padding: 12px 5%;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-
-            border-bottom: 1px solid rgba(217,167,121,0.3);
-
-            position: sticky;
-            top: 0;
-            z-index: 100;
+        .services-header {
+            background: rgba(9, 39, 29, 0.97);
+            backdrop-filter: blur(14px);
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            text-decoration: none;
-            color: white;
+        .services-header .brand strong {
+            color: #e7d2a5;
         }
 
-        .brand img {
-            width: 68px;
-            height: 54px;
-            object-fit: contain;
+        .services-header nav a {
+            color: #f5f2e9;
         }
 
-        .brand strong {
-            font-size: 27px;
-            letter-spacing: 1px;
-            color: white;
+        .services-header nav a:hover {
+            color: #e7d2a5;
+            background: rgba(198, 166, 106, 0.13);
         }
 
-        nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-
-            padding: 10px 14px;
-            border-radius: 20px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--gold);
-            background: rgba(217,167,121,0.12);
-        }
-
-        .account-link {
+        .services-header .account-link {
             background: linear-gradient(
-                135deg,
-                #f1d2ad,
-                #d9a779
+                120deg,
+                #ead9ad,
+                #c6a66a
             );
-
-            color: #08080b !important;
-            border-radius: 25px;
+            color: #09271d !important;
+            border-radius: 30px;
         }
 
-        .account-link:hover {
-            background: var(--gold-light);
+        .services-header .account-link:hover {
+            background: #f1e3c2;
         }
 
-        .user-info {
-            color: var(--gold);
-            font-weight: bold;
-            padding: 10px;
+        .services-header .user-info {
+            color: #e7d2a5;
+            font-size: 13px;
         }
 
-        .logout-btn {
+        .services-header .logout-btn {
             background: transparent;
-            color: white;
-
-            border: 1px solid var(--gold);
-            border-radius: 20px;
-
-            padding: 10px 17px;
-            cursor: pointer;
+            color: #e7d2a5;
+            border: 1px solid #c6a66a;
+            border-radius: 30px;
+            padding: 9px 18px;
         }
 
-        .logout-btn:hover {
-            background: var(--gold);
-            color: black;
+        .services-header .logout-btn:hover {
+            background: #c6a66a;
+            color: #09271d;
         }
 
-        /* SERVICES SECTION */
+        /* MAIN WRAPPER */
 
-        .services-section {
+        .services-main {
+            max-width: none;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* HERO */
+
+        .services-hero {
             position: relative;
             isolation: isolate;
-            min-height: 85vh;
+            overflow: hidden;
 
-            padding: 85px 6% 100px;
+            min-height: 520px;
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
 
             text-align: center;
-            overflow: hidden;
+
+            padding: 85px 24px 100px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(198, 166, 106, 0.17),
+                    transparent 28%
+                ),
+                linear-gradient(
+                    130deg,
+                    #09271d,
+                    #123b2d 55%,
+                    #0a2c20
+                );
         }
 
-        /* GOLDEN CURVED LINE TOP */
+        .services-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
 
-        .services-section::before {
+            background:
+                linear-gradient(
+                    45deg,
+                    transparent 48%,
+                    rgba(255,255,255,0.025) 49%,
+                    transparent 50%
+                );
+            background-size: 55px 55px;
+        }
+
+        .services-hero::after {
             content: "";
             position: absolute;
 
-            width: 150%;
-            height: 100%;
+            width: 650px;
+            height: 650px;
 
-            top: -83%;
-            left: -25%;
+            right: -300px;
+            bottom: -510px;
 
+            border: 1px solid rgba(198,166,106,0.5);
             border-radius: 50%;
-            border-bottom: 4px solid var(--gold);
 
-            transform: rotate(-12deg);
+            box-shadow:
+                0 0 0 35px rgba(198,166,106,0.04),
+                0 0 0 70px rgba(198,166,106,0.025);
 
-            filter: drop-shadow(
-                0 0 7px rgba(217,167,121,.35)
-            );
-
-            z-index: -1;
             pointer-events: none;
         }
 
-        /* GOLDEN CURVED LINE BOTTOM */
-
-        .services-section::after {
-            content: "";
-            position: absolute;
-
-            width: 150%;
-            height: 100%;
-
-            bottom: -83%;
-            right: -25%;
-
-            border-radius: 50%;
-            border-top: 4px solid var(--gold);
-
-            transform: rotate(-12deg);
-
-            filter: drop-shadow(
-                0 0 7px rgba(217,167,121,.35)
-            );
-
-            z-index: -1;
-            pointer-events: none;
+        .services-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
         }
 
-        /* HEADING */
-
-        .heading-badge {
+        .services-eyebrow {
             display: inline-block;
 
-            padding: 10px 20px;
+            color: #e7d2a5;
+            border: 1px solid rgba(198,166,106,0.65);
 
-            border: 1px solid var(--gold);
+            padding: 10px 21px;
             border-radius: 30px;
 
-            color: var(--gold-light);
-
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 2px;
-
-            margin-bottom: 25px;
-        }
-
-        .services-heading {
-            font-size: clamp(38px, 5vw, 65px);
-
-            margin: 0 0 20px;
-
-            color: white;
+            font-size: 11px;
             font-weight: 800;
-            line-height: 1.15;
+            letter-spacing: 2.5px;
+
+            margin-bottom: 28px;
         }
 
-        .services-heading span {
-            color: var(--gold);
+        .services-hero h1 {
+            color: #ffffff;
+
+            font-size: clamp(40px, 6vw, 76px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.12;
+
+            margin-bottom: 24px;
         }
 
-        .services-description {
-            font-size: 17px;
+        .services-hero h1 span {
+            color: #d5b77d;
+        }
 
-            color: #c4c4c4;
-
-            margin: 0 auto 65px;
-
-            line-height: 1.8;
+        .services-hero p {
             max-width: 650px;
+            margin: auto;
+
+            color: #e0e8e1;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .services-hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+
+            margin-top: 32px;
+        }
+
+        .services-hero-actions .btn {
+            padding: 15px 29px;
+        }
+
+        .services-hero-actions .btn.secondary {
+            color: #ffffff;
+            border-color: #c6a66a;
+        }
+
+        .services-hero-actions .btn.secondary:hover {
+            color: #09271d;
+            background: #c6a66a;
+        }
+
+        /* SERVICES INTRO */
+
+        .services-content {
+            max-width: 1450px;
+            margin: auto;
+
+            padding: 75px 5% 90px;
+        }
+
+        .services-intro {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 48px;
+        }
+
+        .services-intro .small-heading {
+            color: #987744;
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+
+            margin-bottom: 13px;
+        }
+
+        .services-intro h2 {
+            color: #123b2d;
+
+            font-size: clamp(29px, 4vw, 43px);
+            line-height: 1.2;
+
+            margin-bottom: 15px;
+        }
+
+        .services-intro p {
+            color: #777d76;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+
+            background: #c6a66a;
+            border-radius: 5px;
+
+            margin: 20px auto 0;
         }
 
         /* SERVICE GRID */
@@ -272,26 +282,25 @@
         .service-grid {
             display: grid;
 
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
 
             gap: 22px;
-
-            max-width: 1450px;
-            margin: auto;
         }
 
         /* SERVICE CARD */
 
         .service-card {
             position: relative;
+            overflow: hidden;
 
-            background: rgba(21,21,25,0.92);
+            background: #ffffff;
 
-            border: 1px solid rgba(217,167,121,0.28);
+            border: 1px solid #e5e0d4;
+            border-radius: 19px;
 
-            border-radius: 22px;
+            min-height: 405px;
 
-            padding: 35px 23px;
+            padding: 32px 24px;
 
             display: flex;
             flex-direction: column;
@@ -299,13 +308,12 @@
 
             text-align: center;
 
-            min-height: 455px;
+            box-shadow: 0 10px 30px rgba(12,36,26,0.055);
 
-            overflow: hidden;
-
-            transition: 0.4s ease;
-
-            box-shadow: 0 10px 30px rgba(0,0,0,.3);
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
         }
 
         .service-card::before {
@@ -313,289 +321,353 @@
 
             position: absolute;
             top: 0;
-            left: -100%;
+            left: 0;
 
             width: 100%;
-            height: 100%;
+            height: 4px;
 
             background: linear-gradient(
-                110deg,
-                transparent,
-                rgba(217,167,121,0.08),
-                transparent
+                90deg,
+                #987744,
+                #e7d2a5,
+                #987744
             );
 
-            transition: 0.6s;
+            transform: scaleX(0);
+            transform-origin: left;
+
+            transition: 0.4s ease;
         }
 
         .service-card:hover::before {
-            left: 100%;
+            transform: scaleX(1);
         }
 
         .service-card:hover {
-            transform: translateY(-12px);
+            transform: translateY(-9px);
 
-            border-color: var(--gold);
+            border-color: #c6a66a;
 
             box-shadow:
-                0 15px 40px rgba(217,167,121,.15),
-                0 0 20px rgba(217,167,121,.08);
+                0 18px 40px rgba(12,36,26,0.12);
         }
 
-        /* SERVICE ICON */
+        /* CARD ICON */
 
         .service-icon {
-            width: 125px;
-            height: 125px;
-
-            border-radius: 50%;
-
-            background: linear-gradient(
-                135deg,
-                #f1d2ad,
-                #d9a779
-            );
+            width: 105px;
+            height: 105px;
 
             display: flex;
             align-items: center;
             justify-content: center;
 
-            font-size: 65px;
+            border-radius: 50%;
 
-            margin-bottom: 27px;
+            background: linear-gradient(
+                135deg,
+                #f1e7d1,
+                #dfc58e
+            );
 
-            box-shadow: 0 0 35px rgba(217,167,121,.18);
+            border: 1px solid rgba(152,119,68,0.25);
 
-            transition: 0.4s;
+            font-size: 51px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 8px 22px rgba(152,119,68,0.12);
+
+            transition: 0.35s ease;
         }
 
         .service-card:hover .service-icon {
-            transform: scale(1.1) rotate(-6deg);
-
-            box-shadow: 0 0 45px rgba(217,167,121,.4);
+            transform: scale(1.08) rotate(-5deg);
         }
 
-        /* SERVICE TITLE */
+        /* CARD TEXT */
+
+        .service-number {
+            color: #987744;
+
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
 
         .service-card h2 {
-            font-size: 25px;
+            color: #123b2d;
 
-            margin: 10px 0 20px;
+            font-size: 23px;
+            font-weight: 800;
 
-            color: var(--gold-light);
+            margin-bottom: 13px;
         }
 
         .service-card p {
-            font-size: 15px;
+            color: #777d76;
 
-            color: #c4c4c4;
-
+            font-size: 14px;
             line-height: 1.8;
 
-            margin: 0 0 30px;
+            margin-bottom: 25px;
 
             flex: 1;
         }
 
-        /* SERVICE BUTTON */
+        /* CARD BUTTON */
 
-        .service-card .btn {
-            display: block;
-
+        .service-card .service-btn {
             width: 100%;
 
-            padding: 15px 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 13px 15px;
 
             border-radius: 30px;
 
-            background: linear-gradient(
-                120deg,
-                #f1d2ad,
-                #d9a779,
-                #b77c4c
-            );
+            background: #123b2d;
+            color: #ffffff;
 
-            color: #08080b;
+            border: 1px solid #123b2d;
 
             text-decoration: none;
 
-            font-size: 15px;
-            font-weight: bold;
+            font-size: 13px;
+            font-weight: 700;
 
-            border: 1px solid #f1d2ad;
-
-            transition: 0.3s;
-
-            box-shadow: 0 5px 15px rgba(217,167,121,.12);
+            transition: 0.3s ease;
         }
 
-        .service-card .btn:hover {
-            transform: translateY(-4px);
+        .service-card .service-btn:hover {
+            background: #c6a66a;
+            border-color: #c6a66a;
+            color: #09271d;
 
-            background: #f1d2ad;
-
-            box-shadow: 0 8px 25px rgba(217,167,121,.3);
+            transform: translateY(-2px);
         }
 
-        /* BOTTOM MESSAGE */
+        /* BOTTOM FEATURE STRIP */
 
-        .bottom-message {
+        .services-promise {
             margin-top: 75px;
+
+            padding: 45px 25px;
+
+            background: linear-gradient(
+                120deg,
+                #09271d,
+                #164a36
+            );
+
+            border: 1px solid rgba(198,166,106,0.4);
+            border-radius: 20px;
+
             text-align: center;
         }
 
-        .bottom-message h2 {
-            color: white;
-            font-size: clamp(27px, 4vw, 42px);
-            margin-bottom: 15px;
+        .services-promise h2 {
+            color: #ffffff;
+
+            font-size: clamp(27px, 4vw, 40px);
+            margin-bottom: 13px;
         }
 
-        .bottom-message h2 span {
-            color: var(--gold);
+        .services-promise h2 span {
+            color: #d5b77d;
         }
 
-        .bottom-message p {
-            color: #aaa;
+        .services-promise p {
+            color: #dce4dd;
+            max-width: 650px;
+            margin: auto;
+
+            font-size: 14px;
             line-height: 1.8;
         }
 
         /* FOOTER */
 
-        footer {
-            background: #050507;
+        .services-footer {
+            margin-top: 0;
 
-            color: white;
+            background: #09271d;
+            color: #ffffff;
+
+            padding: 42px 20px;
 
             text-align: center;
 
-            padding: 40px 20px;
-
-            border-top: 1px solid rgba(217,167,121,.3);
+            border-top: 2px solid #987744;
         }
 
-        footer h2 {
-            color: var(--gold);
+        .services-footer h2 {
+            color: #e7d2a5;
+
+            font-size: 27px;
+            letter-spacing: 2px;
+
             margin-bottom: 12px;
         }
 
-        footer p {
-            color: #ccc;
-            line-height: 1.8;
+        .services-footer p {
+            color: #d6ddd7;
+            font-size: 14px;
             margin: 12px 0;
         }
 
-        footer a {
-            color: var(--gold-light);
-            text-decoration: none;
-            margin: 0 10px;
+        .services-footer .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+
+            margin: 20px 0;
         }
 
-        footer a:hover {
-            color: white;
+        .services-footer a {
+            color: #e7d2a5;
+
+            font-size: 13px;
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        .services-footer a:hover {
+            color: #ffffff;
+        }
+
+        .footer-copy {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.12);
         }
 
         /* TABLET */
 
-        @media(max-width: 1100px) {
-
+        @media (max-width: 1050px) {
             .service-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .service-card {
-                min-height: 420px;
-            }
-
-        }
-
-        /* MOBILE */
-
-        @media(max-width: 680px) {
-
-            header {
-                flex-direction: column;
-                padding: 12px;
-            }
-
-            nav {
-                justify-content: center;
-            }
-
-            nav a {
-                padding: 8px;
-                font-size: 13px;
-            }
-
-            .brand img {
-                width: 58px;
-                height: 46px;
-            }
-
-            .brand strong {
-                font-size: 24px;
-            }
-
-            .services-section {
-                padding: 65px 18px;
-            }
-
-            .services-heading {
-                font-size: 38px;
-            }
-
-            .services-description {
-                margin-bottom: 35px;
-                font-size: 15px;
-            }
-
-            .service-grid {
-                grid-template-columns: 1fr;
-                gap: 22px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
             .service-card {
                 min-height: 390px;
-                padding: 30px 22px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            .services-header {
+                flex-direction: column;
+                padding: 12px 14px;
+                gap: 10px;
+            }
+
+            .services-header nav {
+                justify-content: center;
+                gap: 4px;
+            }
+
+            .services-header nav a {
+                font-size: 11px;
+                padding: 8px 10px;
+            }
+
+            .services-hero {
+                min-height: 490px;
+                padding: 65px 20px;
+            }
+
+            .services-hero h1 {
+                font-size: clamp(36px, 10vw, 48px);
+            }
+
+            .services-hero p {
+                font-size: 14px;
+            }
+
+            .services-content {
+                padding: 55px 18px 65px;
+            }
+
+            .services-intro {
+                margin-bottom: 35px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .service-card {
+                min-height: 370px;
+                padding: 28px 22px;
             }
 
             .service-icon {
-                width: 110px;
-                height: 110px;
-                font-size: 58px;
+                width: 95px;
+                height: 95px;
+                font-size: 45px;
             }
 
-            .services-section::before {
-                width: 220%;
-                left: -60%;
+            .services-promise {
+                margin-top: 48px;
+                padding: 35px 20px;
             }
 
-            .services-section::after {
-                width: 220%;
-                right: -60%;
+            .services-footer .footer-links {
+                gap: 14px;
             }
-
-            .bottom-message {
-                margin-top: 50px;
-            }
-
         }
 
-    </style>
+        /* SMALL MOBILE */
 
+        @media (max-width: 380px) {
+            .services-header nav a {
+                font-size: 10px;
+                padding: 7px 8px;
+            }
+
+            .services-hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .services-hero-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            .service-card,
+            .service-icon,
+            .service-btn {
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
-<body>
+<body class="services-page">
 
-    <!-- HEADER -->
+    <!-- =================================
+         HEADER
+    ================================== -->
 
-    <header>
+    <header class="services-header">
 
         <a class="brand" href="index.html">
-
             <img src="Icon.png" alt="DO&GO Logo">
-
             <strong>DO&GO</strong>
-
         </a>
 
         <nav>
@@ -603,9 +675,7 @@
             <a href="signup.html"
                class="account-link"
                id="accountLink">
-
                 Create Account
-
             </a>
 
             <span id="userInfo"
@@ -617,13 +687,10 @@
                     class="logout-btn"
                     style="display:none"
                     type="button">
-
                 Logout
-
             </button>
 
             <a href="index.html">Home</a>
-
             <a href="about.html">About</a>
 
         </nav>
@@ -631,62 +698,110 @@
     </header>
 
 
-    <!-- SERVICES SECTION -->
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
 
-    <main>
+    <main class="services-main">
 
-        <section class="services-section">
+        <!-- HERO -->
 
-            <span class="heading-badge">
-                WELCOME TO DO&GO
-            </span>
+        <section class="services-hero">
 
-            <h1 class="services-heading">
+            <div class="services-hero-content">
 
-                EVERYTHING YOU NEED.<br>
+                <span class="services-eyebrow">
+                    WELCOME TO DO&GO
+                </span>
 
-                <span>ONE PLATFORM.</span>
+                <h1>
+                    EVERYTHING YOU NEED.<br>
+                    <span>ONE PLATFORM.</span>
+                </h1>
 
-            </h1>
+                <p>
+                    Four experiences. One destination.
 
-            <p class="services-description">
+                    Discover a smarter and simpler way to
+                    manage your everyday journeys, food,
+                    shopping and travel — all with DO&GO.
+                </p>
 
-                Four services. One platform.
-                Discover a simpler way to explore everyday life.
+                <div class="services-hero-actions">
 
-                Choose your experience and let DO&GO
-                make your everyday life easier.
+                    <a href="#explore-services" class="btn">
+                        Explore Our Services →
+                    </a>
 
-            </p>
+                    <a href="about.html" class="btn secondary">
+                        Discover Our Story
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICE COLLECTION -->
+
+        <section class="services-content"
+                 id="explore-services">
+
+            <div class="services-intro">
+
+                <div class="small-heading">
+                    THE DO&GO COLLECTION
+                </div>
+
+                <h2>
+                    Four Services.<br>
+                    Endless Possibilities.
+                </h2>
+
+                <p>
+                    Whether you're heading somewhere,
+                    deciding what to eat, looking for something
+                    special or planning your next adventure,
+                    there's a DO&GO experience waiting for you.
+                </p>
+
+                <div class="gold-line"></div>
+
+            </div>
 
 
             <!-- FOUR SERVICE CARDS -->
 
             <div class="service-grid">
 
-
                 <!-- GO RIDE -->
 
                 <article class="service-card">
 
-                    <div class="service-icon">
+                    <div class="service-icon"
+                         aria-hidden="true">
                         🚗
+                    </div>
+
+                    <div class="service-number">
+                        SERVICE 01
                     </div>
 
                     <h2>GO Ride</h2>
 
                     <p>
+                        Your journey, made simpler.
 
-                        Every journey starts somewhere.
-                        Enter your pickup and destination
-                        and explore your route.
-
+                        Explore ride options, enter your pickup
+                        and destination, and experience a
+                        convenient journey-planning interface.
                     </p>
 
-                    <a href="ride.html" class="btn">
-
-                        Explore GO Ride →
-
+                    <a href="ride.html"
+                       class="service-btn">
+                        Explore GO Ride <span>→</span>
                     </a>
 
                 </article>
@@ -696,23 +811,28 @@
 
                 <article class="service-card">
 
-                    <div class="service-icon">
-                        🍔
+                    <div class="service-icon"
+                         aria-hidden="true">
+                        🍽️
+                    </div>
+
+                    <div class="service-number">
+                        SERVICE 02
                     </div>
 
                     <h2>GO Eat</h2>
 
                     <p>
+                        Make every meal an experience.
 
-                        Discover food ideas, explore recipes
-                        and find inspiration for your next meal.
-
+                        Discover food inspiration, explore
+                        recipes and find ideas for your
+                        next delicious meal.
                     </p>
 
-                    <a href="eat.html" class="btn">
-
-                        Explore GO Eat →
-
+                    <a href="eat.html"
+                       class="service-btn">
+                        Explore GO Eat <span>→</span>
                     </a>
 
                 </article>
@@ -722,23 +842,28 @@
 
                 <article class="service-card">
 
-                    <div class="service-icon">
+                    <div class="service-icon"
+                         aria-hidden="true">
                         🛍️
+                    </div>
+
+                    <div class="service-number">
+                        SERVICE 03
                     </div>
 
                     <h2>GO Shop</h2>
 
                     <p>
+                        Discover things worth exploring.
 
-                        Explore products, discover essentials
-                        and browse your shopping catalogue.
-
+                        Browse products, explore shopping
+                        categories and find everyday
+                        essentials in one place.
                     </p>
 
-                    <a href="shop.html" class="btn">
-
-                        Explore GO Shop →
-
+                    <a href="shop.html"
+                       class="service-btn">
+                        Explore GO Shop <span>→</span>
                     </a>
 
                 </article>
@@ -748,59 +873,61 @@
 
                 <article class="service-card">
 
-                    <div class="service-icon">
+                    <div class="service-icon"
+                         aria-hidden="true">
                         ✈️
+                    </div>
+
+                    <div class="service-number">
+                        SERVICE 04
                     </div>
 
                     <h2>GO Trip</h2>
 
                     <p>
+                        Let your next adventure begin.
 
-                        Discover destinations, explore travel
-                        information and plan your next adventure.
-
+                        Discover destinations, explore
+                        travel inspiration and plan
+                        your next memorable trip.
                     </p>
 
-                    <a href="trip.html" class="btn">
-
-                        Explore GO Trip →
-
+                    <a href="trip.html"
+                       class="service-btn">
+                        Explore GO Trip <span>→</span>
                     </a>
 
                 </article>
-
 
             </div>
 
 
             <!-- BOTTOM MESSAGE -->
 
-            <div class="bottom-message">
+            <section class="services-promise">
 
                 <h2>
-
-                    YOUR WORLD.<br>
-
-                    <span>YOUR WAY.</span>
-
+                    YOUR WORLD. <span>YOUR WAY.</span>
                 </h2>
 
                 <p>
-
-                    One destination for all your everyday needs.
-
+                    From everyday journeys to extraordinary
+                    experiences, DO&GO brings your world
+                    closer together — one platform at a time.
                 </p>
 
-            </div>
+            </section>
 
         </section>
 
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- =================================
+         FOOTER
+    ================================== -->
 
-    <footer>
+    <footer class="services-footer">
 
         <h2>DO&GO</h2>
 
@@ -809,28 +936,29 @@
             Everything you need, all in one place.
         </p>
 
-        <div>
+        <div class="footer-links">
 
             <a href="index.html">Home</a>
-
             <a href="services.html">Services</a>
-
             <a href="about.html">About</a>
+            <a href="ride.html">GO Ride</a>
+            <a href="eat.html">GO Eat</a>
+            <a href="shop.html">GO Shop</a>
+            <a href="trip.html">GO Trip</a>
 
         </div>
 
-        <p>
-            © 2026 DO&GO. All Rights Reserved.
+        <p class="footer-copy">
+            © <span class="current-year">2026</span>
+            DO&GO. All Rights Reserved.
         </p>
 
     </footer>
 
 
-    <!-- EXISTING JAVASCRIPT -->
+    <!-- SHARED JAVASCRIPT -->
 
     <script src="common.js"></script>
 
 </body>
-
 </html>
-```

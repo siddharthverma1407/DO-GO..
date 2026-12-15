@@ -6,613 +6,1175 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<meta name="description" content="Order your favourite food with GO Eat by DO&GO.">
+
 <title>GO Eat | DO&GO</title>
 
 <link rel="icon" type="image/png" href="Icon.png">
-<link rel="stylesheet" href="style.css">
 
-<!-- Leaflet Map -->
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
+:root {
+    --yellow: #ffc21a;
+    --yellow-dark: #e5a900;
+    --black: #10131a;
+    --dark: #191d26;
+    --bg: #f7f6f2;
+    --white: #fff;
+    --gray: #777b84;
+    --border: #eae8e1;
+    --green: #168653;
+    --radius: 17px;
+}
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
+
+html { scroll-behavior: smooth; }
 
 body {
-    background: #f7f6f2;
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
 }
 
-/* COMMON */
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
 
-.eat-container {
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Outfit, sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.brand img {
+    width: 43px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.brand span { color: var(--yellow-dark); }
+
+nav {
+    display: flex;
+    gap: 23px;
+    align-items: center;
+}
+
+nav a {
+    color: #555;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+nav a:hover, nav a.active { color: #a77500; }
+
+.container {
     max-width: 1200px;
+    width: 92%;
     margin: auto;
-    padding: 25px 20px;
 }
 
-.eat-section {
-    margin: 35px 0;
+.hero {
+    margin-top: 28px;
+    min-height: 340px;
+    background: var(--black);
+    color: white;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
 }
 
-.eat-section h2 {
-    font-size: 26px;
+.hero-content { padding: 45px; }
+
+.hero-label {
+    display: inline-block;
+    color: var(--yellow);
+    background: rgba(255,194,26,.13);
+    border: 1px solid rgba(255,194,26,.3);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-family: Outfit, sans-serif;
+    font-size: clamp(42px, 6vw, 65px);
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.hero h1 span { color: var(--yellow); }
+
+.hero p {
+    color: #c7c8ce;
+    max-width: 440px;
+}
+
+.hero img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+.section { margin: 45px 0; }
+
+.eyebrow {
+    color: #a77500;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.section-title {
+    font-family: Outfit, sans-serif;
+    font-size: 29px;
+    margin-bottom: 7px;
+}
+
+.muted { color: var(--gray); font-size: 14px; }
+
+.btn {
+    border: none;
+    background: var(--yellow);
+    color: var(--black);
+    padding: 13px 21px;
+    border-radius: 10px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: var(--yellow-dark);
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover { background: #fff8e5; }
+
+.primary-layout {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin: 35px 0 60px;
+}
+
+/* PROGRESS */
+
+.progress-area { margin-bottom: 35px; }
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
     margin-bottom: 18px;
 }
 
-.muted-text {
-    color: #777;
+.progress-top h2 {
+    font-family: Outfit, sans-serif;
+    font-size: 23px;
 }
 
-/* HERO */
+.step-indicator {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    position: relative;
+    gap: 8px;
+}
 
-.eat-hero {
-    background: #111318;
-    color: white;
-    border-radius: 25px;
-    padding: 55px 35px;
+.step-indicator::before {
+    content: "";
+    position: absolute;
+    height: 3px;
+    background: #eee;
+    top: 18px;
+    left: 12%;
+    right: 12%;
+    z-index: 0;
+}
+
+.step {
     text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
-.eat-hero h1 {
-    color: #ffbf18;
-    font-size: 48px;
-    margin: 12px 0;
+.step-circle {
+    width: 38px;
+    height: 38px;
+    margin: auto;
+    border-radius: 50%;
+    background: #eee;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #777;
+    border: 3px solid white;
 }
 
-.eat-hero p {
-    font-size: 17px;
-    color: #eee;
+.step.active .step-circle,
+.step.completed .step-circle {
+    background: var(--yellow);
+    color: var(--black);
 }
 
-.eat-badge {
-    background: #ffbf18;
-    color: #111;
-    display: inline-block;
-    padding: 9px 18px;
-    border-radius: 25px;
-    font-weight: bold;
+.step-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #888;
+    margin-top: 7px;
 }
 
-/* SEARCH */
+.step.active .step-name,
+.step.completed .step-name { color: var(--black); }
+
+/* STEP CONTENT */
+
+.order-step { display: none; }
+.order-step.active { display: block; animation: appear .3s ease; }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-heading { margin-bottom: 23px; }
 
 .search-box {
     display: flex;
     gap: 10px;
-    margin: 25px auto;
-    max-width: 750px;
+    margin: 22px 0;
 }
 
-.search-box input {
-    flex: 1;
+.search-box input,
+.location-input,
+textarea {
+    width: 100%;
     min-width: 0;
-    padding: 15px;
+    padding: 14px;
     border: 1px solid #ddd;
-    border-radius: 12px;
-    font-size: 16px;
+    border-radius: 10px;
+    outline: none;
+    background: #fafafa;
 }
 
-.eat-btn {
-    background: #ffbf18;
-    color: #111;
-    border: none;
-    padding: 13px 20px;
-    border-radius: 12px;
-    font-weight: bold;
-    cursor: pointer;
+.search-box input:focus,
+.location-input:focus,
+textarea:focus {
+    border-color: var(--yellow-dark);
+    box-shadow: 0 0 0 3px rgba(255,194,26,.15);
 }
-
-.eat-btn:hover {
-    background: #e9a900;
-}
-
-/* CATEGORIES */
 
 .category-list {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     overflow-x: auto;
-    padding: 5px 0 15px;
+    padding: 5px 0 17px;
 }
 
 .category-btn {
-    border: 1px solid #ddd;
-    background: white;
-    padding: 12px 20px;
-    border-radius: 25px;
     white-space: nowrap;
-    cursor: pointer;
-    font-weight: bold;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.category-btn.active,
-.category-btn:hover {
-    background: #ffbf18;
-    border-color: #ffbf18;
+.category-btn.active {
+    background: var(--yellow);
+    border-color: var(--yellow);
 }
-
-/* FOOD GRID */
 
 .food-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
 }
 
 .food-card {
-    background: white;
-    border: 1px solid #e9e5dc;
-    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,.04);
-    transition: .2s;
+    transition: .25s;
 }
 
 .food-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 22px rgba(0,0,0,.09);
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
 }
 
-.food-card img {
+.food-image {
+    height: 185px;
+    position: relative;
+    background: #eee;
+}
+
+.food-image img {
     width: 100%;
-    height: 190px;
+    height: 100%;
     object-fit: cover;
 }
 
-.food-content {
-    padding: 17px;
+.food-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
 }
 
+.food-content { padding: 16px; }
+
 .food-content h3 {
-    margin: 8px 0;
-    font-size: 19px;
+    font-family: Outfit, sans-serif;
+    font-size: 18px;
+    line-height: 1.3;
 }
 
 .food-meta {
-    color: #777;
-    font-size: 13px;
-    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--gray);
+    margin: 8px 0;
+}
+
+.food-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 14px;
 }
 
 .food-price {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 12px 0;
+    font-family: Outfit, sans-serif;
+    font-size: 21px;
+    font-weight: 800;
 }
 
-.food-actions {
+.add-btn {
+    background: #fff2c9;
+    border: 1px solid #f1d98f;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.add-btn:hover { background: var(--yellow); }
+
+.selection-bar {
+    background: #fff9e8;
+    border: 1px solid #f3dfaa;
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-top: 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
-.food-actions button {
-    flex: 1;
+.status {
+    text-align: center;
+    padding: 20px;
+    color: var(--gray);
+    font-size: 14px;
 }
 
-/* DELIVERY LOCATION */
+/* ADDRESS */
 
-.location-panel,
-.cart-panel,
-.checkout-panel {
-    background: white;
-    border: 1px solid #e9e5dc;
-    border-radius: 18px;
-    padding: 24px;
-    margin-top: 20px;
+.address-card {
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
 }
 
-.location-panel input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    margin: 12px 0;
-    font-size: 15px;
+.form-group { margin-bottom: 17px; }
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
 }
 
 #deliveryMap {
     width: 100%;
     height: 300px;
-    border-radius: 14px;
+    border-radius: 12px;
     margin-top: 18px;
     z-index: 1;
 }
 
-/* CART */
+.map-status {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 10px;
+}
 
-.cart-row {
+.address-confirmed {
+    display: none;
+    background: #e8f7ed;
+    color: #147b43;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* REVIEW */
+
+.review-layout {
+    display: grid;
+    grid-template-columns: 1.3fr .8fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.review-card,
+.bill-box {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.review-card h3,
+.bill-box h3 {
+    font-family: Outfit, sans-serif;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.review-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    padding: 14px 0;
     border-bottom: 1px solid #eee;
-    padding: 15px 0;
 }
 
-.cart-row h4 {
-    margin: 0 0 5px;
+.review-item h4 { font-size: 14px; }
+
+.review-item p {
+    font-size: 12px;
+    color: var(--gray);
 }
 
 .quantity-controls {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
 }
 
 .quantity-controls button {
-    width: 30px;
-    height: 30px;
     border: none;
+    background: #fff1c5;
+    width: 29px;
+    height: 29px;
     border-radius: 7px;
-    background: #ffbf18;
-    cursor: pointer;
-    font-weight: bold;
+    font-weight: 800;
 }
+
+.quantity-controls button:hover { background: var(--yellow); }
+
+.bill-box { background: #faf9f6; }
 
 .bill-row {
     display: flex;
     justify-content: space-between;
-    margin: 12px 0;
+    gap: 10px;
+    font-size: 13px;
+    margin: 14px 0;
 }
 
 .bill-total {
-    font-size: 21px;
-    font-weight: bold;
     border-top: 1px solid #ddd;
-    padding-top: 15px;
+    padding-top: 16px;
+    font-size: 19px;
+    font-weight: 800;
 }
 
-/* CHECKOUT */
-
-.checkout-btn {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    background: #ffbf18;
-    color: #111;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-.checkout-btn:hover {
-    background: #e8a900;
-}
-
-.status-message {
+.delivery-summary {
+    background: #f7f6f2;
+    border-radius: 10px;
     padding: 15px;
-    color: #555;
-    text-align: center;
+    margin-top: 17px;
+    font-size: 13px;
 }
 
-.empty-cart {
-    color: #777;
-    padding: 15px 0;
+.delivery-summary strong { display: block; margin-bottom: 5px; }
+
+/* STEP BUTTONS */
+
+.step-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    margin-top: 30px;
 }
+
+.step-actions .btn { min-width: 140px; }
+
+/* CONFIRMATION */
+
+.confirmation {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.success-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #e5f7eb;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 43px;
+    margin: 0 auto 22px;
+}
+
+.confirmation h2 {
+    font-family: Outfit, sans-serif;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.confirmation p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.confirmation-details {
+    max-width: 500px;
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 14px;
+    margin: 25px auto;
+    text-align: left;
+    font-size: 14px;
+}
+
+.confirmation-details p { margin: 7px 0; }
 
 .demo-note {
+    color: var(--gray);
+    font-size: 11px;
+    margin-top: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--black);
+    color: white;
+    padding: 45px 5% 22px;
+    margin-top: 70px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+}
+
+footer h2 {
+    font-family: Outfit, sans-serif;
+    font-size: 30px;
+}
+
+footer h2 span { color: var(--yellow); }
+
+footer h3 { font-size: 15px; margin-bottom: 12px; }
+
+footer p, footer a {
+    color: #aeb1ba;
     font-size: 13px;
-    color: #888;
-    line-height: 1.6;
+}
+
+footer a { display: block; margin: 8px 0; }
+footer a:hover { color: var(--yellow); }
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid #30333b;
+    text-align: center;
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 850px) {
-    .food-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+@media(max-width: 900px) {
+    .food-grid { grid-template-columns: repeat(2,1fr); }
+    .review-layout { grid-template-columns: 1fr; }
 }
 
-@media(max-width: 550px) {
-
-    .food-grid {
-        grid-template-columns: 1fr;
+@media(max-width: 700px) {
+    header { flex-wrap: wrap; }
+    nav {
+        width: 100%;
+        overflow-x: auto;
+        gap: 19px;
+        padding: 5px 0;
     }
-
-    .eat-hero {
-        padding: 35px 18px;
-    }
-
-    .eat-hero h1 {
-        font-size: 34px;
-    }
-
-    .search-box {
-        flex-direction: column;
-    }
-
-    .cart-row {
-        flex-wrap: wrap;
-    }
-
+    nav a { white-space: nowrap; font-size: 12px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 30px; }
+    .hero img { height: 230px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .footer-inner > div:first-child { grid-column: 1/-1; }
 }
 
+@media(max-width: 520px) {
+    .container { width: 94%; }
+    .primary-layout { padding: 17px; }
+    .food-grid { grid-template-columns: 1fr; }
+    .search-box { flex-direction: column; }
+    .search-box button { width: 100%; }
+    .step-name { font-size: 10px; }
+    .step-indicator { gap: 2px; }
+    .progress-top h2 { font-size: 19px; }
+    .step-actions .btn { min-width: 0; flex: 1; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-inner > div:first-child { grid-column: auto; }
+    .hero h1 { font-size: 44px; }
+}
 </style>
-
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
+    <a href="index.html" class="brand">
+        <img src="Icon.png" alt="DO&GO logo">
+        <strong>DO<span>&</span>GO</strong>
+    </a>
 
-<a class="brand" href="index.html">
-    <img src="Icon.png" alt="DO&GO symbol">
-    <strong>DO&GO</strong>
-</a>
-
-<nav aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="ride.html">GO Ride</a>
-    <a href="eat.html">GO Eat</a>
-    <a href="shop.html">GO Shop</a>
-    <a href="trip.html">GO Trip</a>
-    <a href="about.html">About</a>
-</nav>
-
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="ride.html">GO Ride</a>
+        <a href="eat.html" class="active">GO Eat</a>
+        <a href="shop.html">GO Shop</a>
+        <a href="trip.html">GO Trip</a>
+        <a href="about.html">About</a>
+    </nav>
 </header>
 
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">FRESH FOOD. HAPPY MOMENTS.</span>
+            <h1>Good Food.<br><span>Good Mood.</span></h1>
+            <p>
+                Discover delicious meals, explore exciting cuisines
+                and bring your favourite flavours to your table.
+            </p>
+        </div>
+
+        <img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1000"
+            alt="Fresh healthy food">
+    </section>
+
+    <!-- ORDER PROCESS -->
 
-<main class="eat-container">
-
-<!-- HERO -->
-
-<section class="eat-hero">
-
-    <span class="eat-badge">
-        FRESH FOOD. FAST DELIVERY.
-    </span>
-
-    <h1>GO Eat</h1>
-
-    <p>
-        Discover delicious food, explore recipes
-        and order your favourite meals.
-    </p>
-
-    <p>
-        Your favourite food, all in one place.
-    </p>
-
-</section>
-
-
-<!-- SEARCH -->
-
-<section class="eat-section">
-
-<h2>What are you craving today?</h2>
-
-<form id="foodForm" class="search-box">
-
-    <input
-        type="search"
-        id="foodSearch"
-        placeholder="Search pizza, pasta, biryani..."
-    >
-
-    <button class="eat-btn" type="submit">
-        Search Food
-    </button>
-
-</form>
-
-</section>
-
-
-<!-- CATEGORIES -->
-
-<section class="eat-section">
-
-<h2>Explore Categories</h2>
-
-<div class="category-list">
-
-    <button class="category-btn active"
-    data-category="All">🍽️ All</button>
-
-    <button class="category-btn"
-    data-category="Indian">🍛 Indian</button>
-
-    <button class="category-btn"
-    data-category="Italian">🍕 Italian</button>
-
-    <button class="category-btn"
-    data-category="Asian">🍜 Asian</button>
-
-    <button class="category-btn"
-    data-category="Mexican">🌮 Mexican</button>
-
-    <button class="category-btn"
-    data-category="Dessert">🍰 Dessert</button>
-
-</div>
-
-</section>
-
-
-<!-- FOOD ITEMS -->
-
-<section class="eat-section">
-
-<h2>Popular Food & Recipes</h2>
-
-<p class="muted-text">
-Discover popular dishes and add your favourites to your cart.
-</p>
-
-<div id="foodStatus" class="status-message">
-    Loading delicious food...
-</div>
-
-<div id="recipes" class="food-grid"></div>
-
-</section>
-
-
-<!-- DELIVERY LOCATION -->
-
-<section class="eat-section">
-
-<div class="location-panel">
-
-<h2>📍 Delivery Location</h2>
-
-<p class="muted-text">
-Enter your delivery address to preview your location on the map.
-</p>
-
-<form id="locationForm">
-
-    <input
-        type="text"
-        id="deliveryAddress"
-        placeholder="Enter your address, city or area"
-        required
-    >
-
-    <button class="eat-btn" type="submit">
-        Find My Location
-    </button>
-
-</form>
-
-<div id="mapStatus" class="demo-note">
-    Search your delivery address to see it on the map.
-</div>
-
-<div id="deliveryMap"></div>
-
-</div>
-
-</section>
-
-
-<!-- CART -->
-
-<section class="eat-section">
-
-<div class="cart-panel">
-
-<h2>🛒 Your Shopping Cart</h2>
-
-<div id="cartItems">
-
-    <p class="empty-cart">
-        Your cart is empty. Add some delicious food!
-    </p>
-
-</div>
-
-
-<!-- BILL -->
-
-<div class="checkout-panel">
-
-<h3>Bill Details</h3>
-
-<div class="bill-row">
-    <span>Food Total</span>
-    <strong id="foodTotal">₹0</strong>
-</div>
-
-<div class="bill-row">
-    <span>Delivery Fee</span>
-    <strong id="deliveryFee">₹0</strong>
-</div>
-
-<div class="bill-row">
-    <span>Platform Fee</span>
-    <strong id="platformFee">₹0</strong>
-</div>
-
-<div class="bill-row">
-    <span>Estimated Tax (Demo)</span>
-    <strong id="taxAmount">₹0</strong>
-</div>
-
-<div class="bill-row bill-total">
-    <span>Grand Total</span>
-    <strong id="grandTotal">₹0</strong>
-</div>
-
-<p class="demo-note">
-    Prices and charges are sample estimates for this demo.
-    Actual restaurant prices, delivery fees and taxes may differ.
-</p>
-
-<button class="checkout-btn" id="checkoutBtn">
-    Proceed to Checkout →
-</button>
-
-<div id="orderStatus" class="status-message"></div>
-
-</div>
-
-</div>
-
-</section>
-
+    <section class="primary-layout">
+
+        <div class="progress-area">
+            <div class="progress-top">
+                <div>
+                    <p class="eyebrow">YOUR ORDER JOURNEY</p>
+                    <h2 id="stepTitle">Choose Your Food</h2>
+                </div>
+                <span class="muted" id="stepCount">Step 1 of 4</span>
+            </div>
+
+            <div class="step-indicator">
+
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-name">Food</div>
+                </div>
+
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-name">Address</div>
+                </div>
+
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-name">Review</div>
+                </div>
+
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-name">Complete</div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- STEP 1: FOOD -->
+
+        <section class="order-step active" id="step1">
+
+            <div class="step-heading">
+                <p class="eyebrow">STEP 01 / SELECT YOUR MEAL</p>
+                <h2 class="section-title">What would you like to eat?</h2>
+                <p class="muted">Explore our menu and add your favourite dishes.</p>
+            </div>
+
+            <form id="foodForm" class="search-box">
+                <input
+                    type="search"
+                    id="foodSearch"
+                    placeholder="Search pizza, pasta, biryani..."
+                    aria-label="Search food">
+
+                <button class="btn" type="submit">Search Food →</button>
+            </form>
+
+            <div class="category-list">
+                <button class="category-btn active" data-category="All">🍽️ All Food</button>
+                <button class="category-btn" data-category="Indian">🍛 Indian</button>
+                <button class="category-btn" data-category="Italian">🍕 Italian</button>
+                <button class="category-btn" data-category="Asian">🍜 Asian</button>
+                <button class="category-btn" data-category="American">🍔 American</button>
+                <button class="category-btn" data-category="Dessert">🍰 Dessert</button>
+            </div>
+
+            <div id="foodStatus" class="status">Loading delicious food...</div>
+
+            <div id="recipes" class="food-grid"></div>
+
+            <div class="selection-bar">
+                <div>
+                    <strong id="selectedCount">0 items selected</strong>
+                    <p class="muted" id="selectedSubtotal">Cart total: ₹0</p>
+                </div>
+                <button class="btn" id="foodContinue">
+                    Continue to Address →
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- STEP 2: ADDRESS -->
+
+        <section class="order-step" id="step2">
+
+            <div class="step-heading">
+                <p class="eyebrow">STEP 02 / DELIVERY DETAILS</p>
+                <h2 class="section-title">Where should we deliver?</h2>
+                <p class="muted">
+                    Provide your delivery details so we can identify your location.
+                </p>
+            </div>
+
+            <div class="address-card">
+
+                <form id="locationForm">
+
+                    <div class="form-group">
+                        <label for="customerName">Full Name</label>
+                        <input
+                            class="location-input"
+                            id="customerName"
+                            type="text"
+                            placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Mobile Number</label>
+                        <input
+                            class="location-input"
+                            id="customerPhone"
+                            type="tel"
+                            placeholder="10-digit mobile number"
+                            pattern="[6-9][0-9]{9}"
+                            maxlength="10"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryAddress">Complete Delivery Address</label>
+                        <textarea
+                            id="deliveryAddress"
+                            placeholder="House/Flat number, street, area, landmark and city"
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="addressType">Address Type</label>
+                        <select class="location-input" id="addressType" required>
+                            <option value="">Select address type</option>
+                            <option value="Home">Home</option>
+                            <option value="Work">Work</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn" id="findLocation">
+                        Find Address on Map →
+                    </button>
+
+                </form>
+
+                <p class="map-status" id="mapStatus">
+                    Search your address to preview it on the map.
+                </p>
+
+                <div id="deliveryMap"></div>
+
+                <div class="address-confirmed" id="addressConfirmed">
+                    ✓ Your delivery address has been confirmed.
+                </div>
+
+            </div>
+
+            <div class="step-actions">
+                <button class="btn btn-outline" onclick="goToStep(1)">
+                    ← Back to Food
+                </button>
+
+                <button class="btn" id="addressContinue">
+                    Continue to Review →
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- STEP 3: REVIEW -->
+
+        <section class="order-step" id="step3">
+
+            <div class="step-heading">
+                <p class="eyebrow">STEP 03 / ORDER SUMMARY</p>
+                <h2 class="section-title">Review your order</h2>
+                <p class="muted">
+                    Check your items, delivery details and estimated bill.
+                </p>
+            </div>
+
+            <div class="review-layout">
+
+                <div class="review-card">
+                    <h3>Your Selected Items</h3>
+                    <div id="reviewItems"></div>
+
+                    <div class="delivery-summary">
+                        <strong>📍 Delivery Details</strong>
+                        <p id="reviewName"></p>
+                        <p id="reviewPhone"></p>
+                        <p id="reviewAddress"></p>
+                        <p id="reviewType"></p>
+                        <button
+                            class="btn btn-outline"
+                            style="margin-top:12px;padding:8px 12px;font-size:12px"
+                            onclick="goToStep(2)">
+                            Edit Address
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bill-box">
+                    <h3>Bill Details</h3>
+
+                    <div class="bill-row">
+                        <span>Food Total</span>
+                        <strong id="foodTotal">₹0</strong>
+                    </div>
+
+                    <div class="bill-row">
+                        <span>Delivery Fee</span>
+                        <strong id="deliveryFee">₹0</strong>
+                    </div>
+
+                    <div class="bill-row">
+                        <span>Platform Fee</span>
+                        <strong id="platformFee">₹0</strong>
+                    </div>
+
+                    <div class="bill-row">
+                        <span>Estimated Tax (5%)</span>
+                        <strong id="taxAmount">₹0</strong>
+                    </div>
+
+                    <div class="bill-row bill-total">
+                        <span>Grand Total</span>
+                        <strong id="grandTotal">₹0</strong>
+                    </div>
+
+                    <p class="demo-note">
+                        Sample pricing for demonstration purposes only.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="step-actions">
+                <button class="btn btn-outline" onclick="goToStep(2)">
+                    ← Back to Address
+                </button>
+
+                <button class="btn" id="placeOrder">
+                    Place Demo Order →
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- STEP 4: CONFIRMATION -->
+
+        <section class="order-step" id="step4">
+
+            <div class="confirmation">
+
+                <div class="success-icon">✓</div>
+
+                <p class="eyebrow">ORDER CONFIRMED</p>
+
+                <h2>Your order is placed!</h2>
+
+                <p>
+                    Thank you for choosing GO Eat.
+                    Your demo order has been successfully created.
+                </p>
+
+                <div class="confirmation-details">
+                    <p><strong>Order ID:</strong> <span id="orderId"></span></p>
+                    <p><strong>Customer:</strong> <span id="confirmName"></span></p>
+                    <p><strong>Delivery Address:</strong> <span id="confirmAddress"></span></p>
+                    <p><strong>Items:</strong> <span id="confirmItems"></span></p>
+                    <p><strong>Total:</strong> <span id="confirmTotal"></span></p>
+                </div>
+
+                <p class="demo-note">
+                    This is a demonstration website. No actual restaurant
+                    order, delivery or payment has been processed.
+                </p>
+
+                <button class="btn" id="newOrder" style="margin-top:25px">
+                    Start a New Order →
+                </button>
+
+            </div>
+
+        </section>
+
+    </section>
 
 </main>
 
 
-<!-- FOOTER -->
-
 <footer>
+    <div class="footer-inner">
 
-<h2>DO&GO</h2>
+        <div>
+            <h2>DO<span>&</span>GO</h2>
+            <p style="margin-top:12px;max-width:300px">
+                Your everything app. Ride, eat, shop and travel
+                with one connected platform.
+            </p>
+        </div>
 
-<p>YOUR EVERYTHING APP</p>
+        <div>
+            <h3>Explore DO&GO</h3>
+            <a href="index.html">Home</a>
+            <a href="ride.html">GO Ride</a>
+            <a href="eat.html">GO Eat</a>
+            <a href="shop.html">GO Shop</a>
+            <a href="trip.html">GO Trip</a>
+        </div>
 
-<p>
-<a href="about.html">About</a> ·
-<a href="about.html#contact">Contact</a> ·
-Privacy · Terms
-</p>
+        <div>
+            <h3>Company</h3>
+            <a href="about.html">About Us</a>
+            <a href="about.html#contact">Contact</a>
+            <a href="about.html">Privacy Policy</a>
+            <a href="about.html">Terms & Conditions</a>
+        </div>
 
-<p>© 2026 DO&GO. All rights reserved.</p>
+    </div>
 
+    <div class="footer-bottom">
+        <p>© 2026 DO&GO. All rights reserved.</p>
+    </div>
 </footer>
 
 
-<!-- SCRIPTS -->
-
 <script src="common.js"></script>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 
 <script>
 
-// ===================================
-// GO EAT FOOD SYSTEM
-// ===================================
-
-const recipeBox = document.getElementById("recipes");
-const foodStatus = document.getElementById("foodStatus");
+// ======================================
+// GLOBAL VARIABLES
+// ======================================
 
 let allRecipes = [];
 let selectedCategory = "All";
 let cart = [];
+let currentStep = 1;
+
+let map = null;
+let deliveryMarker = null;
+let mapInitialized = false;
+let locationFound = false;
+let geocodedAddress = "";
+
+const recipeBox = document.getElementById("recipes");
+const foodStatus = document.getElementById("foodStatus");
+
+const stepTitles = {
+    1: "Choose Your Food",
+    2: "Delivery Address",
+    3: "Review Your Order",
+    4: "Order Confirmation"
+};
 
 
-// SAMPLE PRICE ESTIMATES
+// ======================================
+// STEP NAVIGATION
+// ======================================
+
+function goToStep(step) {
+
+    if (step < 1 || step > 4) return;
+
+    if (step === 2 && cart.length === 0) {
+        alert("Please select at least one food item first.");
+        return;
+    }
+
+    if (step === 3 && !validateAddress()) {
+        alert("Please complete and confirm your delivery address.");
+        return;
+    }
+
+    if (step === 3) {
+        updateReview();
+    }
+
+    currentStep = step;
+
+    document.querySelectorAll(".order-step").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById("step" + step).classList.add("active");
+
+    document.querySelectorAll(".step").forEach(indicator => {
+
+        const number = Number(indicator.dataset.step);
+
+        indicator.classList.toggle("active", number === step);
+        indicator.classList.toggle("completed", number < step);
+
+        const circle = indicator.querySelector(".step-circle");
+
+        circle.textContent = number < step ? "✓" : number;
+
+    });
+
+    document.getElementById("stepTitle").textContent =
+        stepTitles[step];
+
+    document.getElementById("stepCount").textContent =
+        "Step " + step + " of 4";
+
+    if (step === 2) {
+        initializeMap();
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+}
+
+
+// ======================================
+// FOOD PRICES
+// ======================================
 
 function getPrice(recipe) {
     return 99 + ((recipe.id * 37) % 250);
 }
 
 
+// ======================================
 // LOAD FOOD
+// ======================================
 
 async function loadRecipes(query = "") {
 
@@ -638,19 +1200,18 @@ async function loadRecipes(query = "") {
 
         displayRecipes();
 
-    }
-
-    catch(error) {
+    } catch (error) {
 
         foodStatus.textContent =
-            "Unable to load food. Please check your internet connection.";
+            "Unable to load food. Please check your internet connection and try again.";
 
     }
-
 }
 
 
+// ======================================
 // DISPLAY FOOD
+// ======================================
 
 function displayRecipes() {
 
@@ -660,84 +1221,98 @@ function displayRecipes() {
 
     if (selectedCategory !== "All") {
 
-        filtered = filtered.filter(recipe =>
-            recipe.cuisine &&
-            recipe.cuisine.toLowerCase().includes(
-                selectedCategory.toLowerCase()
-            )
-        );
+        filtered = filtered.filter(recipe => {
+
+            const cuisine = (recipe.cuisine || "").toLowerCase();
+            const tags = (recipe.tags || []).join(" ").toLowerCase();
+            const name = (recipe.name || "").toLowerCase();
+
+            if (selectedCategory === "Dessert") {
+
+                return tags.includes("dessert") ||
+                    tags.includes("sweet") ||
+                    name.includes("cake") ||
+                    name.includes("cookie") ||
+                    name.includes("pudding") ||
+                    name.includes("ice cream");
+
+            }
+
+            return cuisine.includes(selectedCategory.toLowerCase()) ||
+                tags.includes(selectedCategory.toLowerCase());
+
+        });
 
     }
 
     if (!filtered.length) {
-
         foodStatus.textContent =
-            "No matching dishes found. Try another category or search.";
-
+            "No matching food found. Try another category.";
         return;
-
     }
 
-    foodStatus.textContent =
-        filtered.length + " food ideas found.";
+    foodStatus.textContent = filtered.length + " dishes available.";
 
     filtered.forEach(recipe => {
 
         const card = document.createElement("article");
-
         card.className = "food-card";
 
-        const img = document.createElement("img");
+        const imageBox = document.createElement("div");
+        imageBox.className = "food-image";
 
+        const img = document.createElement("img");
         img.src = recipe.image;
         img.alt = recipe.name;
         img.loading = "lazy";
 
-        const content = document.createElement("div");
+        img.onerror = function() {
+            this.src = "https://placehold.co/600x400?text=Food";
+        };
 
+        const tag = document.createElement("span");
+        tag.className = "food-tag";
+        tag.textContent = recipe.cuisine || "Popular Recipe";
+
+        imageBox.append(img, tag);
+
+        const content = document.createElement("div");
         content.className = "food-content";
 
         const title = document.createElement("h3");
-
         title.textContent = recipe.name;
 
         const meta = document.createElement("p");
-
         meta.className = "food-meta";
-
         meta.textContent =
-            (recipe.cuisine || "Recipe") +
-            " · " +
             (recipe.difficulty || "Easy") +
             " · " +
             (recipe.prepTimeMinutes || 0) +
             " min prep";
 
+        const bottom = document.createElement("div");
+        bottom.className = "food-bottom";
+
         const price = document.createElement("div");
-
         price.className = "food-price";
-
         price.textContent = "₹" + getPrice(recipe);
 
-        const actions = document.createElement("div");
-
-        actions.className = "food-actions";
-
         const addButton = document.createElement("button");
-
-        addButton.className = "eat-btn";
-
-        addButton.textContent = "Add to Cart +";
+        addButton.className = "add-btn";
+        addButton.textContent = "Add +";
 
         addButton.addEventListener("click", () => {
             addToCart(recipe);
+            addButton.textContent = "Added ✓";
+
+            setTimeout(() => {
+                addButton.textContent = "Add +";
+            }, 800);
         });
 
-        actions.appendChild(addButton);
-
-        content.append(title, meta, price, actions);
-
-        card.append(img, content);
+        bottom.append(price, addButton);
+        content.append(title, meta, bottom);
+        card.append(imageBox, content);
 
         recipeBox.appendChild(card);
 
@@ -746,7 +1321,9 @@ function displayRecipes() {
 }
 
 
-// SEARCH
+// ======================================
+// SEARCH FOOD
+// ======================================
 
 document.getElementById("foodForm")
 .addEventListener("submit", event => {
@@ -755,29 +1332,28 @@ document.getElementById("foodForm")
 
     selectedCategory = "All";
 
-    document.querySelectorAll(".category-btn")
-    .forEach(btn => btn.classList.remove("active"));
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.category === "All");
+    });
 
-    document.querySelector('[data-category="All"]')
-    .classList.add("active");
-
-    const query =
-        document.getElementById("foodSearch").value.trim();
+    const query = document.getElementById("foodSearch").value.trim();
 
     loadRecipes(query);
 
 });
 
 
+// ======================================
 // CATEGORY FILTER
+// ======================================
 
-document.querySelectorAll(".category-btn")
-.forEach(button => {
+document.querySelectorAll(".category-btn").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        document.querySelectorAll(".category-btn")
-        .forEach(btn => btn.classList.remove("active"));
+        document.querySelectorAll(".category-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
 
         button.classList.add("active");
 
@@ -790,32 +1366,26 @@ document.querySelectorAll(".category-btn")
 });
 
 
-// ===================================
-// CART SYSTEM
-// ===================================
+// ======================================
+// CART FUNCTIONS
+// ======================================
 
 function addToCart(recipe) {
 
     const existing = cart.find(item => item.id === recipe.id);
 
     if (existing) {
-
         existing.quantity++;
-
-    }
-
-    else {
-
+    } else {
         cart.push({
             id: recipe.id,
             name: recipe.name,
             price: getPrice(recipe),
             quantity: 1
         });
-
     }
 
-    updateCart();
+    updateCartSummary();
 
 }
 
@@ -829,88 +1399,20 @@ function changeQuantity(id, amount) {
     item.quantity += amount;
 
     if (item.quantity <= 0) {
-
         cart = cart.filter(item => item.id !== id);
-
     }
 
-    updateCart();
+    updateCartSummary();
+    updateReview();
 
 }
 
 
-// UPDATE CART AND BILL
+// ======================================
+// CART TOTALS
+// ======================================
 
-function updateCart() {
-
-    const cartBox = document.getElementById("cartItems");
-
-    cartBox.innerHTML = "";
-
-    if (!cart.length) {
-
-        cartBox.innerHTML =
-            '<p class="empty-cart">Your cart is empty. Add some delicious food!</p>';
-
-    }
-
-    cart.forEach(item => {
-
-        const row = document.createElement("div");
-
-        row.className = "cart-row";
-
-        const details = document.createElement("div");
-
-        const title = document.createElement("h4");
-
-        title.textContent = item.name;
-
-        const price = document.createElement("span");
-
-        price.textContent =
-            "₹" + item.price + " × " + item.quantity;
-
-        details.append(title, price);
-
-        const controls = document.createElement("div");
-
-        controls.className = "quantity-controls";
-
-        const minus = document.createElement("button");
-
-        minus.textContent = "−";
-
-        minus.setAttribute("aria-label", "Decrease quantity");
-
-        minus.addEventListener("click", () =>
-            changeQuantity(item.id, -1)
-        );
-
-        const quantity = document.createElement("strong");
-
-        quantity.textContent = item.quantity;
-
-        const plus = document.createElement("button");
-
-        plus.textContent = "+";
-
-        plus.setAttribute("aria-label", "Increase quantity");
-
-        plus.addEventListener("click", () =>
-            changeQuantity(item.id, 1)
-        );
-
-        controls.append(minus, quantity, plus);
-
-        row.append(details, controls);
-
-        cartBox.appendChild(row);
-
-    });
-
-
-    // BILL CALCULATION
+function getBill() {
 
     const subtotal = cart.reduce(
         (sum, item) => sum + item.price * item.quantity,
@@ -918,62 +1420,86 @@ function updateCart() {
     );
 
     const delivery = subtotal > 0 ? 30 : 0;
-
     const platform = subtotal > 0 ? 5 : 0;
-
     const tax = Math.round(subtotal * 0.05);
 
-    const total = subtotal + delivery + platform + tax;
-
-
-    document.getElementById("foodTotal").textContent =
-        "₹" + subtotal;
-
-    document.getElementById("deliveryFee").textContent =
-        "₹" + delivery;
-
-    document.getElementById("platformFee").textContent =
-        "₹" + platform;
-
-    document.getElementById("taxAmount").textContent =
-        "₹" + tax;
-
-    document.getElementById("grandTotal").textContent =
-        "₹" + total;
+    return {
+        subtotal,
+        delivery,
+        platform,
+        tax,
+        total: subtotal + delivery + platform + tax
+    };
 
 }
 
 
-// ===================================
-// DELIVERY MAP
-// ===================================
+function updateCartSummary() {
 
-const map = L.map("deliveryMap").setView(
-    [20.5937, 78.9629],
-    4
-);
+    const count = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
 
-L.tileLayer(
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-        attribution: "&copy; OpenStreetMap contributors"
+    const subtotal = getBill().subtotal;
+
+    document.getElementById("selectedCount").textContent =
+        count + (count === 1 ? " item selected" : " items selected");
+
+    document.getElementById("selectedSubtotal").textContent =
+        "Cart total: ₹" + subtotal;
+
+    document.getElementById("foodContinue").textContent =
+        count > 0 ? "Continue with " + count + " items →" : "Select Food First →";
+
+}
+
+
+// ======================================
+// ADDRESS AND MAP
+// ======================================
+
+function initializeMap() {
+
+    if (mapInitialized) {
+        setTimeout(() => map.invalidateSize(), 200);
+        return;
     }
-).addTo(map);
 
-let deliveryMarker = null;
+    map = L.map("deliveryMap").setView(
+        [20.5937, 78.9629],
+        5
+    );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    mapInitialized = true;
+
+    setTimeout(() => map.invalidateSize(), 200);
+
+}
 
 
-// FIND DELIVERY LOCATION
+// ======================================
+// FIND ADDRESS ON MAP
+// ======================================
 
-document.getElementById("locationForm")
-.addEventListener("submit", async event => {
+document.getElementById("findLocation")
+.addEventListener("click", async () => {
 
-    event.preventDefault();
-
-    const address =
-        document.getElementById("deliveryAddress").value.trim();
+    const address = document.getElementById("deliveryAddress").value.trim();
 
     const status = document.getElementById("mapStatus");
+
+    if (!address) {
+        status.textContent = "Please enter your complete address first.";
+        return;
+    }
 
     status.textContent = "Finding your location...";
 
@@ -992,7 +1518,7 @@ document.getElementById("locationForm")
         const data = await response.json();
 
         if (!data.length) {
-            throw new Error("Location not found. Try another address.");
+            throw new Error("Location not found. Try a more specific address.");
         }
 
         const lat = Number(data[0].lat);
@@ -1005,16 +1531,26 @@ document.getElementById("locationForm")
         }
 
         deliveryMarker = L.marker([lat, lon])
-        .addTo(map)
-        .bindPopup("Your Delivery Location")
-        .openPopup();
+            .addTo(map)
+            .bindPopup("Delivery Location")
+            .openPopup();
+
+        geocodedAddress = address;
+        locationFound = true;
 
         status.textContent =
             "Location found: " + data[0].display_name;
 
-    }
+        document.getElementById("addressConfirmed").style.display = "block";
 
-    catch(error) {
+        setTimeout(() => map.invalidateSize(), 200);
+
+    } catch (error) {
+
+        locationFound = false;
+        geocodedAddress = "";
+
+        document.getElementById("addressConfirmed").style.display = "none";
 
         status.textContent = error.message;
 
@@ -1023,64 +1559,253 @@ document.getElementById("locationForm")
 });
 
 
-// ===================================
-// CHECKOUT
-// ===================================
+// ======================================
+// VALIDATE DELIVERY ADDRESS
+// ======================================
 
-document.getElementById("checkoutBtn")
-.addEventListener("click", () => {
+function validateAddress() {
 
-    const status = document.getElementById("orderStatus");
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("deliveryAddress").value.trim();
+    const type = document.getElementById("addressType").value;
 
-    const address =
-        document.getElementById("deliveryAddress").value.trim();
-
-    if (!cart.length) {
-
-        status.textContent =
-            "Please add food items to your cart first.";
-
-        return;
-
+    if (!name || !phone || !address || !type) {
+        return false;
     }
 
-    if (!address) {
-
-        status.textContent =
-            "Please enter your delivery address first.";
-
-        document.getElementById("deliveryAddress").focus();
-
-        return;
-
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        return false;
     }
 
-    const subtotal = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-    );
+    if (!locationFound || geocodedAddress !== address) {
+        return false;
+    }
 
-    const total =
-        subtotal +
-        (subtotal > 0 ? 30 : 0) +
-        (subtotal > 0 ? 5 : 0) +
-        Math.round(subtotal * 0.05);
+    return true;
 
-    status.textContent =
-        "Demo checkout successful! Estimated order total: ₹" +
-        total +
-        ". No real order or payment has been placed.";
+}
 
-    status.style.color = "green";
+
+// Reset location confirmation when address changes
+
+document.getElementById("deliveryAddress")
+.addEventListener("input", () => {
+
+    if (geocodedAddress !== document.getElementById("deliveryAddress").value.trim()) {
+
+        locationFound = false;
+        geocodedAddress = "";
+
+        document.getElementById("addressConfirmed").style.display = "none";
+
+        document.getElementById("mapStatus").textContent =
+            "Address changed. Find your updated location on the map.";
+
+    }
 
 });
 
 
-// INITIAL LOAD
+// ======================================
+// STEP 1 TO STEP 2
+// ======================================
+
+document.getElementById("foodContinue")
+.addEventListener("click", () => {
+
+    if (!cart.length) {
+        alert("Please add at least one food item to your cart.");
+        return;
+    }
+
+    goToStep(2);
+
+});
+
+
+// ======================================
+// STEP 2 TO STEP 3
+// ======================================
+
+document.getElementById("addressContinue")
+.addEventListener("click", () => {
+
+    if (!validateAddress()) {
+
+        alert(
+            "Please complete your name, valid mobile number, address, address type and confirm the map location."
+        );
+
+        return;
+
+    }
+
+    goToStep(3);
+
+});
+
+
+// ======================================
+// REVIEW ORDER
+// ======================================
+
+function updateReview() {
+
+    const reviewItems = document.getElementById("reviewItems");
+
+    reviewItems.innerHTML = "";
+
+    cart.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "review-item";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("h4");
+        name.textContent = item.name;
+
+        const price = document.createElement("p");
+        price.textContent = "₹" + item.price + " each";
+
+        details.append(name, price);
+
+        const controls = document.createElement("div");
+        controls.className = "quantity-controls";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "Decrease quantity");
+        minus.addEventListener("click", () => changeQuantity(item.id, -1));
+
+        const quantity = document.createElement("strong");
+        quantity.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "Increase quantity");
+        plus.addEventListener("click", () => changeQuantity(item.id, 1));
+
+        controls.append(minus, quantity, plus);
+        row.append(details, controls);
+
+        reviewItems.appendChild(row);
+
+    });
+
+    const bill = getBill();
+
+    document.getElementById("foodTotal").textContent = "₹" + bill.subtotal;
+    document.getElementById("deliveryFee").textContent = "₹" + bill.delivery;
+    document.getElementById("platformFee").textContent = "₹" + bill.platform;
+    document.getElementById("taxAmount").textContent = "₹" + bill.tax;
+    document.getElementById("grandTotal").textContent = "₹" + bill.total;
+
+    document.getElementById("reviewName").textContent =
+        document.getElementById("customerName").value;
+
+    document.getElementById("reviewPhone").textContent =
+        document.getElementById("customerPhone").value;
+
+    document.getElementById("reviewAddress").textContent =
+        document.getElementById("deliveryAddress").value;
+
+    document.getElementById("reviewType").textContent =
+        "Address type: " + document.getElementById("addressType").value;
+
+}
+
+
+// ======================================
+// PLACE DEMO ORDER
+// ======================================
+
+document.getElementById("placeOrder")
+.addEventListener("click", () => {
+
+    if (!cart.length) {
+        alert("Your cart is empty.");
+        goToStep(1);
+        return;
+    }
+
+    if (!validateAddress()) {
+        alert("Please verify your delivery details again.");
+        goToStep(2);
+        return;
+    }
+
+    const bill = getBill();
+
+    const orderNumber =
+        "DGO" + Date.now().toString().slice(-8);
+
+    const totalItems = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    document.getElementById("orderId").textContent = orderNumber;
+
+    document.getElementById("confirmName").textContent =
+        document.getElementById("customerName").value;
+
+    document.getElementById("confirmAddress").textContent =
+        document.getElementById("deliveryAddress").value;
+
+    document.getElementById("confirmItems").textContent =
+        totalItems + " items";
+
+    document.getElementById("confirmTotal").textContent =
+        "₹" + bill.total;
+
+    goToStep(4);
+
+});
+
+
+// ======================================
+// START NEW ORDER
+// ======================================
+
+document.getElementById("newOrder")
+.addEventListener("click", () => {
+
+    cart = [];
+
+    updateCartSummary();
+
+    document.getElementById("customerName").value = "";
+    document.getElementById("customerPhone").value = "";
+    document.getElementById("deliveryAddress").value = "";
+    document.getElementById("addressType").value = "";
+
+    locationFound = false;
+    geocodedAddress = "";
+
+    document.getElementById("addressConfirmed").style.display = "none";
+
+    document.getElementById("mapStatus").textContent =
+        "Search your address to preview it on the map.";
+
+    if (deliveryMarker && map) {
+        map.removeLayer(deliveryMarker);
+        deliveryMarker = null;
+    }
+
+    goToStep(1);
+
+});
+
+
+// ======================================
+// INITIALIZE WEBSITE
+// ======================================
 
 loadRecipes();
 
-updateCart();
+updateCartSummary();
 
 </script>
 

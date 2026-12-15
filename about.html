@@ -1,28 +1,1041 @@
+
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="DO&GO — Your Everything App for rides, food, shopping and trips.">
-<title>About DO&GO | DO&GO</title><link rel="icon" type="image/png" href="Icon.png"><link rel="stylesheet" href="style.css"></head>
-<body>
-<header>
-  <a class="brand" href="index.html" aria-label="DO&GO home">
-    <img src="Icon.png" alt="DO&GO symbol">
-    <strong>DO&GO</strong>
-  </a>
-  <nav aria-label="Main navigation">
-    <a href="index.html">Home</a><a href="ride.html">GO Ride</a>
-    <a href="eat.html">GO Eat</a><a href="shop.html">GO Shop</a>
-    <a href="trip.html">GO Trip</a><a href="about.html">About</a>
-  </nav>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover the story behind DO&GO — one destination for rides, dining, shopping and travel.">
+<title>Our Story | DO&GO</title>
+<link rel="icon" type="image/png" href="Icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --about-green: #123b2c;
+    --about-deep: #091b15;
+    --about-gold: #c6a66b;
+    --about-cream: #f4f1e9;
+    --about-muted: #777d76;
+    --about-serif: 'Playfair Display', Georgia, serif;
+    --about-sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body.about-page {
+    margin: 0;
+    background: var(--about-cream);
+    color: #252a26;
+    font-family: var(--about-sans);
+    overflow-x: hidden;
+}
+
+.about-page a {
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+.about-header {
+    height: 86px;
+    width: 100%;
+    padding: 0 7%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: rgba(9,27,21,.94);
+    border-bottom: 1px solid rgba(198,166,107,.2);
+    transition: .35s;
+}
+
+.about-header.scrolled {
+    height: 70px;
+    background: rgba(9,27,21,.98);
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+}
+
+.about-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.about-brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.about-brand strong {
+    font-family: var(--about-serif);
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.about-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.about-nav a {
+    color: rgba(255,255,255,.82);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.about-nav a:hover,
+.about-nav a.active {
+    color: var(--about-gold);
+}
+
+.about-account {
+    border: 1px solid var(--about-gold);
+    padding: 12px 19px;
+    color: var(--about-gold) !important;
+    transition: .3s;
+}
+
+.about-account:hover {
+    color: var(--about-deep) !important;
+    background: var(--about-gold);
+}
+
+.about-menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* HERO */
+
+.about-hero {
+    position: relative;
+    min-height: 760px;
+    height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.66)),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90")
+        center/cover no-repeat;
+}
+
+.about-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+    padding: 30px;
+    animation: aboutEnter 1.2s ease both;
+}
+
+@keyframes aboutEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.about-eyebrow {
+    color: var(--about-gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 28px;
+}
+
+.about-hero h1 {
+    font-family: var(--about-serif);
+    font-size: clamp(55px,8vw,105px);
+    font-weight: 400;
+    line-height: 1.08;
+    margin: 0;
+}
+
+.about-hero h1 span {
+    display: block;
+    color: #e2cfac;
+    font-style: italic;
+}
+
+.about-hero p {
+    max-width: 580px;
+    margin: 28px auto 0;
+    font-size: 14px;
+    line-height: 2;
+    color: rgba(255,255,255,.82);
+}
+
+.about-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,.75);
+}
+
+.about-scroll::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 35px;
+    background: var(--about-gold);
+    margin: 13px auto 0;
+    animation: scrollMove 1.5s infinite;
+}
+
+@keyframes scrollMove {
+    0%,100% { transform: scaleY(.5); }
+    50% { transform: scaleY(1); }
+}
+
+/* INTRODUCTION */
+
+.about-intro {
+    padding: 125px 8%;
+    text-align: center;
+    background: var(--about-cream);
+}
+
+.about-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #987b4c;
+    margin-bottom: 24px;
+}
+
+.about-intro h2 {
+    max-width: 920px;
+    margin: auto;
+    font-family: var(--about-serif);
+    font-weight: 400;
+    font-size: clamp(35px,5vw,65px);
+    line-height: 1.28;
+    color: var(--about-green);
+}
+
+.about-intro p {
+    max-width: 700px;
+    margin: 28px auto 0;
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--about-muted);
+}
+
+/* OUR STORY */
+
+.about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 650px;
+    background: var(--about-deep);
+    color: white;
+}
+
+.about-story-image {
+    min-height: 550px;
+    overflow: hidden;
+}
+
+.about-story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s;
+}
+
+.about-story:hover .about-story-image img {
+    transform: scale(1.04);
+}
+
+.about-story-content {
+    padding: 85px 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-story-content h2 {
+    font-family: var(--about-serif);
+    font-size: clamp(38px,5vw,65px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.about-story-content p {
+    color: rgba(255,255,255,.7);
+    font-size: 14px;
+    line-height: 2.1;
+    margin-top: 24px;
+}
+
+/* MISSION AND VISION */
+
+.about-values {
+    padding: 110px 7%;
+    background: #e9e7df;
+}
+
+.about-values-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.about-values-heading h2 {
+    font-family: var(--about-serif);
+    color: var(--about-green);
+    font-size: clamp(36px,5vw,58px);
+    font-weight: 400;
+    margin: 0;
+}
+
+.about-values-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.about-value-card {
+    padding: 50px 40px;
+    background: var(--about-deep);
+    color: white;
+    min-height: 300px;
+    border-bottom: 2px solid var(--about-gold);
+    transition: transform .4s;
+}
+
+.about-value-card:hover {
+    transform: translateY(-8px);
+}
+
+.about-value-number {
+    font-size: 11px;
+    color: var(--about-gold);
+    letter-spacing: 3px;
+}
+
+.about-value-card h3 {
+    font-family: var(--about-serif);
+    font-weight: 400;
+    font-size: 37px;
+    margin: 22px 0 15px;
+}
+
+.about-value-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,.7);
+    line-height: 2;
+}
+
+/* OUR FOUR WORLDS */
+
+.about-worlds {
+    padding: 115px 7%;
+    background: var(--about-cream);
+}
+
+.about-worlds-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.about-worlds-heading h2 {
+    font-family: var(--about-serif);
+    font-size: clamp(38px,5vw,60px);
+    font-weight: 400;
+    color: var(--about-green);
+}
+
+.about-worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.about-world-card {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    background: #101c16;
+    color: white;
+}
+
+.about-world-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s;
+}
+
+.about-world-card:hover img {
+    transform: scale(1.09);
+}
+
+.about-world-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,rgba(0,0,0,.85),transparent 75%);
+}
+
+.about-world-content {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 22px;
+    right: 15px;
+}
+
+.about-world-content span {
+    color: var(--about-gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.about-world-content h3 {
+    font-family: var(--about-serif);
+    font-size: 29px;
+    font-weight: 400;
+    margin: 10px 0;
+}
+
+.about-world-content a {
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--about-gold);
+    padding-bottom: 6px;
+}
+
+/* DEMO NOTICE */
+
+.about-demo {
+    background: var(--about-deep);
+    padding: 85px 8%;
+    text-align: center;
+    color: white;
+}
+
+.about-demo h2 {
+    font-family: var(--about-serif);
+    font-size: clamp(35px,5vw,55px);
+    font-weight: 400;
+    margin: 0;
+}
+
+.about-demo p {
+    max-width: 680px;
+    margin: 22px auto 0;
+    color: rgba(255,255,255,.7);
+    line-height: 2;
+    font-size: 13px;
+}
+
+/* CONTACT */
+
+.about-contact {
+    padding: 105px 7%;
+    background: var(--about-cream);
+    text-align: center;
+}
+
+.about-contact h2 {
+    font-family: var(--about-serif);
+    font-size: clamp(38px,5vw,60px);
+    font-weight: 400;
+    color: var(--about-green);
+    margin: 0;
+}
+
+.about-contact p {
+    max-width: 650px;
+    margin: 22px auto;
+    color: var(--about-muted);
+    line-height: 2;
+    font-size: 14px;
+}
+
+.about-contact a {
+    display: inline-block;
+    color: var(--about-green);
+    border: 1px solid var(--about-green);
+    padding: 15px 28px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 15px;
+    transition: .3s;
+}
+
+.about-contact a:hover {
+    color: white;
+    background: var(--about-green);
+}
+
+/* FOOTER */
+
+.about-footer {
+    background: #07140f;
+    color: white;
+    padding: 70px 7% 25px;
+    margin-top: 0;
+    text-align: left;
+}
+
+.about-footer-main {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 45px;
+    padding-bottom: 45px;
+}
+
+.about-footer-brand h2 {
+    font-family: var(--about-serif);
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: var(--about-gold);
+}
+
+.about-footer-brand p {
+    color: rgba(255,255,255,.55);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.about-footer-links h4 {
+    color: var(--about-gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.about-footer-links a {
+    display: block;
+    color: rgba(255,255,255,.65);
+    font-size: 12px;
+    margin: 13px 0;
+    transition: .3s;
+}
+
+.about-footer-links a:hover {
+    color: var(--about-gold);
+}
+
+.about-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.13);
+    padding-top: 23px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: rgba(255,255,255,.4);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* SCROLL REVEAL */
+
+.about-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .9s ease, transform .9s ease;
+}
+
+.about-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .about-nav {
+        gap: 17px;
+    }
+
+    .about-nav a {
+        font-size: 9px;
+    }
+
+    .about-worlds-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:760px) {
+    .about-header {
+        height: 72px;
+        padding: 0 20px;
+    }
+
+    .about-header.scrolled {
+        height: 65px;
+    }
+
+    .about-brand img {
+        width: 37px;
+        height: 37px;
+    }
+
+    .about-brand strong {
+        font-size: 21px;
+    }
+
+    .about-menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .about-nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 30px;
+        background: var(--about-deep);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        border-top: 1px solid rgba(198,166,107,.2);
+    }
+
+    .about-nav.active {
+        display: flex;
+    }
+
+    .about-nav a {
+        font-size: 12px;
+    }
+
+    .about-hero {
+        min-height: 680px;
+        height: 90vh;
+    }
+
+    .about-hero h1 {
+        font-size: clamp(48px,12vw,75px);
+    }
+
+    .about-intro,
+    .about-values,
+    .about-worlds,
+    .about-contact {
+        padding: 80px 6%;
+    }
+
+    .about-story {
+        grid-template-columns: 1fr;
+    }
+
+    .about-story-image {
+        min-height: 350px;
+    }
+
+    .about-story-content {
+        padding: 65px 8%;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-worlds-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-world-card {
+        height: 330px;
+    }
+
+    .about-footer-main {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .about-footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media(max-width:420px) {
+    .about-worlds-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-world-card {
+        height: 360px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body class="about-page">
+
+<header class="about-header" id="aboutHeader">
+
+    <a class="about-brand" href="index.html">
+        <img src="Icon.png" alt="DO&GO logo">
+        <strong>DO&GO</strong>
+    </a>
+
+    <nav class="about-nav" id="aboutNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="ride.html">DO Ride</a>
+        <a href="eat.html">DO Eat</a>
+        <a href="shop.html">DO Shop</a>
+        <a href="trip.html">DO Trip</a>
+        <a href="about.html" class="active">Our Story</a>
+        <a href="signup.html" class="about-account">Join DO&GO</a>
+    </nav>
+
+    <button class="about-menu-toggle" id="aboutMenuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+        ☰
+    </button>
+
 </header>
+
 <main>
-<section class="hero"><h1>About DO&GO</h1><p>ACTIVE. PROGRESS. RESULTS. — YOUR EVERYTHING APP.</p></section>
-<div class="grid">
- <section class="panel"><h2>Our idea</h2><p class="muted">DO&GO brings everyday service concepts together in one simple website: rides, food discovery, shopping and trip planning.</p></section>
- <section class="panel"><h2>Our demo</h2><p class="muted">This student-friendly prototype uses public sample APIs to demonstrate how a website can request and display data.</p></section>
-</div>
-<section class="panel" id="contact"><h2>Contact</h2><p class="muted">This is a front-end demonstration. Add your official email address and business contact details here before publishing publicly.</p></section>
+
+    <!-- HERO -->
+
+    <section class="about-hero">
+
+        <div class="about-hero-content">
+            <span class="about-eyebrow">THE WORLD OF DO&GO</span>
+
+            <h1>
+                More than a service.
+                <span>A way of life.</span>
+            </h1>
+
+            <p>
+                We believe the best experiences begin with a simple idea:
+                making the world more accessible, connected and enjoyable.
+                Discover the thinking behind DO&GO.
+            </p>
+        </div>
+
+        <div class="about-scroll">
+            DISCOVER OUR STORY
+        </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="about-intro about-reveal">
+
+        <span class="about-label">WHO WE ARE</span>
+
+        <h2>
+            A world of possibilities, brought together in one place.
+        </h2>
+
+        <p>
+            DO&GO is an everything-app concept designed to bring
+            everyday experiences closer together. From getting
+            somewhere to discovering something new, our vision
+            is to make everyday life simpler and more connected.
+        </p>
+
+    </section>
+
+    <!-- STORY -->
+
+    <section class="about-story">
+
+        <div class="about-story-image">
+            <img
+                src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1500&q=85"
+                alt="A beautiful sunrise over the landscape"
+                loading="lazy">
+        </div>
+
+        <div class="about-story-content about-reveal">
+
+            <span class="about-label">OUR STORY</span>
+
+            <h2>
+                Built around the way the world moves.
+            </h2>
+
+            <p>
+                Modern life is full of possibilities, but everyday
+                activities can often feel disconnected.
+
+                We imagined a platform that brings different
+                experiences together through one unified digital
+                destination.
+
+                That idea became DO&GO.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MISSION AND VISION -->
+
+    <section class="about-values">
+
+        <div class="about-values-heading about-reveal">
+            <span class="about-label">WHAT DRIVES US</span>
+            <h2>Our purpose. Our direction.</h2>
+        </div>
+
+        <div class="about-values-grid">
+
+            <article class="about-value-card about-reveal">
+
+                <span class="about-value-number">01 / OUR MISSION</span>
+
+                <h3>Make life simpler.</h3>
+
+                <p>
+                    To bring everyday services together in one
+                    accessible platform and create a convenient,
+                    enjoyable digital experience.
+                </p>
+
+            </article>
+
+            <article class="about-value-card about-reveal">
+
+                <span class="about-value-number">02 / OUR VISION</span>
+
+                <h3>Connect possibilities.</h3>
+
+                <p>
+                    To create a connected world where people can
+                    discover, explore and experience more through
+                    a seamless digital destination.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- FOUR WORLDS -->
+
+    <section class="about-worlds">
+
+        <div class="about-worlds-heading about-reveal">
+            <span class="about-label">ONE PLATFORM. FOUR EXPERIENCES.</span>
+            <h2>Explore the world of DO&GO.</h2>
+        </div>
+
+        <div class="about-worlds-grid">
+
+            <article class="about-world-card about-reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=85"
+                    alt="Car journey"
+                    loading="lazy">
+
+                <div class="about-world-content">
+                    <span>01 / MOBILITY</span>
+                    <h3>DO RIDE</h3>
+                    <a href="ride.html">Discover more →</a>
+                </div>
+
+            </article>
+
+            <article class="about-world-card about-reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85"
+                    alt="Restaurant dining"
+                    loading="lazy">
+
+                <div class="about-world-content">
+                    <span>02 / DINING</span>
+                    <h3>DO EAT</h3>
+                    <a href="eat.html">Discover more →</a>
+                </div>
+
+            </article>
+
+            <article class="about-world-card about-reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85"
+                    alt="Shopping experience"
+                    loading="lazy">
+
+                <div class="about-world-content">
+                    <span>03 / LIFESTYLE</span>
+                    <h3>DO SHOP</h3>
+                    <a href="shop.html">Discover more →</a>
+                </div>
+
+            </article>
+
+            <article class="about-world-card about-reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=85"
+                    alt="Travel destination"
+                    loading="lazy">
+
+                <div class="about-world-content">
+                    <span>04 / EXPLORATION</span>
+                    <h3>DO TRIP</h3>
+                    <a href="trip.html">Discover more →</a>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- DEMO INFORMATION -->
+
+    <section class="about-demo about-reveal">
+
+        <span class="about-label">THE TECHNOLOGY</span>
+
+        <h2>Innovation begins with an idea.</h2>
+
+        <p>
+            DO&GO is currently a front-end demonstration and prototype.
+            It uses sample interfaces and public data sources to
+            demonstrate how a connected platform can work.
+            Our vision is to continue developing the experience
+            with useful technology and thoughtful design.
+        </p>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="about-contact about-reveal" id="contact">
+
+        <span class="about-label">LET'S CONNECT</span>
+
+        <h2>Every great journey starts somewhere.</h2>
+
+        <p>
+            Have a question, an idea or feedback about DO&GO?
+            We'd love to hear from you. Add your official business
+            contact information here when it is ready.
+        </p>
+
+        <a href="mailto:YOUR_EMAIL@example.com">
+            Contact DO&GO →
+        </a>
+
+    </section>
+
 </main>
-<footer><h2>DO&GO</h2><p>YOUR EVERYTHING APP</p>
-<p><a href="about.html">About</a> · <a href="about.html#contact">Contact</a> · Privacy · Terms</p>
-<p>© 2026 DO&GO. All rights reserved.</p></footer>
-<script src="common.js"></script></body></html>
+
+<!-- FOOTER -->
+
+<footer class="about-footer">
+
+    <div class="about-footer-main">
+
+        <div class="about-footer-brand">
+            <h2>DO&GO</h2>
+            <p>
+                Your World. Your Way.<br>
+                Discover more. Experience more.
+            </p>
+        </div>
+
+        <div class="about-footer-links">
+            <h4>EXPLORE</h4>
+            <a href="index.html">Home</a>
+            <a href="about.html">Our Story</a>
+            <a href="about.html#contact">Contact</a>
+        </div>
+
+        <div class="about-footer-links">
+            <h4>EXPERIENCES</h4>
+            <a href="ride.html">DO RIDE</a>
+            <a href="eat.html">DO EAT</a>
+            <a href="shop.html">DO SHOP</a>
+            <a href="trip.html">DO TRIP</a>
+        </div>
+
+        <div class="about-footer-links">
+            <h4>ACCOUNT</h4>
+            <a href="signup.html">Create Account</a>
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+    <div class="about-footer-bottom">
+        <span>© <span class="current-year">2026</span> DO&GO. ALL RIGHTS RESERVED.</span>
+        <span>YOUR WORLD. YOUR WAY.</span>
+    </div>
+
+</footer>
+
+<script src="common.js"></script>
+
+</body>
+</html>

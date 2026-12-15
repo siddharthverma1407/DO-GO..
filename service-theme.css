@@ -1,0 +1,372 @@
+
+/* ==========================================
+   DO&GO — SHARED PREMIUM SERVICE THEME
+   Used by: RIDE, EAT, SHOP, TRIP
+========================================== */
+
+:root {
+    --ink: #14251e !important;
+    --green: #123b2d !important;
+    --green-dark: #09271d !important;
+    --green-light: #1e5741 !important;
+    --gold: #c6a66a !important;
+    --gold-light: #e7d2a5 !important;
+    --gold-dark: #987744 !important;
+    --paper: #f7f5ef !important;
+    --ivory: #eee9dc !important;
+    --white: #ffffff !important;
+    --muted: #777d76 !important;
+    --border: #e5e0d4 !important;
+}
+
+/* GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    background: var(--green-dark) !important;
+    color: white !important;
+    border-bottom: 1px solid rgba(198,166,106,.3);
+    box-shadow: 0 5px 22px rgba(0,0,0,.08);
+}
+
+header .brand,
+header .brand strong {
+    color: var(--gold-light) !important;
+}
+
+header nav a {
+    color: #f5f2e9 !important;
+    transition: .3s ease;
+}
+
+header nav a:hover,
+header nav a.active {
+    color: var(--gold-light) !important;
+    background: rgba(198,166,106,.14) !important;
+}
+
+/* MAIN */
+
+main {
+    color: var(--ink);
+}
+
+/* HERO SECTIONS */
+
+.hero,
+.hero-section,
+.page-hero,
+.ride-hero,
+.eat-hero,
+.shop-hero,
+.trip-hero {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(198,166,106,.16),
+            transparent 30%
+        ),
+        linear-gradient(
+            125deg,
+            #09271d,
+            #123b2d,
+            #0a2c20
+        ) !important;
+
+    color: white !important;
+    border-radius: 0 !important;
+}
+
+.hero h1,
+.hero h2,
+.hero-section h1,
+.hero-section h2,
+.page-hero h1,
+.ride-hero h1,
+.eat-hero h1,
+.shop-hero h1,
+.trip-hero h1 {
+    color: white !important;
+}
+
+.hero h1 span,
+.hero-section h1 span,
+.page-hero h1 span {
+    color: var(--gold-light) !important;
+}
+
+.hero p,
+.hero-section p,
+.page-hero p {
+    color: #e0e8e1 !important;
+}
+
+/* SECTION HEADINGS */
+
+h1, h2, h3, h4 {
+    line-height: 1.25;
+}
+
+.section-title,
+.section-heading {
+    color: var(--green) !important;
+}
+
+/* CARDS AND PANELS */
+
+.card,
+.panel,
+.service-card,
+.product,
+.restaurant-card,
+.food-card,
+.destination-card,
+.trip-card,
+.ride-card,
+.booking-card,
+.info-card {
+    background: var(--white) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 17px !important;
+    box-shadow: 0 9px 28px rgba(12,36,26,.06) !important;
+    transition: .3s ease;
+}
+
+.card:hover,
+.panel:hover,
+.service-card:hover,
+.product:hover,
+.restaurant-card:hover,
+.food-card:hover,
+.destination-card:hover,
+.trip-card:hover,
+.ride-card:hover,
+.info-card:hover {
+    border-color: var(--gold) !important;
+    box-shadow: 0 15px 35px rgba(12,36,26,.12) !important;
+    transform: translateY(-4px);
+}
+
+/* CARD HEADINGS */
+
+.card h2,
+.card h3,
+.panel h2,
+.panel h3,
+.service-card h2,
+.product h3,
+.restaurant-card h2,
+.food-card h2,
+.destination-card h2,
+.trip-card h2 {
+    color: var(--green) !important;
+}
+
+/* CARD TEXT */
+
+.card p,
+.panel p,
+.service-card p,
+.product p,
+.muted {
+    color: var(--muted);
+}
+
+/* BUTTONS */
+
+button,
+.btn,
+input[type="submit"],
+input[type="button"] {
+    background: linear-gradient(
+        120deg,
+        #ead9ad,
+        #c6a66a,
+        #b18d55
+    ) !important;
+
+    color: var(--green-dark) !important;
+    border: 1px solid var(--gold) !important;
+    border-radius: 30px !important;
+
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: var(--gold-light) !important;
+    color: var(--green-dark) !important;
+    transform: translateY(-2px);
+}
+
+/* SECONDARY BUTTONS */
+
+.btn.secondary,
+button.secondary,
+.secondary-btn {
+    background: transparent !important;
+    color: var(--green) !important;
+    border: 1px solid var(--green) !important;
+}
+
+.btn.secondary:hover,
+button.secondary:hover,
+.secondary-btn:hover {
+    background: var(--green) !important;
+    color: white !important;
+}
+
+/* FORMS */
+
+form {
+    color: var(--ink);
+}
+
+label {
+    color: var(--green) !important;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    background: white !important;
+    color: var(--ink) !important;
+    border: 1px solid #d9d6cc !important;
+    border-radius: 10px !important;
+    padding: 13px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: var(--gold-dark) !important;
+    box-shadow: 0 0 0 3px rgba(198,166,106,.16) !important;
+}
+
+/* RESULTS AND NOTIFICATIONS */
+
+.result,
+.status-box,
+.message,
+.success-message {
+    background: #f4f0e5 !important;
+    color: var(--green) !important;
+    border: 1px solid #e6d9bb !important;
+    border-radius: 12px !important;
+}
+
+.error,
+.error-message {
+    color: #a12b2b;
+}
+
+/* BADGES */
+
+.badge,
+.tag,
+.category-label {
+    background: rgba(198,166,106,.15) !important;
+    color: var(--gold-dark) !important;
+    border: 1px solid rgba(198,166,106,.5);
+    border-radius: 30px;
+}
+
+/* PRODUCT IMAGES */
+
+.product img,
+.card img {
+    border-radius: 12px;
+}
+
+/* MAP AND TRACKING AREAS */
+
+.map-container,
+.map,
+.tracking-map,
+#map {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--green-dark) !important;
+    color: white !important;
+    border-top: 2px solid var(--gold-dark);
+}
+
+footer h2,
+footer h3 {
+    color: var(--gold-light) !important;
+}
+
+footer p {
+    color: #d6ddd7 !important;
+}
+
+footer a {
+    color: var(--gold-light) !important;
+}
+
+footer a:hover {
+    color: white !important;
+}
+
+/* DIVIDERS */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    header nav {
+        justify-content: center;
+    }
+
+    .grid,
+    .service-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

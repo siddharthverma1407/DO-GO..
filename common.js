@@ -8,6 +8,28 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     /* -------------------------------------
+       0. SIGNATURE DO&GO BRAND INTRO
+       Plays once per browser tab/session.
+    ------------------------------------- */
+    const existingIntro = document.querySelector(".preloader");
+    const introAlreadyShown = sessionStorage.getItem("dogoIntroShown");
+
+    if (!introAlreadyShown) {
+        sessionStorage.setItem("dogoIntroShown", "yes");
+        if (!existingIntro) {
+            const intro = document.createElement("div");
+            intro.className = "brand-intro";
+            intro.innerHTML = '<div class="intro-wordmark">DO&GO</div><div class="intro-tagline">Move · Live · Discover</div><div class="intro-line"></div>';
+            document.body.prepend(intro);
+            window.setTimeout(() => intro.classList.add("hide"), 1900);
+            window.setTimeout(() => intro.remove(), 2800);
+        }
+    } else if (existingIntro) {
+        existingIntro.classList.add("hide");
+    }
+
+
+    /* -------------------------------------
        1. STICKY HEADER
     ------------------------------------- */
 

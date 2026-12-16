@@ -1,0 +1,62 @@
+
+/* DO&GO — service pages unified with the premium home-page identity */
+:root{
+ --ink:#14251e;--green:#123b2d;--green-dark:#09271d;--green-light:#1e5741;
+ --gold:#c6a66a;--gold-light:#e7d2a5;--gold-dark:#987744;
+ --paper:#f7f5ef;--ivory:#eee9dc;--white:#fff;--muted:#777d76;
+ --border:#e5e0d4;--shadow:0 12px 35px rgba(12,36,26,.08);
+ --shadow-hover:0 18px 45px rgba(12,36,26,.14);--radius:16px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{background:var(--paper)!important;color:var(--ink)!important;font-family:"DM Sans","Segoe UI",Arial,sans-serif!important;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{color:var(--green)}
+a{color:inherit}
+header{background:rgba(9,39,29,.98)!important;color:#fff!important;border-bottom:1px solid rgba(198,166,106,.35)!important;box-shadow:0 5px 24px rgba(0,0,0,.08)!important;backdrop-filter:blur(14px);transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(9,39,29,.97)!important;box-shadow:0 8px 28px rgba(0,0,0,.16)!important}
+header .brand,header .brand strong,header .brand span{color:var(--gold-light)!important}
+header nav a{color:#f5f2e9!important;border-radius:30px;transition:all .3s}
+header nav a:hover,header nav a.active{color:var(--gold-light)!important;background:rgba(198,166,106,.14)!important}
+main,.container,.shop-container{color:var(--ink)}
+body{background-color:var(--paper)!important}
+.hero,.hero-section,.page-hero,.ride-hero,.eat-hero,.shop-hero,.trip-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(115deg,rgba(5,29,21,.98),rgba(13,58,42,.93),rgba(5,29,21,.84))!important;
+ color:#fff!important;border:1px solid rgba(198,166,106,.2)!important;
+ box-shadow:var(--shadow);border-radius:20px!important
+}
+.hero:before,.hero-section:before,.page-hero:before,.ride-hero:before,.eat-hero:before,.shop-hero:before,.trip-hero:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 85% 18%,rgba(198,166,106,.2),transparent 30%),linear-gradient(135deg,transparent 65%,rgba(198,166,106,.07) 65.2%,transparent 66%)
+}
+.hero h1,.hero h2,.hero-section h1,.hero-section h2,.page-hero h1,.ride-hero h1,.eat-hero h1,.shop-hero h1,.trip-hero h1{color:#fff!important;font-family:"Playfair Display",Georgia,serif}
+.hero h1 span,.hero-section h1 span,.page-hero h1 span,.ride-hero h1 span,.eat-hero h1 span,.shop-hero h1 span,.trip-hero h1 span{color:var(--gold-light)!important}
+.hero p,.hero-section p,.page-hero p,.ride-hero p,.eat-hero p,.shop-hero p,.trip-hero p{color:#e0e5df!important}
+section{scroll-margin-top:100px}
+h1,h2,h3,h4{line-height:1.22}
+.section-title h2,.section-heading h2,.trip-section h2{color:var(--green)!important}
+.section-title:after,.section-heading:after{background:var(--gold)!important}
+.card,.panel,.service-card,.feature-card,.review-card,.product,.step-card,.restaurant-card,.food-card,.destination-card,.trip-card,.ride-card,.booking-card,.info-card,.trip-section{
+ background:#fff!important;color:var(--ink)!important;border:1px solid var(--border)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)!important;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease
+}
+.card:hover,.panel:hover,.service-card:hover,.feature-card:hover,.review-card:hover,.product:hover,.step-card:hover,.restaurant-card:hover,.food-card:hover,.destination-card:hover,.trip-card:hover,.ride-card:hover,.info-card:hover,.trip-section:hover{
+ transform:translateY(-5px);box-shadow:var(--shadow-hover)!important;border-color:rgba(198,166,106,.75)!important
+}
+.card h2,.card h3,.panel h2,.panel h3,.service-card h2,.product h3,.restaurant-card h2,.food-card h2,.destination-card h2,.trip-card h2{color:var(--green)!important}
+.card p,.panel p,.service-card p,.product p,.muted{color:var(--muted)}
+button,.btn,.button,.shop-btn,.trip-btn,[type=submit],[type=button]{
+ background:linear-gradient(120deg,#ead9ad,#c6a66a,#a7834d)!important;color:#10281e!important;
+ border:1px solid var(--gold)!important;border-radius:40px!important;font-weight:800!important;
+ transition:all .3s ease!important;box-shadow:0 7px 18px rgba(0,0,0,.08)
+}
+button:hover,.btn:hover,.button:hover,.shop-btn:hover,.trip-btn:hover,[type=submit]:hover,[type=button]:hover{background:var(--gold-light)!important;color:var(--green-dark)!important;transform:translateY(-3px);box-shadow:0 12px 24px rgba(12,36,26,.16)!important}
+.btn.secondary,.secondary-btn,button.secondary{background:transparent!important;color:var(--green)!important;border:1px solid var(--green)!important;box-shadow:none!important}
+input,select,textarea{background:#fff!important;color:var(--ink)!important;border:1px solid #d9d6cc!important;border-radius:10px!important}
+input:focus,select:focus,textarea:focus{border-color:var(--gold-dark)!important;box-shadow:0 0 0 3px rgba(198,166,106,.15)!important;outline:none}
+label{color:var(--green)!important}
+footer{background:var(--green-dark)!important;color:#fff!important;border-top:2px solid var(--gold-dark)!important}
+footer p{color:#d6ddd7!important}footer a{color:var(--gold-light)!important}
+#dogo-scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));z-index:2000;pointer-events:none}
+.dogo-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.dogo-reveal.dogo-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media(max-width:700px){.hero,.hero-section,.page-hero,.ride-hero,.eat-hero,.shop-hero,.trip-hero{border-radius:14px!important}}
